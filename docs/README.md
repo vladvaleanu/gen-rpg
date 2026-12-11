@@ -19,6 +19,7 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 | Recuzita: obiectele aruncate (biblioteca desenată, obiectele aduse pe loc, creditele) | [`DESIGN.md`](DESIGN.md), „Recuzita”; [decizia 0005](decisions/0005-recuzita.md) | — |
 | Mesajele de respingere | `packages/runes/src/messages.ts`, oglindite în `DESIGN.md` | `tools/doc-check` |
 | Decizii de arhitectură | [`decisions/`](decisions/) | — |
+| Animații și ținta Discord | [decizia 0006](decisions/0006-animatii-discord.md) | — |
 | Roadmap: etape, PR-uri, ordine | [milestone-urile A–I și issues pe GitHub](https://github.com/vladvaleanu/gen-rpg/milestones) | — |
 | Mod de lucru pentru Claude Code | [`../CLAUDE.md`](../CLAUDE.md) | — |
 
