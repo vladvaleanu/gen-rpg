@@ -36,7 +36,7 @@ pnpm sim -- --metric damagePerMana --above 1.25 --below 0.75 --out alt.md
 
 ```
 packages/runes      catalog, lexicon, clase, scheme zod, buget, validare, nume, descrieri
-packages/engine     starea de luptă și resolveTurn (etapa 3)
+packages/engine     starea meciului, evenimentele turei și resolveTurn (etapa 3)
 packages/props      catalogul recuzitei, potrivirea unei descrieri cu un obiect
 packages/protocol   tipurile mesajelor client <-> server
 apps/server         Colyseus, interpretorul de vrăji, cache, moderare, SQLite
@@ -47,9 +47,10 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 
 ## Reguli de arhitectură
 
-- `packages/runes`, `packages/engine` și `packages/props` sunt pure: fără I/O, fără API-uri Node,
-  fără importuri din `apps/`. Biome blochează importurile `node:*` și `apps/` acolo. `props`
-  depinde de `runes`, niciodată invers.
+- `packages/runes`, `packages/engine`, `packages/props` și `packages/protocol` sunt pure: fără I/O,
+  fără API-uri Node, fără importuri din `apps/`. Biome blochează importurile `node:*` și `apps/`
+  acolo. `props` depinde de `runes`, niciodată invers; `protocol` transportă evenimentele și starea
+  din `engine` (decizia 0007).
 - Toate cifrele de echilibru stau în `packages/runes/src/catalog.ts`. Nicio valoare numerică de
   joc în altă parte; `classes.ts` descrie doar structura.
 - Clientul nu calculează niciodată rezultatul unei ture. Primește evenimente și le animă.
