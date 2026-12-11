@@ -35,6 +35,25 @@ interzicea imaginile generate. Regula de joc nu se schimbă: puterea vine doar d
 - **Clientul** afișează obiectul ca sprite PixiJS și pune elementul procedural deasupra (flăcări, brumă,
   cristale). Fără imagine gata, folosește forma cea mai apropiată.
 
+## Catalogul (J2, 12 decembrie 2026)
+
+- **Numele vrăjilor.** `props` depinde de `runes` (formele de vrajă sunt id-uri de rune), deci `runes` nu
+  importă din `props`. `validateName`, `buildSpell` și `finalSpellSchemaFor` primesc numele obiectelor ca
+  parametru (`propNouns`), iar `props` le exportă în `PROP_NAME_NOUNS`. Fără parametru, regulile rămân cele
+  vechi (`finalSpellSchema`). Doar numele obiectului poate începe numele vrăjii, nu și sinonimele („Pizza în
+  flăcări”, nu „Tom în flăcări”). Formele lui nu mai sunt obiecte din afara lumii, dar un cuvânt care doar
+  începe la fel („pizzerie”) rămâne respins.
+- **Potrivirea** (`matchProp`) compară cuvinte întregi, normalizate ca în pipeline, cu formele scrise de mână
+  ale numelui și ale sinonimelor (articulat, plural, genitiv-dativ), fără rădăcini ghicite. Un sinonim din mai
+  multe cuvinte („vas de lut”) se potrivește doar întreg. Contează doar primele 200 de caractere, cât păstrează
+  pipeline-ul, deci fragmentul se ancorează mereu. Dacă textul numește mai multe obiecte, câștigă primul; la
+  aceeași poziție, sintagma cea mai lungă. Dacă obiectul se și vede depinde de forma vrăjii (`propSuitsForm`),
+  legătură care se face în J4.
+- **Desenele** stau în `apps/client/public/props/<cheie>.svg`, tăiate byte cu byte din panourile aprobate rev3
+  (coloana „Desenul”, fără element): desenul, gradientele lui și un `<svg>` nou de 120 × 120 în jur. Păstrează
+  umbra de pe sol din panou. `pnpm --filter @arena/doc-check extract-props` le scrie din nou, iar
+  `tools/doc-check` verifică identitatea cu panoul. Biome nu le verifică, la fel ca arhiva.
+
 ## Consecințe
 
 - **Principiul „zero imagini generate” are o singură excepție, recuzita.** Personajele, decorul,

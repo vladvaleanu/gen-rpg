@@ -37,6 +37,7 @@ pnpm sim -- --metric damagePerMana --above 1.25 --below 0.75 --out alt.md
 ```
 packages/runes      catalog, lexicon, clase, scheme zod, buget, validare, nume, descrieri
 packages/engine     starea de luptă și resolveTurn (etapa 3)
+packages/props      catalogul recuzitei, potrivirea unei descrieri cu un obiect
 packages/protocol   tipurile mesajelor client <-> server
 apps/server         Colyseus, interpretorul de vrăji, cache, moderare, SQLite
 apps/client         Vite + Svelte 5 + PixiJS
@@ -46,8 +47,9 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 
 ## Reguli de arhitectură
 
-- `packages/runes` și `packages/engine` sunt pure: fără I/O, fără API-uri Node, fără importuri
-  din `apps/`. Biome blochează importurile `node:*` și `apps/` acolo.
+- `packages/runes`, `packages/engine` și `packages/props` sunt pure: fără I/O, fără API-uri Node,
+  fără importuri din `apps/`. Biome blochează importurile `node:*` și `apps/` acolo. `props`
+  depinde de `runes`, niciodată invers.
 - Toate cifrele de echilibru stau în `packages/runes/src/catalog.ts`. Nicio valoare numerică de
   joc în altă parte; `classes.ts` descrie doar structura.
 - Clientul nu calculează niciodată rezultatul unei ture. Primește evenimente și le animă.
@@ -79,8 +81,9 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 - Modelul alege doar rune, priorități, straturi vizuale din liste și propune un nume.
   Numerele vin doar din catalog. Textul de pe ecran vine din șabloane scrise de mână.
 - Numele de vrăji: 2–4 cuvinte în română, majusculă doar la primul cuvânt, primul cuvânt
-  din lista de obiecte ale lumii, fără cuvinte din lista neagră (suprem, ultim, epic,
-  legendar, infinit, divin, mistic, întunecat, absolut, orice superlativ).
+  din lista de obiecte ale lumii sau numele unui obiect din recuzită, fără cuvinte din lista
+  neagră (suprem, ultim, epic, legendar, infinit, divin, mistic, întunecat, absolut, orice
+  superlativ).
 - Motivul unei respingeri vine din lista fixă de categorii, cu mesaje scrise de mână.
 - Fără imagini generate; efectele vizuale vin dintr-o bibliotecă fixă, limitată de rune.
 - Direcția vizuală (A geometric plat, lumina lui C în momentele de magie, cerneala lui B în Grimoar,

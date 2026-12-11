@@ -10,11 +10,11 @@ import {
 } from "./catalog";
 import { CLASSES } from "./classes";
 import { describeSpell } from "./descriptions";
-import { generateFallbackName, validateName } from "./names";
+import { generateFallbackName, type NameOptions, validateName } from "./names";
 import { anchorFragment, fixRomanianDiacritics, normalizeIncantation } from "./normalize";
 import {
   type FinalSpell,
-  finalSpellSchema,
+  finalSpellSchemaFor,
   interpreterChoiceSchema,
   type RejectionCategory,
 } from "./schemas";
@@ -35,6 +35,8 @@ export interface BuildInput {
   readonly seed: string;
   /** Raw interpreter output, validated here. */
   readonly choice: unknown;
+  /** Props' names a proposed name may start with (packages/props); see NameOptions. */
+  readonly propNouns?: NameOptions["propNouns"];
 }
 
 export type BuildResult =
@@ -148,7 +150,8 @@ export function buildSpell(input: BuildInput): BuildResult {
     choice.proposedName === undefined
       ? undefined
       : fixRomanianDiacritics(choice.proposedName.trim().replace(/\s+/g, " "));
-  const useProposed = proposed !== undefined && validateName(proposed).ok;
+  const nameOptions: NameOptions = { propNouns: input.propNouns };
+  const useProposed = proposed !== undefined && validateName(proposed, nameOptions).ok;
 
   const quotes: { id: RuneId; quote: string }[] = [];
   const keptPicks = [
@@ -160,7 +163,7 @@ export function buildSpell(input: BuildInput): BuildResult {
     if (pick?.quote !== undefined) quotes.push({ id: pick.id, quote: pick.quote });
   }
 
-  const spell = finalSpellSchema.parse({
+  const spell = finalSpellSchemaFor(nameOptions).parse({
     classId: input.classId,
     form,
     element,

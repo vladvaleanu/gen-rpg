@@ -12,7 +12,7 @@ export default defineConfig({
       reporter: ["text-summary", "text"],
       thresholds: {
         // The game rules (docs/DESIGN.md, "Teste"): near-complete coverage, enforced in CI.
-        "packages/{runes,engine}/src/**": {
+        "packages/{runes,engine,props}/src/**": {
           statements: 98,
           branches: 92,
           functions: 98,

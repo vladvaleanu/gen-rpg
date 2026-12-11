@@ -345,15 +345,26 @@ export const NAME_MAX_WORDS = 4;
 
 const ROMANIAN_WORD = /^[a-zăâîșț]+(?:-[a-zăâîșț]+)*$/;
 
-const IN_WORLD_FORMS: ReadonlySet<string> = new Set(
-  IN_WORLD_NOUNS.flatMap((entry) => [entry.word, ...entry.forms].map(stripToComparable)),
-);
+const formsOf = (nouns: readonly NounEntry[]): ReadonlySet<string> =>
+  new Set(nouns.flatMap((entry) => [entry.word, ...entry.forms].map(stripToComparable)));
+
+const IN_WORLD_FORMS = formsOf(IN_WORLD_NOUNS);
 
 const matchesAny = (word: string, words: readonly string[], prefixes: readonly string[]) =>
   words.includes(word) || prefixes.some((prefix) => word.startsWith(prefix));
 
+export interface NameOptions {
+  /**
+   * Names of the objects in the props catalog (packages/props, PROP_NAME_NOUNS). A name may
+   * start with one of them, and they do not count as objects from outside the world
+   * („Pizza în flăcări”). runes cannot import props, which depends on it: the caller passes them.
+   */
+  readonly propNouns?: readonly NounEntry[];
+}
+
 /** Checks a proposed name against every name rule. */
-export function validateName(name: string): NameCheck {
+export function validateName(name: string, options: NameOptions = {}): NameCheck {
+  const propForms = formsOf(options.propNouns ?? []);
   const issues = new Set<NameIssue>();
   if (name !== name.trim() || /\s{2,}|[^\S ]/.test(name) || name.length === 0) {
     issues.add("format");
@@ -380,10 +391,15 @@ export function validateName(name: string): NameCheck {
     if (matchesAny(word, FORBIDDEN_VOCABULARY_WORDS, FORBIDDEN_VOCABULARY_PREFIXES)) {
       issues.add("forbidden_vocabulary");
     }
-    if (matchesAny(word, OUT_OF_WORLD_WORDS, OUT_OF_WORLD_PREFIXES)) issues.add("out_of_world");
+    // A prop is in the world only under its own forms: „pizza” passes, „pizzerie” does not.
+    if (!propForms.has(word) && matchesAny(word, OUT_OF_WORLD_WORDS, OUT_OF_WORLD_PREFIXES)) {
+      issues.add("out_of_world");
+    }
   }
   const head = comparable[0];
-  if (head === undefined || !IN_WORLD_FORMS.has(head)) issues.add("head_not_in_world");
+  if (head === undefined || !(IN_WORLD_FORMS.has(head) || propForms.has(head))) {
+    issues.add("head_not_in_world");
+  }
 
   return issues.size === 0 ? { ok: true } : { ok: false, issues: [...issues] };
 }
