@@ -66,7 +66,8 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
   teste cu acoperire (inclusiv `tools/doc-check`, care compară `docs/DESIGN.md` cu catalogul) și
   verificarea că `tools/balance-sim/report.md` e la zi (după o schimbare în catalog, rulează
   `pnpm sim` și fă commit la raport).
-- Producție: Railway, proiectul `gen-rpg`, serviciul `server`, deploy automat din `main`.
+- Producție: Railway, proiectul `gen-rpg`, serviciul `server`, deploy automat din `main`, la
+  https://arena-de-cenusa.up.railway.app (până la etapa 6, acolo e galeria de design din arhivă).
   Configurația e cod, în `.railway/railway.ts` (Railpack, Node din `.nvmrc`, health check pe
   `/health`, „Wait for CI”); se aplică cu `railway config plan`, apoi `railway config apply`.
   Schimbările doar în documente nu declanșează deploy. Vezi deciziile 0003 și 0004.
