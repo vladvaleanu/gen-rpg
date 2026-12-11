@@ -1,0 +1,371 @@
+import {
+  type ClassId,
+  catalog,
+  REJECTION_MESSAGES,
+  type RejectionCategory,
+  type RuneId,
+} from "@arena/runes";
+
+/**
+ * Every text the player sees, hand-written in Romanian (docs/DESIGN.md, "Reguli anti-slop" →
+ * "Text"; docs/screens/). Keys are grouped by screen. Rules, checked by ro.test.ts:
+ * short, second person, no exclamation marks, no emoji, ș and ț with a comma below, and never
+ * the forbidden vocabulary. Templates take only numbers and strings; game numbers come from the
+ * catalog or from server events, never from this file.
+ *
+ * Reused, not copied: rejection messages (`@arena/runes` messages.ts), rune labels
+ * (`runeLabel`), class labels and taglines (`CLASSES`) and spell descriptions (`describeSpell`).
+ */
+
+/**
+ * "1 tură", "2 ture", "20 de ture": Romanian counts take "de" when the last two digits are
+ * 00 or 20–99.
+ */
+export function count(n: number, one: string, many: string): string {
+  if (n === 1) return `1 ${one}`;
+  const lastTwo = Math.abs(n) % 100;
+  const withDe = n !== 0 && (lastTwo === 0 || lastTwo >= 20);
+  return `${n} ${withDe ? "de " : ""}${many}`;
+}
+
+const turns = (n: number) => count(n, "tură", "ture");
+const spells = (n: number) => count(n, "vrajă", "vrăji");
+
+/** Seconds as the HUD shows them: 0:18, 1:00. */
+export function clock(seconds: number): string {
+  const whole = Math.max(0, Math.ceil(seconds));
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+/** Tooltips for runes. Values are read from the catalog when the tooltip is built. */
+const runeTooltips: Readonly<Record<RuneId, () => string>> = {
+  projectile: () => `${catalog.forms.projectile.damage} damage direct.`,
+  wave: () => `${catalog.forms.wave.damage} damage. Scutul țintei contează doar pe jumătate.`,
+  pulse: () =>
+    `${catalog.forms.pulse.damage} damage la faza de atac a turei următoare. Adversarul îl vede venind.`,
+  orbit: () =>
+    `${catalog.forms.orbit.damage} damage și un scut de ${catalog.forms.orbit.selfShield} pe tine.`,
+  fire: () => "Elementul Magului. Permite Arsura. Explozia sparge scutul de gheață.",
+  frost: () =>
+    "Elementul Cavalerului. Permite Încetinirea. Scuturile tale sunt de gheață și sting arsura.",
+  explosion: () =>
+    `+${catalog.effects.explosion.bonusDamage} damage la prima lovitură. Sparge scutul de gheață înainte de impact.`,
+  burn: () =>
+    `${catalog.effects.burn.damagePerTurn} damage la finalul turei, ${turns(catalog.effects.burn.durationTurns)}. Trece prin scut. O stinge un scut de gheață.`,
+  pool: () =>
+    `${catalog.effects.pool.damagePerTurn} damage la finalul turei, ${turns(catalog.effects.pool.durationTurns)}. Trece prin scut și nu se stinge.`,
+  slow: () => `−${catalog.effects.slow.manaPenalty} mană la următoarea regenerare a țintei.`,
+  shield: () =>
+    `Absoarbe ${catalog.effects.shield.absorb} damage din lovituri directe, până la finalul turei următoare.`,
+  pierce: () => "Loviturile vrăjii ignoră complet scutul țintei.",
+  volley: () => `A doua lovitură, de ${catalog.effects.volley.secondHitDamage} damage.`,
+  dodge: () => "Anulează prima vrajă directă care te lovește tura asta.",
+};
+
+export const ro = {
+  common: {
+    gameTitle: "Arena de Cenușă",
+    mana: "mană",
+    manaAmount: (n: number) => `${n} mană`,
+    damage: (n: number) => `${n} damage`,
+    hp: (current: number, max: number) => `${current} / ${max}`,
+    hpLabel: "Viață",
+    manaLabel: "Mană",
+    turns,
+    spells,
+    you: "Tu",
+    versus: "contra",
+    back: "Înapoi",
+    cancel: "Renunță",
+    confirm: "Confirmă",
+    continue: "Continuă",
+    tryAgain: "Încearcă din nou",
+    serverUnreachable: "Arena nu răspunde. Încearcă din nou peste câteva clipe.",
+    keys: {
+      slots: "1–7",
+      incant: "Enter",
+      confirm: "Space",
+    },
+  },
+
+  /** 01 · Intrare */
+  entry: {
+    title: "Arena de Cenușă",
+    tagline: "Duel unu la unu. Vrăjile le scrii tu.",
+    nameLabel: "Numele tău",
+    namePlaceholder: "Cum te vede adversarul",
+    nameRule: "3–16 caractere",
+    submit: "Intră în arenă",
+    welcomeBack: (name: string) => `Bine ai revenit, ${name}.`,
+    notYou: "Alt nume",
+    errors: {
+      tooShort: "Numele are cel puțin 3 caractere.",
+      tooLong: "Numele are cel mult 16 caractere.",
+      characters: "Folosește litere, cifre, spațiu, - sau _.",
+      refused: "Alege alt nume.",
+    },
+  },
+
+  /** 02 · Alegerea clasei (labels and taglines come from CLASSES) */
+  classSelect: {
+    title: "Alege-ți clasa",
+    subtitle: "O poți schimba înainte de fiecare meci.",
+    hp: (n: number) => `${n} HP`,
+    elementLabel: "Element",
+    abilitiesLabel: "Abilități de bază",
+    selected: "Aleasă",
+    confirm: "Continuă",
+  },
+
+  /** 03 · Lobby */
+  lobby: {
+    title: "Lobby",
+    createRoom: "Creează cameră",
+    createHint: "Primești un link și un cod de trimis adversarului.",
+    joinRoom: "Intră în cameră",
+    codeLabel: "Codul camerei",
+    codeRule: "5 litere",
+    join: "Intră",
+    grimoire: "Grimoar",
+    grimoireHint: "Scrie vrăji și încearcă-le pe manechin.",
+    changeClass: "Schimbă clasa",
+    waitingTitle: "Aștepți un adversar",
+    waitingHint: "Trimite linkul sau codul. Meciul începe când intră.",
+    linkLabel: "Link",
+    copyLink: "Copiază linkul",
+    copyCode: "Copiază codul",
+    copied: "Copiat",
+    emptySlot: "Locul adversarului",
+    closeRoom: "Închide camera",
+    opponentJoined: (name: string) => `${name} a intrat în cameră.`,
+    errors: {
+      codeFormat: "Codul are 5 litere.",
+      notFound: "Nu există o cameră cu acest cod.",
+      full: "Camera e plină.",
+      closed: "Camera s-a închis.",
+    },
+  },
+
+  /** 04 · Pregătire */
+  preparation: {
+    title: "Pregătire",
+    subtitle: "Alege 3 vrăji din Grimoar pentru meciul ăsta.",
+    picked: (n: number, max: number) => `${n} din ${max}`,
+    pickMore: (n: number) => `Mai alege ${spells(n)}.`,
+    abilitiesLabel: "Abilitățile clasei",
+    grimoireLabel: "Din Grimoar",
+    improvisationLabel: "Improvizație",
+    improvisationHint: "O scrii în luptă.",
+    starterBadge: "de start",
+    starterHint: "Vrăjile de start. Scrie altele în Grimoar, din lobby.",
+    confirm: "Confirmă",
+    confirmed: "Ai confirmat. Aștepți adversarul.",
+    opponentPicking: (name: string) => `${name} alege`,
+    opponentReady: (name: string) => `${name} a confirmat`,
+    timeUp: "Timpul s-a scurs. Intri cu vrăjile alese.",
+    matchStarts: "Începe meciul.",
+  },
+
+  /** 05 · Luptă (HUD) */
+  battle: {
+    turn: (n: number) => `Tura ${n}`,
+    turnOfLimit: (n: number, limit: number) => `Tura ${n} din ${limit}`,
+    resolving: "Rezolvare",
+    timerPaused: "Timpul stă cât canalizezi.",
+    slots: {
+      abilities: "Abilități",
+      grimoire: "Grimoar",
+      improvisation: "Improvizație",
+      emptyImprovisation: "Scrie o incantație",
+      cooldown: (n: number) => `Reîncărcare: ${turns(n)}`,
+      onCooldown: (n: number) => `Revine în ${turns(n)}.`,
+      slotLabel: (name: string, mana: number, key: number) => `${name}, ${mana} mană, tasta ${key}`,
+    },
+    pass: "Pas",
+    passHint: "Nu faci nimic și păstrezi mana.",
+    cast: (mana: number) => `Aruncă · ${mana} mană`,
+    chosen: "Ai ales. Aștepți adversarul.",
+    autoPass: "Timpul s-a scurs. Ai trecut tura.",
+    pulsePending: "lovește tura următoare",
+    opponent: {
+      channeling: "canalizează",
+      ready: "a ales",
+      disconnected: "deconectat",
+    },
+    reveal: (name: string, spell: string) => `${name} aruncă ${spell}`,
+    log: {
+      title: "Jurnal",
+      show: "Arată jurnalul",
+      hide: "Ascunde jurnalul",
+      turnHeading: (n: number) => `Tura ${n}`,
+      cast: (who: string, spell: string) => `${who}: ${spell}`,
+      passed: (who: string) => `${who} trece tura`,
+      hit: (n: number) => `${n} damage`,
+      absorbed: (n: number) => `scutul oprește ${n}`,
+      shieldUp: (n: number) => `scut ${n}`,
+      iceShieldUp: (n: number) => `scut de gheață ${n}`,
+      iceShieldBroken: "explozia sparge scutul de gheață",
+      dodged: "se ferește",
+      burnTick: (n: number) => `arsură, ${n} damage`,
+      poolTick: (n: number) => `bazin, ${n} damage`,
+      burnExtinguished: "scutul de gheață stinge arsura",
+      slowed: (n: number) => `−${n} mană la regenerare`,
+      pulseLands: (n: number) => `pulsul lovește, ${n} damage`,
+      regen: (n: number) => `+${n} mană`,
+    },
+  },
+
+  /** 05 · Luptă and 09 · Grimoar: the incantation field, the spell card and the ritual */
+  incantation: {
+    label: "Incantație",
+    placeholder: "Descrie vraja: ce arunci și cum lovește.",
+    submit: "Incantează",
+    length: (n: number, max: number) => `${n} / ${max}`,
+    onePerTurn: "O incantație pe tură.",
+    usedThisTurn: "Ai folosit incantația turei.",
+    examplesLabel: "Încearcă",
+    examples: {
+      ashMage: ["Lance de foc care explodează", "Scut de cenușă care arde atacatorul"],
+      frostKnight: ["Ploaie de cioburi de gheață", "Val de brumă care îi amorțește mâinile"],
+    } satisfies Readonly<Record<ClassId, readonly string[]>>,
+    channelingLive: "Canalizezi incantația.",
+    settledLive: (name: string) => `${name} e gata.`,
+    replacesImprovisation: "Noua vrajă o înlocuiește pe cea din slotul de Improvizație.",
+    card: {
+      adjusted: "Ajustat",
+      adjustedHint: "Ai cerut mai mult decât încape. Runa tăiată a ieșit din buget.",
+      implicit: "implicit",
+      quoteHint: "Cuvintele tale. Adversarul vede doar numele și runele.",
+      balance: "Echilibru",
+      balanceValue: (power: number, budget: number) => `${power} / ${budget}p`,
+      cost: "Cost",
+      cooldown: "Reîncărcare",
+      cooldownValue: (n: number) => turns(n),
+      overTime: (n: number, duration: number) => `apoi ${n} pe tură, ${turns(duration)}`,
+      shield: (n: number) => `scut ${n}`,
+    },
+  },
+
+  /** 07 · Eșecuri: one pattern for every failure */
+  failures: {
+    rejection: REJECTION_MESSAGES,
+    rejectionCategories: {
+      healing: "Vindecare",
+      foreign_element: "Element străin",
+      control: "Control",
+      summon: "Invocare",
+      no_spell: "Fără vrajă",
+      moderation: "Cuvinte refuzate",
+    } satisfies Readonly<Record<RejectionCategory, string>>,
+    rejectedNote: "Ai folosit incantația turei.",
+    dissipated: "Incantația s-a risipit.",
+    dissipatedNote: "Poți încerca din nou tura asta.",
+    needMana: (need: number, have: number) => `Ai nevoie de ${need} mană, ai ${have}.`,
+    needManaNote: "Vraja rămâne în slot.",
+    rateLimited: "Grimoarul are nevoie de odihnă. Revino peste câteva minute.",
+  },
+
+  /** 08 · Rezultat */
+  result: {
+    victory: "Victorie",
+    defeat: "Înfrângere",
+    draw: "Egal",
+    reasons: {
+      opponentFell: (name: string, turn: number) => `${name} a căzut în tura ${turn}.`,
+      youFell: (turn: number) => `Ai căzut în tura ${turn}.`,
+      bothFell: (turn: number) => `Ați căzut amândoi în tura ${turn}.`,
+      turnLimit: (limit: number, yours: number, theirs: number) =>
+        `După tura ${limit}: ${yours}% din viață față de ${theirs}%.`,
+      turnLimitEven: (limit: number) => `După tura ${limit}, aveți același procent de viață.`,
+      opponentForfeit: (name: string) => `${name} a pierdut două ture la rând fără legătură.`,
+      youForfeit: "Ai pierdut două ture la rând fără legătură.",
+    },
+    stats: {
+      turns: "Ture",
+      totalDamage: "Damage total",
+      strongestSpell: "Vraja cea mai puternică",
+      improvisations: "Improvizații",
+    },
+    improvisationsTitle: "Improvizațiile tale",
+    keep: "Păstrează în Grimoar",
+    kept: "Păstrată în Grimoar",
+    keepRule: "Poți păstra una.",
+    noImprovisations: "N-ai improvizat în meciul ăsta.",
+    rematch: "Revanșă",
+    rematchWaiting: (name: string) => `Aștepți să accepte ${name}.`,
+    rematchOffered: (name: string) => `${name} vrea revanșă.`,
+    acceptRematch: "Acceptă",
+    backToLobby: "Înapoi în lobby",
+    opponentLeft: (name: string) => `${name} a ieșit din cameră.`,
+  },
+
+  /** 09 · Grimoar */
+  grimoire: {
+    title: "Grimoar",
+    subtitle: "Scrie vrăji, încearcă-le pe manechin, păstrează-le.",
+    yourSpells: "Vrăjile tale",
+    spellCount: (n: number) => spells(n),
+    newSpell: "Vrajă nouă",
+    steps: {
+      write: "Incantația",
+      runes: "Runele",
+      test: "Proba pe manechin",
+    },
+    runesEmpty: "Runele apar aici după ce incantezi.",
+    dummy: "Manechin",
+    testCast: "Aruncă pe manechin",
+    testAgain: "Încă o dată",
+    testEmpty: "Incantează o vrajă ca s-o încerci.",
+    save: "Păstrează în Grimoar",
+    saved: "Păstrată în Grimoar.",
+    alreadySaved: "E deja în Grimoar.",
+    remove: "Scoate din Grimoar",
+    removeConfirm: (name: string) => `Scoți ${name} din Grimoar?`,
+    backToLobby: "Înapoi în lobby",
+    starterBadge: "de start",
+  },
+
+  /** 10 · Reconectare */
+  reconnect: {
+    youLostTitle: "Ai pierdut legătura",
+    youLostBody: "Revii în meci de unde a rămas.",
+    retrying: "Încerci din nou",
+    timeLeft: (seconds: number) => `Mai ai ${seconds} s.`,
+    turnsPass: "Cât lipsești, turele tale trec cu Pas.",
+    forfeitRule: "Două ture pierdute la rând înseamnă înfrângere.",
+    retryNow: "Reîncearcă acum",
+    back: "Ai revenit.",
+    opponentLost: (name: string) => `${name} a pierdut legătura.`,
+    opponentTimeLeft: (seconds: number) =>
+      `Are ${seconds} s să revină. Turele trec cu Pas până atunci.`,
+    opponentBack: (name: string) => `${name} a revenit.`,
+    expired: "Legătura nu a revenit la timp. Meciul s-a încheiat.",
+  },
+
+  /** Tooltips: statuses on characters and runes on spell cards (DESIGN.md, "Principii UX") */
+  statuses: {
+    burn: "Arsură",
+    pool: "Bazin",
+    slow: "Încetinire",
+    shield: "Scut",
+    iceShield: "Scut de gheață",
+    dodge: "Eschivă",
+    pulse: "Puls în așteptare",
+  },
+  statusTooltips: {
+    burn: (damage: number, turnsLeft: number) =>
+      `${damage} damage la finalul turei, încă ${turns(turnsLeft)}. Trece prin scut. O stinge un scut de gheață.`,
+    pool: (damage: number, turnsLeft: number) =>
+      `${damage} damage la finalul turei, încă ${turns(turnsLeft)}. Trece prin scut.`,
+    slow: (penalty: number) => `−${penalty} mană la următoarea regenerare.`,
+    shield: (absorb: number) =>
+      `Oprește încă ${absorb} damage din lovituri directe, până la finalul turei următoare.`,
+    iceShield: (absorb: number) =>
+      `Oprește încă ${absorb} damage din lovituri directe și stinge arsura. Explozia îl sparge.`,
+    dodge: "Anulează prima vrajă directă care te lovește tura asta.",
+    pulse: (damage: number) => `${damage} damage la faza de atac a turei următoare.`,
+  },
+  runeTooltips,
+} as const;
+
+export type Copy = typeof ro;
