@@ -116,3 +116,5 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 - O decizie nouă de arhitectură = un fișier scurt în `docs/decisions/` (NNNN-titlu.md).
 - Testele acoperă complet `runes` și `engine` (praguri în `vitest.config.ts`); fiecare rună are
   cel puțin un test. O schimbare în `docs/DESIGN.md` sau în catalog se face în ambele locuri.
+- O regulă nouă în motor are test propriu, iar dacă e un invariant (o limită, o conservare),
+  intră și în testele pe proprietăți (`packages/engine/src/properties.test.ts`).

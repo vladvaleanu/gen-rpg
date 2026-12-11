@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 13 (12 dec 2026):** testele pe proprietăți ale motorului (etapa 3, PR 3.4).
 - **Revizia 12 (12 dec 2026):** jurnalul meciului (pornire + intrări) și testele golden (etapa 3, PR 3.3).
 - **Revizia 11 (12 dec 2026):** precizări din motor (PR 3.2): HP-ul se verifică după întreaga fază de atac; scutul pierde doar cât a absorbit; reîncărcarea începe după tura aruncării; limitele favoarei și a treia aruncare stau în catalog.
 - **Revizia 10 (12 dec 2026):** trei clarificări pentru motor: Eschiva anulează doar loviturile directe; la 0 HP în faza de atac meciul se oprește (rămâne doar favoarea turei); improvizația aduce favoare doar la prima aruncare.
@@ -154,6 +155,7 @@ Motorul întoarce, pentru fiecare tură, starea nouă și lista ordonată a even
   Serverul alege din ea ce vede fiecare client (vezi „Multiplayer”).
 - **Un meci se poate relua.** Pornirea (seed-ul, clasele, vrăjile din Grimoar) plus intrările fiecărei ture (slotul ales sau pas, improvizația nouă) dau mereu aceleași evenimente. Pornirea și intrările formează jurnalul meciului: e tot ce trebuie păstrat, iar reluat dă același meci. Pe asta se sprijină testele „golden”, duelurile simulate și reconectarea.
 - **Testele golden** joacă meciuri scriptate cap-coadă (`packages/engine/src/golden.test.ts`) și compară fiecare eveniment cu fișierele din `packages/engine/src/__golden__/`. O schimbare de reguli sau de catalog apare acolo ca diferență: după o schimbare voită, fișierele se actualizează cu `pnpm test -u`, iar diferența se verifică în PR.
+- **Testele pe proprietăți** (`packages/engine/src/properties.test.ts`, cu fast-check) joacă mii de meciuri generate, cu alegeri legale dar arbitrare, de la un seed fix. După fiecare tură verifică: HP între 0 și maxim, care nu crește și scade exact cu damage-ul din evenimente; mana între 0 și 10, care se mișcă exact cu ce s-a plătit și regenerat; scuturi, efecte și reîncărcări nenegative; favoarea între 0 și 5, cu sursele egale cu evenimentele; evenimente valide, în ordinea fazelor. Fiecare meci se termină până la tura 12, iar același jurnal dă același meci. Un test verifică și că generatorul ajunge la fiecare tip de eveniment.
 
 ## Catalogul de rune
 
@@ -553,7 +555,7 @@ arena/
 | Model de limbaj | API Anthropic, model rapid, configurabil din variabilele de mediu | ieșire structurată fiabilă; în spatele interfeței `SpellInterpreter`, deci înlocuibil |
 | Model de imagini | de ales după un test (vezi „Întrebări deschise”) | doar pentru obiectele noi din recuzită; în spatele interfeței `PropGenerator`, deci înlocuibil |
 | Validare | zod | aceeași schemă pentru model, server și client |
-| Teste | Vitest | motorul și runele au acoperire completă |
+| Teste | Vitest, fast-check | motorul și runele au acoperire completă; motorul are și teste golden și teste pe proprietăți |
 | Calitate cod | Biome (lint + format) | un singur instrument |
 | Găzduire | Railway: proiectul `gen-rpg`, deploy automat din GitHub (`vladvaleanu/gen-rpg`, ramura `main`) | fără server de administrat; HTTPS și WebSocket incluse; deploy la fiecare push |
 
