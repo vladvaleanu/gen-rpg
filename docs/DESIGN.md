@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 18 (12 dec 2026):** terenul de joc (etapa 3, PR 3.8): modul local la `/teren`, pe server, cu `MockInterpreter` și Golemul ca adversar de test.
 - **Revizia 17 (12 dec 2026):** interpretorul (etapa 4, PR 4.1): pachetul `packages/interpreter`, `MockInterpreter` pe cuvintele lexiconului, cuvinte noi în lexicon (lexicon v2), cuvintele de respingere ale mock-ului.
 - **Revizia 16 (12 dec 2026):** echilibrul după dueluri (PR 3.7, decizia lui Vlad): HP-ul Magului 100 → 70, al Cavalerului 130 → 90, ca meciurile să dureze 5–7 ture; Lama rece rămâne Val + Ger + Străpungere; pragul duelurilor oprește CI-ul. Catalogul trece la echilibru v2.
 - **Revizia 15 (12 dec 2026):** duelurile simulate în raportul de echilibru; egalul contează pe jumătate în scorul claselor (etapa 3, PR 3.6).
@@ -433,6 +434,7 @@ Doi jucători pe același calculator, pentru terenul de joc și playtesturi.
 - **Timpul:** fiecare jucător are cele 30 s ale lui, pornite la „Sunt gata”.
 - **Grimoarul:** al doilea jucător are doar vrăjile de start.
 - **Specificația:** `docs/screens/11-mod-local.md`.
+- **Terenul de joc** e la `/teren` pe server (și pe Railway): o pagină fără grafică, cu modul local, motorul pe server și incantațiile citite de `MockInterpreter`. Ambii jucători au abilitățile clasei și Improvizația, fără Grimoar. Al doilea poate fi Golemul, care alege singur cu strategia mixtă. Textele vin din `apps/client/src/copy/ro.ts`. Meciurile stau în memorie, cel mult 100, șterse după 6 ore fără activitate. Vezi `docs/decisions/0009-teren-de-joc.md`.
 
 ### Principii UX
 

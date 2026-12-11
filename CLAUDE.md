@@ -22,7 +22,8 @@ Deciziile noi de design se trec în document; cele de arhitectură, în `docs/de
 
 ```
 pnpm install      # dependențe
-pnpm dev          # pornește ce are script de dev (acum: serverul, pe portul 2567)
+pnpm dev          # pornește ce are script de dev (acum: serverul, pe portul 2567;
+                  #   terenul de joc la http://localhost:2567/teren)
 pnpm test         # Vitest, toate pachetele, inclusiv verificarea docs/DESIGN.md
 pnpm test:coverage  # la fel, cu pragurile de acoperire pentru runes și engine (în CI)
 pnpm test -u        # actualizează testele golden după o schimbare voită de reguli sau de catalog
