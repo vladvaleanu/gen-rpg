@@ -14,6 +14,7 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 | Tokenurile de design, în cod | `apps/client/src/theme/tokens.ts` | test de contrast (4,5:1) |
 | Specificațiile ecranelor | [`screens/`](screens/) | aprobarea lui Vlad |
 | Mockup-urile | [canvasul de mockup-uri](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss) | aprobarea lui Vlad |
+| Istoria mockup-urilor și a designurilor, pe revizii | [`design-archive/`](design-archive/) | nimic nu se șterge |
 | Textele interfeței | `apps/client/src/copy/ro.ts` | test de vocabular și diacritice |
 | Mesajele de respingere | `packages/runes/src/messages.ts`, oglindite în `DESIGN.md` | `tools/doc-check` |
 | Decizii de arhitectură | [`decisions/`](decisions/) | — |
@@ -49,5 +50,6 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 - Numele componentelor sunt cele din design system (`SpellCard`, `AbilitySlot`, `RuneChip`…), identice
   în documente, mockup-uri și cod.
 - Fișierele din `screens/` au forma `NN-ecran.md`, în ordinea fluxului de ecrane.
+- Orice mockup sau design arătat lui Vlad se arhivează în `design-archive/`, după regulile de acolo.
 - O decizie de arhitectură înseamnă un fișier nou în `decisions/` (`NNNN-titlu.md`); o decizie de joc
   sau de design se trece în `DESIGN.md`.

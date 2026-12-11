@@ -15,6 +15,8 @@ Deciziile noi de design se trec în document; cele de arhitectură, în `docs/de
 - Un ecran se construiește după specificația lui din `docs/screens/`, cu componente din
   `docs/design-system/`; o componentă nouă intră întâi în design system.
 - Roadmap: milestone-urile A–I și issues pe GitHub; fiecare PR închide un issue („Closes #N”).
+- Arhiva de design: `docs/design-archive/`. Orice mockup sau design arătat lui Vlad se arhivează
+  pe revizii, în PR-ul care îl prezintă; nimic nu se șterge (regulile sunt în README-ul arhivei).
 
 ## Comenzi
 
