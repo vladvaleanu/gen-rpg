@@ -1,3 +1,5 @@
+Closes #
+
 ## Ce face
 
 <!-- Una-două fraze. Leagă issue-ul sau etapa: „Etapa 3 — Motor de luptă”. -->
