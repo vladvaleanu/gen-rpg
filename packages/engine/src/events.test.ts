@@ -112,7 +112,7 @@ const SAMPLES: Record<string, MatchEvent> = {
     status: "burn",
     reason: "extinguished",
   },
-  matchEnded: { type: "matchEnded", phase: "attack", winner: null, reason: "knockout" },
+  matchEnded: { type: "matchEnded", phase: "end", winner: null, reason: "knockout" },
 };
 
 describe("event types", () => {
