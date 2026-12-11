@@ -21,15 +21,15 @@ element, felul de a lupta.
 | Regiune | Poziție | Conținut |
 | --- | --- | --- |
 | Antet | sus, centrat | `ro.classSelect.title` (Cinzel), `ro.classSelect.subtitle` |
-| Cărți | centru, două `ClassCard` alăturate, ~520 × 600 px fiecare, 48 px între ele | portret, nume, HP, element, frază, abilități |
+| Cărți | centru, două `ClassCard` alăturate, ~380 × 470 px fiecare, 32 px între ele, într-un grup radio | portret, nume, element, HP, frază |
 | Acțiune | jos, centrat | `Button` principal `ro.classSelect.confirm` |
 
-Fiecare `ClassCard`, de sus în jos: portretul vectorial (~280 px înălțime, lumină doar în punctele magice),
-numele clasei (Cinzel 700), rândul cu `ro.classSelect.hp(n)` și elementul (`RuneChip` cu iconița și culoarea
-elementului), fraza clasei, apoi `ro.classSelect.abilitiesLabel` cu cele 3 abilități de bază (nume + cost în
-mană, JetBrains Mono).
+Fiecare `ClassCard`, după anatomia din design system: portretul vectorial (~190 px înălțime, lumină doar în
+punctele magice), numele clasei (Cinzel 26), rândul cu elementul (chip cu iconița și culoarea elementului) și
+`ro.classSelect.hp(n)` (JetBrains Mono 15), apoi fraza clasei. Abilitățile de bază nu apar pe card: le vezi
+în Pregătire, ca primele trei sloturi (`ro.classSelect.abilitiesLabel` rămâne pentru tooltip-ul portretului).
 
-La 1280 px cărțile se îngustează la ~480 px; portretul își păstrează proporția.
+La 1280 px dimensiunile rămân: cele două cărți încap cu margini largi.
 
 ## Componente
 
@@ -54,7 +54,7 @@ La 1280 px cărțile se îngustează la ~480 px; portretul își păstrează pro
 | Numele clasei, fraza | `CLASSES[id].label`, `CLASSES[id].tagline` (`@arena/runes`) |
 | HP | `classHp(id)` |
 | Element | `runeLabel(CLASSES[id].element)`; paleta din tokenurile elementului |
-| Abilitățile și costul lor | `CLASSES[id].baseAbilities`; costul din `resolveStats(abilityRunes(id, ability)).mana` |
+| Abilitățile din tooltip-ul portretului | `CLASSES[id].baseAbilities`; costul din `resolveStats(abilityRunes(id, ability)).mana` |
 | Portretul | ilustrație vectorială din client (`DESIGN.md`, „Clase”, rândul „Portret”) |
 | Clasa aleasă | `localStorage` și profilul jucătorului de pe server |
 
@@ -63,7 +63,7 @@ La 1280 px cărțile se îngustează la ~480 px; portretul își păstrează pro
 - Clic pe o carte o alege. Cărțile sunt un grup de opțiuni (`radiogroup`): săgețile stânga/dreapta mută
   alegerea, Tab duce la buton.
 - Enter sau `ro.classSelect.confirm` salvează și merge mai departe.
-- Hover pe abilitate arată `Tooltip` cu descrierea ei (`describeSpell`) și cifrele din `resolveStats`.
+- Hover sau focus pe portret arată `Tooltip` cu cele 3 abilități de bază (`ro.classSelect.abilitiesLabel`), fiecare cu costul în mană.
 
 ## Texte
 
@@ -87,7 +87,7 @@ La 1280 px cărțile se îngustează la ~480 px; portretul își păstrează pro
 
 ## Criterii de acceptare
 
-- [ ] Ambele cărți arată HP-ul, elementul, fraza și cele 3 abilități cu cost, toate din `@arena/runes`.
+- [ ] Ambele cărți arată HP-ul, elementul și fraza, toate din `@arena/runes`; abilitățile apar în tooltip-ul portretului.
 - [ ] Nicio cifră nu e scrisă în client.
 - [ ] Clasa aleasă se păstrează la reîncărcarea paginii și pe server.
 - [ ] Tastatura alege o clasă și confirmă fără mouse.

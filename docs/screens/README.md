@@ -1,7 +1,9 @@
 # Specificațiile ecranelor
 
 Contractul pentru PR-urile care construiesc clientul (etapele 6–8). Fiecare ecran are un fișier aici și
-una sau mai multe pagini în [canvasul de mockup-uri](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss).
+una sau mai multe pagini în [canvasul de mockup-uri](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss)
+(„Arena de Cenușă — mockup-uri”, pagina „Ecrane · rev2”). Revizia arhivată a mockup-urilor, cu capturi PNG,
+e în [`../design-archive/mockups/rev2-2026-12-11/`](../design-archive/mockups/rev2-2026-12-11/).
 
 Ierarhia (vezi [`../README.md`](../README.md)): `DESIGN.md` → design system → specificațiile ecranelor →
 mockup-uri → cod. `DESIGN.md` câștigă în fața specificației; specificația câștigă în fața mockup-ului.
@@ -55,16 +57,16 @@ clasă salvată).
 | [02-clasa.md](02-clasa.md) | [02 · Alegerea clasei](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Clasa) | 6.3 ([#24](https://github.com/vladvaleanu/gen-rpg/issues/24)) |
 | [03-lobby.md](03-lobby.md) | [03 · Lobby](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lobby), [03 · Lobby — aștepți adversarul](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lobby-asteptare) | 6.3 ([#24](https://github.com/vladvaleanu/gen-rpg/issues/24)) |
 | [04-pregatire.md](04-pregatire.md) | [04 · Pregătire](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Pregatire) | 6.3 ([#24](https://github.com/vladvaleanu/gen-rpg/issues/24)) |
-| [05-lupta.md](05-lupta.md) | [alegere](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Main), [prima tură](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-prima-tura), [canalizare](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-canalizare), [rezolvare](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-rezolvare) | 8.1 ([#30](https://github.com/vladvaleanu/gen-rpg/issues/30)), 8.2 ([#31](https://github.com/vladvaleanu/gen-rpg/issues/31)), 8.3 ([#32](https://github.com/vladvaleanu/gen-rpg/issues/32)) |
+| [05-lupta.md](05-lupta.md) | [alegere](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-alegere), [prima tură](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-prima-tura), [canalizare](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-canalizare), [rezolvare](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-rezolvare) | 8.1 ([#30](https://github.com/vladvaleanu/gen-rpg/issues/30)), 8.2 ([#31](https://github.com/vladvaleanu/gen-rpg/issues/31)), 8.3 ([#32](https://github.com/vladvaleanu/gen-rpg/issues/32)) |
 | [06-ritual.md](06-ritual.md) | [06 · Ritualul de incantație](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Ritual) | 7.4 ([#29](https://github.com/vladvaleanu/gen-rpg/issues/29)) |
 | [07-esecuri.md](07-esecuri.md) | [07 · Eșecuri](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Esecuri) | 8.2 ([#31](https://github.com/vladvaleanu/gen-rpg/issues/31)), 6.4 ([#25](https://github.com/vladvaleanu/gen-rpg/issues/25)), 7.4 ([#29](https://github.com/vladvaleanu/gen-rpg/issues/29)) |
 | [08-rezultat.md](08-rezultat.md) | [victorie](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Rezultat-victorie), [înfrângere](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Rezultat-infrangere), [egal](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Rezultat-egal) | 8.4 ([#33](https://github.com/vladvaleanu/gen-rpg/issues/33)); o variantă minimă în 6.3 |
-| [09-grimoar.md](09-grimoar.md) | [09 · Grimoar](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Atelier) | 6.4 ([#25](https://github.com/vladvaleanu/gen-rpg/issues/25)); manechinul cu 7.1/7.2 ([#26](https://github.com/vladvaleanu/gen-rpg/issues/26), [#27](https://github.com/vladvaleanu/gen-rpg/issues/27)) |
+| [09-grimoar.md](09-grimoar.md) | [09 · Grimoar](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Grimoar) | 6.4 ([#25](https://github.com/vladvaleanu/gen-rpg/issues/25)); manechinul cu 7.1/7.2 ([#26](https://github.com/vladvaleanu/gen-rpg/issues/26), [#27](https://github.com/vladvaleanu/gen-rpg/issues/27)) |
 | [10-reconectare.md](10-reconectare.md) | [tu](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Reconectare), [adversarul](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Reconectare-adversar) | server 5.3 ([#17](https://github.com/vladvaleanu/gen-rpg/issues/17)); client 8.3 ([#32](https://github.com/vladvaleanu/gen-rpg/issues/32)) |
 
 Componentele, cu toate stările lor, apar în `/ui-lab`, PR 6.2 ([#23](https://github.com/vladvaleanu/gen-rpg/issues/23)).
 
-**În afara prototipului:** pagina [Bazar · După prototip](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Piata)
+**În afara prototipului:** pagina [Bazar · După prototip](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Bazar)
 rămâne pe canvas ca direcție pentru mai târziu (vezi `DESIGN.md`, „După prototip”). Nu are specificație și nu
 se construiește acum.
 
@@ -73,8 +75,8 @@ se construiește acum.
 - **Secțiunile fiecărei specificații**, în ordine: antet (pagini în canvas, PR, componente), Scop, Intrare și
   ieșire, Regiuni, Componente, Stări, Date, Interacțiuni și tastatură, Texte, Accesibilitate, Criterii de
   acceptare, Propuneri și întrebări deschise.
-- **Componentele** poartă numele din design system ([`../design-system/`](../design-system/) și artefactul
-  „Arena de Cenușă — design system”, încă nepublicat): `Button`, `Panel`, `AbilitySlot`, `RuneChip`,
+- **Componentele** poartă numele din design system ([`../design-system/`](../design-system/), PR #39, și artefactul
+  [„Arena de Cenușă — design system”](https://claude.ai/artifact/MpsRM9v9ArLbkoKAtK9GPa)): `Button`, `Panel`, `AbilitySlot`, `RuneChip`,
   `SpellCard`, `HpBar`, `ManaPips`, `StatusChip`, `Tooltip`, `FailureMessage`, `NamePlate`, `TurnTimer`,
   `RuneCircle`, `TurnLogEntry`, `IncantationField`, `ClassCard`, `RoomCode`, `ResultSummary`. Un ecran nu
   inventează componente: ce lipsește e trecut la „Componente noi propuse pentru design system” și intră
@@ -101,7 +103,7 @@ se construiește acum.
 - **Ton:** scurt, direct, la persoana a doua, fără exclamații și fără emoji. Vocabular: incantație, a
   descifra, rune, a canaliza, grimoar.
 - **Accesibilitate:** contrast minim 4,5:1 pe text; stările se disting prin iconiță și text, nu doar prin
-  culoare; focus vizibil (contur `gold`) pe orice control; butoane reale, câmpuri cu `label`; `lang="ro"`;
+  culoare; focus vizibil (inel `text` de 2 px, la 2 px distanță; selecția e contur `gold`, iar cele două nu se confundă) pe orice control; butoane reale, câmpuri cu `label`; `lang="ro"`;
   mesajele care apar singure (jurnal, rezultatul incantației, eșecuri) se anunță cu `aria-live="polite"`.
 - **Mișcare redusă:** cu `prefers-reduced-motion`, rotațiile devin estompări, fără tremur de ecran, fără
   hit-stop, cifrele de damage apar pe loc, fără zbor.

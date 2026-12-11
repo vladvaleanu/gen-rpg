@@ -134,7 +134,12 @@ export const ro = {
     linkLabel: "Link",
     copyLink: "Copiază linkul",
     copyCode: "Copiază codul",
-    copied: "Copiat",
+    linkCopied: "Link copiat",
+    codeCopied: "Cod copiat",
+    subtitle: "Creează o cameră sau intră cu un cod.",
+    codeHint: "5 litere. Poți lipi și linkul.",
+    openGrimoire: "Deschide Grimoarul",
+    grimoireCount: (n: number) => `Ai ${spells(n)}.`,
     emptySlot: "Locul adversarului",
     closeRoom: "Închide camera",
     opponentJoined: (name: string) => `${name} a intrat în cameră.`,
@@ -172,6 +177,13 @@ export const ro = {
     turnOfLimit: (n: number, limit: number) => `Tura ${n} din ${limit}`,
     resolving: "Rezolvare",
     timerPaused: "Timpul stă cât canalizezi.",
+    timerLine: {
+      choose: "Alege o acțiune",
+      chosen: "Aștepți adversarul",
+      expired: "Pas.",
+    },
+    cardEmpty: "Alege o vrajă cu tastele 1–7 sau scrie o incantație.",
+    cardEmptyHint: "Space confirmă tura. Pas o trece fără nimic.",
     slots: {
       abilities: "Abilități",
       grimoire: "Grimoar",
@@ -190,7 +202,7 @@ export const ro = {
     opponent: {
       channeling: "canalizează",
       ready: "a ales",
-      disconnected: "deconectat",
+      reconnecting: (time: string) => `se reconectează · ${time}`,
     },
     reveal: (name: string, spell: string) => `${name} aruncă ${spell}`,
     log: {
@@ -217,7 +229,8 @@ export const ro = {
 
   /** 05 · Luptă and 09 · Grimoar: the incantation field, the spell card and the ritual */
   incantation: {
-    label: "Incantație",
+    label: "Grimoar",
+    submitHint: "Enter incantează",
     placeholder: "Descrie vraja: ce arunci și cum lovește.",
     submit: "Incantează",
     length: (n: number, max: number) => `${n} / ${max}`,
@@ -234,7 +247,11 @@ export const ro = {
     card: {
       adjusted: "Ajustat",
       adjustedHint: "Ai cerut mai mult decât încape. Runa tăiată a ieșit din buget.",
-      implicit: "implicit",
+      implicit: "implicită",
+      pertinent: "Pertinentă",
+      cutLabel: "Tăiate ca să încapă",
+      chosen: "Aleasă",
+      cooldownLeft: (n: number) => `Reîncărcare: încă ${turns(n)}`,
       quoteHint: "Cuvintele tale. Adversarul vede doar numele și runele.",
       balance: "Echilibru",
       balanceValue: (power: number, budget: number) => `${power} / ${budget}p`,
@@ -323,6 +340,9 @@ export const ro = {
     removeConfirm: (name: string) => `Scoți ${name} din Grimoar?`,
     backToLobby: "Înapoi în lobby",
     starterBadge: "de start",
+    unsaved: "nepăstrată",
+    minimumSpells: "Păstrează cel puțin 3 vrăji pentru meci.",
+    privateNote: "Textul îl vezi doar tu. Adversarul vede numele și runele.",
   },
 
   /** 10 · Reconectare */

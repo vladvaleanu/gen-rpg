@@ -93,7 +93,7 @@ o estompare a cercului; durata minimă rămâne 1,2 s.
 | `ro.incantation.channelingLive` | Canalizezi incantația. |
 | `ro.incantation.settledLive(name)` | {name} e gata. |
 | `ro.incantation.card.adjusted` | Ajustat |
-| `ro.incantation.card.implicit` | implicit |
+| `ro.incantation.card.implicit` | implicită |
 | `ro.failures.dissipated` | Incantația s-a risipit. |
 | `ro.failures.dissipatedNote` | Poți încerca din nou tura asta. |
 | `ro.failures.rejection[category][classId]` | mesajul categoriei (din `@arena/runes`) |

@@ -1,6 +1,6 @@
 # 05 · Luptă
 
-**Canvas:** [05 · Luptă — alegere](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Main) (referința de
+**Canvas:** [05 · Luptă — alegere](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-alegere) (referința de
 stil), [05 · Luptă — prima tură](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-prima-tura),
 [05 · Luptă — canalizare](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-canalizare),
 [05 · Luptă — rezolvare](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lupta-rezolvare) ·
@@ -35,7 +35,7 @@ Referință 1440×900. Scena PixiJS ocupă tot ecranul; HUD-ul Svelte stă deasu
 | Plăcuța ta | stânga-sus, 430 × ~92 px | `NamePlate`: portret, nume, clasă, `HpBar`, `ManaPips`, `StatusChip`-uri |
 | Jurnalul | sub plăcuța ta, ~360 px lățime, pliabil | `TurnLogEntry` pentru ultima tură rezolvată; pliat: un buton „Jurnal · Tura N” |
 | Timpul | centru-sus, ~300 px | `ro.battle.turn(n)` (Cinzel), `TurnTimer`; în canalizare devine `RuneCircle` |
-| Plăcuța adversarului | dreapta-sus, 430 × ~92 px, în oglindă | `NamePlate` cu indicatorul `canalizează` / `a ales` / `deconectat` |
+| Plăcuța adversarului | dreapta-sus, 430 × ~92 px, în oglindă | `NamePlate` cu indicatorul `canalizează` / `a ales` / `se reconectează · 0:48` |
 | Scena | tot ecranul, personajele la ~y 570 | Magul stânga, Cavalerul dreapta; cercul de canalizare, efectele, cifrele de damage |
 | Bara de jos | jos, lățime totală minus 48 px, ~248 px înălțime, `Panel` | stânga: `IncantationField` și rândul de 7 `AbilitySlot` + `Pas`; dreapta: `SpellCard` (480 px) |
 
@@ -65,7 +65,7 @@ rămân 56 × 56 px.
   `ro.incantation.onePerTurn`; prima dată, exemplele clicabile.
 - **`SpellCard`**: vraja slotului selectat (vezi „SpellCard” mai jos).
 - **`TurnLogEntry`**: o linie pe eveniment, cu iconiță și culoarea elementului pe cifre.
-- **`FailureMessage`**: în locul `SpellCard` sau deasupra câmpului; tiparul e în [07](07-esecuri.md).
+- **`FailureMessage`**: deasupra câmpului de incantație, pentru orice eșec; tiparul e în [07](07-esecuri.md).
 
 ### SpellCard
 
@@ -100,7 +100,7 @@ De sus în jos:
 | Ai ales | sloturile și câmpul se blochează; `ro.battle.chosen` sub sloturi; slotul ales rămâne marcat |
 | Adversarul canalizează | `ro.battle.opponent.channeling` în plăcuța lui; în scenă, cerc de rune la picioarele lui și aură discretă |
 | Adversarul a ales | `ro.battle.opponent.ready` cu bifă |
-| Ultimele 5 s | `TurnTimer` crește în grosime, clepsidra se golește vizibil, cifrele trec pe `hp`; forma și textul se schimbă, nu doar culoarea |
+| Ultimele 10 s | clepsidra din `TurnTimer` pulsează o dată pe secundă (opacitate); fără roșu și fără bară; cifrele rămân `text` |
 | Timp expirat | dacă n-ai ales, pas automat: `ro.battle.autoPass` |
 
 ### Incantația (în `choosing`)
@@ -183,10 +183,10 @@ De sus în jos:
 | `ro.battle.chosen` | Ai ales. Aștepți adversarul. |
 | `ro.battle.autoPass` | Timpul s-a scurs. Ai trecut tura. |
 | `ro.battle.pulsePending` | lovește tura următoare |
-| `ro.battle.opponent.channeling` / `.ready` / `.disconnected` | canalizează / a ales / deconectat |
+| `ro.battle.opponent.channeling` / `.ready` / `.reconnecting(time)` | canalizează / a ales / se reconectează · 0:48 |
 | `ro.battle.reveal(name, spell)` | {name} aruncă {spell} |
 | `ro.battle.log.*` | Jurnal, Arată jurnalul, Ascunde jurnalul, Tura {n}, {who}: {spell}, {who} trece tura, {n} damage, scutul oprește {n}, scut {n}, scut de gheață {n}, explozia sparge scutul de gheață, se ferește, arsură, {n} damage, bazin, {n} damage, scutul de gheață stinge arsura, −{n} mană la regenerare, pulsul lovește, {n} damage, +{n} mană |
-| `ro.incantation.label` | Incantație |
+| `ro.incantation.label` / `ro.incantation.submitHint` | Grimoar / Enter incantează |
 | `ro.incantation.placeholder` | Descrie vraja: ce arunci și cum lovește. |
 | `ro.incantation.submit` | Incantează |
 | `ro.incantation.length(n, max)` | {n} / {max} |

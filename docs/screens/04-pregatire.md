@@ -108,7 +108,7 @@ La 1280 px lista se îngustează; bara meciului își păstrează lățimea.
 ## Propuneri și întrebări deschise
 
 - **Vrăjile de start** nu sunt definite în `DESIGN.md` („3 vrăji de start pe clasă”). Propunere:
-  - Mag: „Lance de jar” (Proiectil + Foc + Explozie, „Lance de foc care explodează”, 26 damage, 3 mană);
+  - Mag: „Suliță de foc” (Proiectil + Foc + Explozie, „Lance de foc care explodează”, 26 damage, 3 mană);
     „Inel de cenușă” (Orbită + Foc + Scut + Arsură, „Scut de cenușă care arde atacatorul”, 8 damage, scut
     25, arsură 6 × 2, 4 mană); „Meteor de jar” (Puls + Foc + Explozie, „Un meteor de foc cade din cer și
     explodează”, 30 damage în tura următoare, 3 mană).

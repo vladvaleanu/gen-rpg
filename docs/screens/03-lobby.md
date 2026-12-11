@@ -73,7 +73,7 @@ La 1280 px panourile Creează / Intră se îngustează la ~520 px; nimic nu trec
 | Camera s-a închis | `ro.lobby.errors.closed` (și când creatorul închide camera în timp ce intri) |
 | Server indisponibil | `ro.common.serverUnreachable` |
 | Așteptare | portretul tău și locul gol; locul gol respiră lent (opacitate), fără spinner |
-| Copiat | butonul apăsat arată `ro.lobby.copied` cu bifă, 2 s, apoi revine |
+| Copiat | butonul apăsat arată `ro.lobby.linkCopied` (sau `ro.lobby.codeCopied`) cu bifă, 2 s, apoi revine |
 | Adversar intrat | portretul lui ocupă locul gol, `ro.lobby.opponentJoined(name)`, apoi trecerea în Pregătire |
 | Reconectare | doar în cameră; vezi [10](10-reconectare.md) |
 
@@ -117,7 +117,7 @@ cod), nu mesajele din tabelul „Multiplayer” → „Mesaje”.
 | `ro.lobby.linkLabel` | Link |
 | `ro.lobby.copyLink` | Copiază linkul |
 | `ro.lobby.copyCode` | Copiază codul |
-| `ro.lobby.copied` | Copiat |
+| `ro.lobby.linkCopied` / `ro.lobby.codeCopied` | Link copiat / Cod copiat |
 | `ro.lobby.emptySlot` | Locul adversarului |
 | `ro.lobby.closeRoom` | Închide camera |
 | `ro.lobby.opponentJoined(name)` | {name} a intrat în cameră. |

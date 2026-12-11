@@ -1,6 +1,6 @@
 # 09 · Grimoar
 
-**Canvas:** [09 · Grimoar](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Atelier) ·
+**Canvas:** [09 · Grimoar](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Grimoar) ·
 **PR:** 6.4 Grimoarul din lobby ([#25](https://github.com/vladvaleanu/gen-rpg/issues/25)); proba pe manechin
 vine cu scena, 7.1 ([#26](https://github.com/vladvaleanu/gen-rpg/issues/26)) și 7.2
 ([#27](https://github.com/vladvaleanu/gen-rpg/issues/27)); ritualul din 7.4
@@ -128,4 +128,4 @@ La 1280 px lista din stânga scade la 300 px; scena probei își păstrează pro
   3 vrăji ale clasei (text nou, vezi `grimoire.minimumSpells` mai jos).
 - **Mărimea Grimoarului** (propunere): maximum 30 de vrăji pe clasă.
 - **Proba înainte de etapa 7**: 6.4 livrează fără manechin; coloana arată doar cardul.
-- **Text lipsă din `ro.ts`**: `grimoire.minimumSpells` = „Păstrează cel puțin 3 vrăji pentru meci.”
+- `ro.grimoire.minimumSpells` („Păstrează cel puțin 3 vrăji pentru meci.”) însoțește butonul dezactivat.

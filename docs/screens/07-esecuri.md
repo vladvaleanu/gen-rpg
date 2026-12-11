@@ -24,12 +24,13 @@ Un singur loc pentru toate eșecurile:
 
 | Ecran | Loc |
 | --- | --- |
-| Luptă | în panoul `SpellCard`, în locul cardului (mesajele de incantație); deasupra butonului de aruncare (mana insuficientă) |
-| Grimoar | în coloana „Runele”, în locul runelor |
+| Luptă | deasupra câmpului de incantație, în dock, pentru toate eșecurile (respingere, risipire, mană insuficientă) |
+| Grimoar | sub câmpul de incantație |
 
-`FailureMessage`, de sus în jos: iconiță (cerc crăpat pentru risipire, pagină cu cerneală retrasă pentru
-respingere, romb de mană gol pentru mană), mesajul principal (Inter 500, `text`), nota (Inter 400,
-`text-muted`). Fără roșu pe tot panoul: conturul e `border-strong`, iconița poartă culoarea.
+`FailureMessage`, de sus în jos: iconița de 24 px în `text-muted` (cerc de rune crăpat pentru respingere și
+risipire, piatră de mană goală pentru mană), mesajul principal (Inter 14, 500, `text`; cifrele de mană în
+`mana`), nota (Inter 12, `text-muted`). Fond `panel-raised`, contur `border-strong`, rază 10 px. Fără roșu,
+fără „Eroare”.
 
 ## Componente
 

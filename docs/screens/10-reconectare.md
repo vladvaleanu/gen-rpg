@@ -39,7 +39,7 @@ Reconectarea e un strat peste ecranul curent din cameră (Pregătire, Luptă, Re
 
 | Regiune | Poziție | Conținut |
 | --- | --- | --- |
-| Plăcuța lui | dreapta-sus | `NamePlate` estompată, indicator `ro.battle.opponent.disconnected` cu iconiță |
+| Plăcuța lui | dreapta-sus | `NamePlate` estompată, indicator `ro.battle.opponent.reconnecting(time)` cu iconiță, portretul la 45% |
 | Banner | sub `TurnTimer`, centrat, ~520 px | `ro.reconnect.opponentLost(name)` și `ro.reconnect.opponentTimeLeft(s)` |
 | Scena | — | personajul lui pălește (opacitate redusă), fără alte efecte |
 | HUD-ul tău | neschimbat | joci tura normal |
@@ -48,7 +48,7 @@ La 1280 px nimic nu se mută.
 
 ## Componente
 
-- `Panel`, `Button`, `RuneCircle` (în repaus), `NamePlate` (starea „deconectat”), `TurnTimer`.
+- `Panel`, `Button`, `RuneCircle` (în repaus), `NamePlate` (starea „se reconectează”), `TurnTimer`.
 
 ### Componente noi propuse pentru design system
 
@@ -105,7 +105,7 @@ La 1280 px nimic nu se mută.
 | `ro.reconnect.opponentTimeLeft(s)` | Are {s} s să revină. Turele trec cu Pas până atunci. |
 | `ro.reconnect.opponentBack(name)` | {name} a revenit. |
 | `ro.reconnect.expired` | Legătura nu a revenit la timp. Meciul s-a încheiat. |
-| `ro.battle.opponent.disconnected` | deconectat |
+| `ro.battle.opponent.reconnecting(time)` | se reconectează · 0:38 |
 
 ## Accesibilitate
 
@@ -117,7 +117,7 @@ La 1280 px nimic nu se mută.
 
 ## Criterii de acceptare
 
-- [ ] Închiderea rețelei pe un client arată stratul în cel mult 2 s; celălalt client vede „deconectat” și banner-ul.
+- [ ] Închiderea rețelei pe un client arată stratul în cel mult 2 s; celălalt client vede „se reconectează” și banner-ul.
 - [ ] Turele celui căzut trec cu Pas; două ture pierdute la rând dau înfrângere prin abandon.
 - [ ] Revenirea în 60 s readuce starea completă și reia animația de la tura curentă.
 - [ ] După 60 s fără revenire, meciul se încheie și ambii văd rezultatul potrivit.
