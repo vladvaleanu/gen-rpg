@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 7 (11 dec 2026):** animațiile (GSAP, personaje din piese animate din cod, particule și filtre PixiJS) și Discordul ca țintă după prototip (vezi `docs/decisions/0006-animatii-discord.md`).
 - **Revizia 6 (11 dec 2026):** recuzita: obiectele descrise de jucător se văd pe ecran, din biblioteca desenată sau aduse pe loc contra credite; creditele și panoul de admin intră în prototip (vezi `docs/decisions/0005-recuzita.md`).
 - **Revizia 5 (11 dec 2026):** publicul arenei complet (tribunele, reacțiile, salutul de final, favoarea în protocol), regulile crainicului, modul local, Cavalerul din 10 piese.
 - **Revizia 4 (11 dec 2026):** direcția vizuală (A, geometric plat, cu lumina lui C și cerneala lui B), publicul arenei (favoarea și crainicul), animația cut-out, modul local, `border-strong` mai deschis, confirmarea finală a turei.
@@ -476,7 +477,7 @@ Fiecare vrajă are automat o animație spectaculoasă, compusă din trei stratur
 - **Buget de performanță:** maximum \~300 de particule active simultan; un singur filtru de blur, partajat. 60 fps pe grafică integrată.
 - **Reacția țintei:** tresare (recul 6–8 px), flash scurt în culoarea elementului, cifra de damage în Cinzel cu contur închis.
 - **Bucla de canalizare** (Incantația) folosește același sistem: cerc de rune, 4 locașuri, rotație lentă, puls pe armă.
-- **Implementare:** PixiJS, cu fiecare strat ca funcție pură `(params, seed, t) → desen`. Pagina de test `/vfx-lab` arată toate combinațiile, ca să fie judecate vizual una câte una.
+- **Implementare:** PixiJS, cu ritmul în timeline-uri GSAP și personajele din piese animate din cod, cu fiecare strat ca funcție pură `(params, seed, t) → desen`. Pagina de test `/vfx-lab` arată toate combinațiile, ca să fie judecate vizual una câte una.
 
 ## Arhitectură și stack
 
@@ -503,7 +504,11 @@ arena/
 | Pachete | pnpm workspaces | simplu, rapid, scalează |
 | Server de joc | Colyseus (Node) | camere, stare sincronizată, reconectare incluse |
 | Client UI | Svelte 5 | HUD reactiv, puțin cod, rapid |
-| Scenă și efecte | PixiJS v8 (WebGL) | 60 fps pe grafică integrată |
+| Scenă și efecte | PixiJS v8 (WebGL) | 60 fps pe grafică integrată, încărcare rapidă (contează și pentru Discord) |
+| Animații | GSAP (timeline-uri) | ritmul vrăjii și al ritualului (lansare, zbor, impact, oprirea scurtă, tresărirea) scris ca timeline, sincronizat cu evenimentele turei |
+| Personaje animate | piese vectoriale în containere PixiJS, animate din cod cu GSAP | animația cut-out fără editor plătit, păstrată în repo; Spine sau Rive doar dacă vine un animator |
+| Particule și filtre | `ParticleContainer` din PixiJS v8 și `pixi-filters` | lumina din C în momentele de magie, în bugetul de 300 de particule |
+| Sunet | bibliotecă de sunet web, aleasă la etapa 9 | `@pixi/sound` sau Howler, după formatul sunetelor |
 | Date | SQLite + Drizzle ORM | zero administrare acum; pe Railway stă pe un volum persistent; trece pe Postgres fără rescriere |
 | Model de limbaj | API Anthropic, model rapid, configurabil din variabilele de mediu | ieșire structurată fiabilă; în spatele interfeței `SpellInterpreter`, deci înlocuibil |
 | Model de imagini | de ales după un test (vezi „Întrebări deschise”) | doar pentru obiectele noi din recuzită; în spatele interfeței `PropGenerator`, deci înlocuibil |
@@ -596,6 +601,7 @@ Aceste idei sunt păstrate, dar nu se construiesc acum. Nicio decizie din protot
 | Provocări cu manechinul | Tutorial prin provocări („sparge scutul de gheață cu o Explozie”) |
 | Conturi | Autentificare reală, progres, sincronizare între dispozitive |
 | Mobil | HUD adaptat pentru ecran vertical; câmpul de text e provocarea principală |
+| Discord | Jocul ca Activity în Discord (aplicație web într-un iframe, prin Embedded App SDK), cu același stack: conexiunile prin proxy-ul Discord, logarea cu contul de Discord, HUD-ul adaptat pentru ferestre mici și mobil. Întâi browserul; Discordul după prototip |
 | Matchmaking | Clasament și potrivire după nivel |
 
 ### Întrebări deschise
