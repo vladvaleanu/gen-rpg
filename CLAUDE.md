@@ -40,6 +40,7 @@ packages/runes      catalog, lexicon, clase, scheme zod, buget, validare, nume, 
 packages/engine     starea meciului, evenimentele turei și resolveTurn (etapa 3)
 packages/props      catalogul recuzitei, potrivirea unei descrieri cu un obiect
 packages/protocol   tipurile mesajelor client <-> server
+packages/interpreter  interfața SpellInterpreter, MockInterpreter, pașii 4–7 ai pipeline-ului
 apps/server         Colyseus, interpretorul de vrăji, cache, moderare, SQLite
 apps/client         Vite + Svelte 5 + PixiJS
 tools/balance-sim   analiza pe vrajă și duelurile simulate
@@ -48,10 +49,11 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 
 ## Reguli de arhitectură
 
-- `packages/runes`, `packages/engine`, `packages/props` și `packages/protocol` sunt pure: fără I/O,
-  fără API-uri Node, fără importuri din `apps/`. Biome blochează importurile `node:*` și `apps/`
-  acolo. `props` depinde de `runes`, niciodată invers; `protocol` transportă evenimentele și starea
-  din `engine` (decizia 0007).
+- `packages/runes`, `packages/engine`, `packages/props`, `packages/protocol` și `packages/interpreter`
+  sunt pure: fără I/O, fără API-uri Node, fără importuri din `apps/`. Biome blochează importurile
+  `node:*` și `apps/` acolo. `props` depinde de `runes`, niciodată invers; `protocol` transportă
+  evenimentele și starea din `engine` (decizia 0007); `interpreter` folosește `runes` și `props`
+  (decizia 0008).
 - Toate cifrele de echilibru stau în `packages/runes/src/catalog.ts`. Nicio valoare numerică de
   joc în altă parte; `classes.ts` descrie doar structura.
 - Clientul nu calculează niciodată rezultatul unei ture. Primește evenimente și le animă.

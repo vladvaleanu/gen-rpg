@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 17 (12 dec 2026):** interpretorul (etapa 4, PR 4.1): pachetul `packages/interpreter`, `MockInterpreter` pe cuvintele lexiconului, cuvinte noi în lexicon (lexicon v2), cuvintele de respingere ale mock-ului.
 - **Revizia 16 (12 dec 2026):** echilibrul după dueluri (PR 3.7, decizia lui Vlad): HP-ul Magului 100 → 70, al Cavalerului 130 → 90, ca meciurile să dureze 5–7 ture; Lama rece rămâne Val + Ger + Străpungere; pragul duelurilor oprește CI-ul. Catalogul trece la echilibru v2.
 - **Revizia 15 (12 dec 2026):** duelurile simulate în raportul de echilibru; egalul contează pe jumătate în scorul claselor (etapa 3, PR 3.6).
 - **Revizia 14 (12 dec 2026):** Golemul de Obsidian (element, abilități) și strategiile de joc pentru dueluri (etapa 3, PR 3.5).
@@ -198,19 +199,20 @@ Fiecare rună are în catalog o descriere scrisă de mână: ce înseamnă și c
 
 | Rună | O cheamă | Nu o confunda cu |
 | --- | --- | --- |
-| Proiectil | lance, suliță, săgeată, minge, bolovan, aruncă, lansează | ceva care stă în jurul tău (Orbită) |
+| Proiectil | lance, suliță, săgeată, minge, bolovan, aruncă, lansează, azvârle, scuipă | ceva care stă în jurul tău (Orbită) |
 | Val | val, suflu, răsuflare, se revarsă, mătură, potop | un singur obiect aruncat (Proiectil) |
 | Puls | meteor, cade din cer, se adună, crește, mai târziu, cu întârziere | o lovitură imediată |
 | Orbită | în jurul meu, mă înconjoară, aură, cerc, cioburi care se rotesc | un atac aruncat de departe |
 | Explozie | explodează, detonează, erupe, se sparge, bubuie | foc care rămâne (Arsură, Bazin); cuvintele de intensitate („uriaș”, „devastator”) nu cheamă nicio rună |
-| Arsură | îl aprinde, ia foc, arde pe el, îl mistuie, îl carbonizează | foc pe pământ (Bazin); un obiect care arde („în flăcări” cheamă doar Focul) |
+| Arsură | îl aprinde, ia foc, arde pe el, îl mistuie, îl carbonizează, îl arde, arde atacatorul, arde adversarul | foc pe pământ (Bazin); un obiect care arde („în flăcări” cheamă doar Focul) |
 | Bazin | lavă, jar pe pământ, pământul arde, rămâne, baltă de foc | ținta care arde (Arsură) |
-| Încetinire | îl amorțește, îi îngheață mâinile, îl încetinește, îl îngreunează | oprirea completă (respinsă: control); un obiect înghețat („înghețată” cheamă doar Gerul) |
+| Încetinire | îl amorțește, îi amorțește, îi îngheață mâinile, îl încetinește, îl îngreunează | oprirea completă (respinsă: control); un obiect înghețat („înghețată” cheamă doar Gerul) |
 | Scut | zid, scut, barieră, armură, platoșă, mă apără | a te feri (Eschivă) |
 | Străpungere | străpunge, trece prin armură, ignoră scutul, perforează | o lovitură obișnuită |
 | Rafală | ploaie de, trei săgeți, cioburi, de două ori, roi | o singură lovitură mare (Explozie) |
 | Eschivă | dispar, mă feresc, pas lateral, mă topesc în ceață, apar în altă parte | a para (Scut) |
 
+- **Mock-ul** (`MockInterpreter`) folosește exact aceste cuvinte: cel mai lung cuvânt găsit câștigă („trece prin armură” e Străpungere, nu Scut), un cuvânt înclinat se recunoaște după început („focul”, „valul”), iar runele găsite primele au prioritatea mai mare. Respinge vindecarea, controlul și invocarea după liste scrise de mână, în `packages/interpreter/src/mock.ts`. `doc-check` verifică fiecare exemplu din „Interpretare ancorată în text” prin mock.
 - **Elementul e implicit:** îl dă clasa. Un element străin cerut explicit („lance de gheață” la Mag) duce la respingere.
 - **Obiectul aruncat cheamă doar elementul.** Cuvintele care descriu ce arunci („în flăcări”, „înghețată”, „de foc”, „de gheață”) nu cheamă efecte. Arsura cere ca ținta să ia foc („îl aprinde”); Încetinirea cere ca ținta să fie afectată („îi amorțește mâinile”).
 - **Forma implicită:** o vrajă descrisă în jurul tău devine Orbită; una aruncată spre adversar devine Proiectil, dacă textul nu spune altceva.
@@ -535,6 +537,8 @@ arena/
     runes/         catalog și lexicon, schema zod, buget, validator, nume de rezervă
     engine/        stare de luptă + resolveTurn(state, actions) → state, pur, determinist
     protocol/      tipurile mesajelor client ↔ server, partajate
+    props/         catalogul recuzitei, potrivirea unei descrieri cu un obiect
+    interpreter/   interfața SpellInterpreter, MockInterpreter, pașii 4–7 ai pipeline-ului
   apps/
     server/        Colyseus: camere, interpretor de vrăji, cache, moderare, SQLite
     client/        Vite + Svelte 5 (HUD, ecrane) + PixiJS (scenă, VFX)
@@ -570,7 +574,7 @@ arena/
 - **Cache-ul și Grimoarul păstrează alegeri, nu cifre:** rune, priorități, fragmente, nume, seed. Cifrele se aplică din catalog la citire.
 - **Clientul nu calculează niciodată rezultatul unei ture.** Primește evenimente (`TurnResolved` cu lista de efecte în ordine) și le animă.
 - **Aducerea obiectelor noi e o interfață:** `PropGenerator`, cu o implementare de test (o imagine fixă) și una pentru modelul de imagini ales. Cheia stă doar pe server. Imaginile se păstrează pe volumul Railway, lângă SQLite.
-- **Interpretorul de vrăji e o interfață:** `MockInterpreter` (reguli fixe, pentru teste și dezvoltare fără cheie API) și `AnthropicInterpreter`.
+- **Interpretorul de vrăji e o interfață** (`SpellInterpreter`, în `packages/interpreter`): `MockInterpreter` (reguli pe cuvintele lexiconului, pentru teste, dezvoltare fără cheie API și terenul de joc) și `AnthropicInterpreter` (pe server, cu cheia API). Interpretorul doar alege; `buildSpell` validează, repară, bugetează și numește. Serverul face hash-ul, limita de 10 s, moderarea și cache-ul. Vezi `docs/decisions/0008-interpretor.md`.
 - **Cheia API există doar pe server,** în variabilele de mediu (`.env` local, fără commit; variabilele Railway în producție), niciodată în client.
 - **O singură instanță de server.** Camerele Colyseus stau în memorie, iar SQLite e un fișier pe volum: serviciul de pe Railway rulează cu o singură replică.
 - **Fiecare decizie de arhitectură nouă** se scrie în `docs/decisions/` (un fișier scurt pe decizie).

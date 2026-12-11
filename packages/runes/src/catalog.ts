@@ -151,7 +151,7 @@ const catalogSchema = z
 export type Catalog = z.infer<typeof catalogSchema>;
 
 const RAW_CATALOG = {
-  lexiconVersion: 1,
+  lexiconVersion: 2,
   balanceVersion: 2,
   rules: {
     powerBudget: 100,
@@ -187,7 +187,17 @@ const RAW_CATALOG = {
       halvesTargetShield: false,
       lexicon: {
         meaning: "One object thrown or launched at the opponent. Hits this turn.",
-        triggers: ["lance", "suliță", "săgeată", "minge", "bolovan", "aruncă", "lansează"],
+        triggers: [
+          "lance",
+          "suliță",
+          "săgeată",
+          "minge",
+          "bolovan",
+          "aruncă",
+          "lansează",
+          "azvârle",
+          "scuipă",
+        ],
         notToConfuseWith: "Something that stays around the caster (Orbită).",
       },
     },
@@ -282,7 +292,16 @@ const RAW_CATALOG = {
       lexicon: {
         meaning:
           "The target catches fire: damage at the end of this turn and the next. Passes through shields; an ice shield on the target puts it out.",
-        triggers: ["îl aprinde", "ia foc", "arde pe el", "îl mistuie", "îl carbonizează"],
+        triggers: [
+          "îl aprinde",
+          "ia foc",
+          "arde pe el",
+          "îl mistuie",
+          "îl carbonizează",
+          "îl arde",
+          "arde atacatorul",
+          "arde adversarul",
+        ],
         notToConfuseWith:
           "Fire on the ground (Bazin); a thrown object that is on fire („în flăcări” calls only Foc).",
       },
@@ -308,7 +327,13 @@ const RAW_CATALOG = {
       manaPenalty: 1,
       lexicon: {
         meaning: "The target goes numb: one less mana at its next regeneration.",
-        triggers: ["îl amorțește", "îi îngheață mâinile", "îl încetinește", "îl îngreunează"],
+        triggers: [
+          "îl amorțește",
+          "îi amorțește",
+          "îi îngheață mâinile",
+          "îl încetinește",
+          "îl îngreunează",
+        ],
         notToConfuseWith:
           "Stopping the target completely (rejected as control); a thrown object that is frozen („înghețată” calls only Ger).",
       },

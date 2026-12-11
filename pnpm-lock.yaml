@@ -196,6 +196,9 @@ importers:
 
   apps/server:
     dependencies:
+      '@arena/interpreter':
+        specifier: workspace:*
+        version: link:../../packages/interpreter
       '@arena/runes':
         specifier: workspace:*
         version: link:../../packages/runes
@@ -215,6 +218,15 @@ importers:
       fast-check:
         specifier: ^4.11.0
         version: 4.11.0
+
+  packages/interpreter:
+    dependencies:
+      '@arena/props':
+        specifier: workspace:*
+        version: link:../props
+      '@arena/runes':
+        specifier: workspace:*
+        version: link:../runes
 
   packages/props:
     dependencies:
@@ -260,6 +272,9 @@ importers:
       '@arena/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@arena/interpreter':
+        specifier: workspace:*
+        version: link:../../packages/interpreter
       '@arena/props':
         specifier: workspace:*
         version: link:../../packages/props

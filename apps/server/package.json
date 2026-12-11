@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@arena/interpreter": "workspace:*",
     "@arena/runes": "workspace:*",
     "tsx": "^4.23.15"
   }

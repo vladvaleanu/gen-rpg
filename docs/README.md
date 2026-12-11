@@ -21,6 +21,7 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 | Mesajele de respingere | `packages/runes/src/messages.ts`, oglindite în `DESIGN.md` | `tools/doc-check` |
 | Decizii de arhitectură | [`decisions/`](decisions/) | — |
 | Animații și ținta Discord | [decizia 0006](decisions/0006-animatii-discord.md) | — |
+| Interpretorul de vrăji: interfața, mock-ul, pipeline-ul | [`DESIGN.md`](DESIGN.md), „Pipeline” și „Lexiconul runelor”; [decizia 0008](decisions/0008-interpretor.md); `packages/interpreter` | `doc-check` (exemplele prin mock) |
 | Evenimentele turei, starea meciului, meciul reluabil | [`DESIGN.md`](DESIGN.md), „Evenimentele turei”; [decizia 0007](decisions/0007-meci-reluabil.md); `packages/engine/src/events.ts` | `doc-check` |
 | Roadmap: etape, PR-uri, ordine | [milestone-urile A–I și issues pe GitHub](https://github.com/vladvaleanu/gen-rpg/milestones) | — |
 | Mod de lucru pentru Claude Code | [`../CLAUDE.md`](../CLAUDE.md) | — |
