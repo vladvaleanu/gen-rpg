@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Propuneri · Experiment, distanța în arenă</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/arena/tokens.css">
+<link rel="stylesheet" href="ds/arena/components/bundle.css">
+<script src="ds/arena/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A10}
+.cz{font-family:Cinzel,serif;font-weight:700}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500}
+.mut{color:#A69CB8}
+.glass{background:rgba(21,17,29,.92);border:1px solid #3A3145;border-radius:14px;box-sizing:border-box}
+.eyebrow{font-family:Cinzel,serif;font-size:13px;font-weight:700;letter-spacing:.1em;color:#E2B65C;margin:0}
+.mk{position:absolute;width:24px;height:24px;border-radius:50%;border:1.5px solid #E2B65C;background:#0B0A10;color:#E2B65C;font:700 13px Cinzel,serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.slot{position:relative;width:56px;height:56px;border-radius:10px;background:#1E1A28;border:1px solid #4A3E66;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0;flex-shrink:0;cursor:pointer}
+.slot .c{position:absolute;right:5px;bottom:3px;font:500 12px 'JetBrains Mono',monospace;color:#6FA8FF}
+.slot.off{background:#15111D;border-style:dashed;cursor:default}
+.slot.off svg{opacity:.4}
+.tag{font-size:12px;color:#A69CB8;text-align:center;width:72px}
+.btn{height:56px;padding:0 18px;border-radius:10px;font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;cursor:pointer;background:transparent;color:#F1ECE2;border:1px solid #4A3E66}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 6px;border-bottom:1px solid #3A3145;text-align:left}
+th{color:#A69CB8;font-weight:500}
+button:focus-visible{outline:2px solid #F1ECE2;outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #0B0A10; color: #F1ECE2; font-family: Inter, system-ui, sans-serif">
+<svg width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; inset: 0"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><pattern id="crowdA" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M2 26 Q2 13 11 9 Q20 13 20 26Z" fill="#1F1A2A"></path></pattern></defs>
+<rect width="1440" height="900" fill="#0E0C16"></rect><circle cx="330" cy="150" r="100" fill="#E9E1CF" opacity=".05"></circle><circle cx="330" cy="150" r="36" fill="#E9E1CF" opacity=".8"></circle><rect y="300" width="1440" height="220" fill="url(#crowdA)"></rect><rect y="520" width="1440" height="380" fill="#13101A"></rect>
+<ellipse cx="720" cy="590" rx="640" ry="84" fill="#1E1A28" stroke="#3A3145" stroke-width="2"></ellipse>
+<ellipse cx="720" cy="590" rx="250" ry="40" fill="none" stroke="#E2B65C" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 8"></ellipse>
+<text x="720" y="644" fill="#A69CB8" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">aproape</text><text x="180" y="660" fill="#A69CB8" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">departe</text><text x="1260" y="660" fill="#A69CB8" font-family="Inter, sans-serif" font-size="13" text-anchor="middle">departe</text>
+<g transform="translate(200 600)"><ellipse rx="60" ry="9" fill="#000" opacity=".5"></ellipse><path d="M-66 -6 L-36 -148 Q0 -178 36 -148 L66 -6 Q0 6 -66 -6Z" fill="#2A2340" stroke="#4A3E66" stroke-width="2"></path><path d="M-34 -146 Q-30 -212 0 -226 Q32 -212 36 -146 Q0 -162 -34 -146Z" fill="#221B35" stroke="#4A3E66" stroke-width="2"></path><ellipse cx="2" cy="-174" rx="17" ry="20" fill="#0B0A10"></ellipse><circle cx="-5" cy="-176" r="2.5" fill="#FFB347" filter="url(#glow)"></circle><circle cx="9" cy="-176" r="2.5" fill="#FFB347" filter="url(#glow)"></circle><path d="M28 -128 Q58 -136 78 -148" stroke="#2A2340" stroke-width="16" stroke-linecap="round" fill="none"></path><line x1="78" y1="-14" x2="82" y2="-220" stroke="#6B4E2E" stroke-width="6" stroke-linecap="round"></line><polygon points="82,-252 94,-230 82,-208 70,-230" fill="#FF7A3D" filter="url(#glow)"></polygon></g>
+<g transform="translate(1240 600)"><ellipse rx="70" ry="9" fill="#000" opacity=".5"></ellipse><path d="M-34 -2 L-28 -78 L-6 -78 L-8 -2Z" fill="#262C3B" stroke="#46546B" stroke-width="2"></path><path d="M8 -2 L6 -78 L28 -78 L34 -2Z" fill="#262C3B" stroke="#46546B" stroke-width="2"></path><path d="M-44 -76 L-52 -160 Q0 -182 52 -160 L44 -76 Q0 -66 -44 -76Z" fill="#2F3749" stroke="#4E5D76" stroke-width="2"></path><path d="M-26 -168 L-28 -214 Q0 -242 28 -214 L26 -168 Q0 -160 -26 -168Z" fill="#2F3749" stroke="#4E5D76" stroke-width="2"></path><rect x="-20" y="-204" width="40" height="6" rx="2" fill="#0B0A10"></rect><rect x="-14" y="-202.5" width="8" height="3" fill="#7CC8FF" filter="url(#glow)"></rect><rect x="6" y="-202.5" width="8" height="3" fill="#7CC8FF" filter="url(#glow)"></rect><path d="M-46 -154 Q-64 -132 -56 -112" stroke="#363F54" stroke-width="14" stroke-linecap="round" fill="none"></path><rect x="-66" y="-116" width="22" height="7" rx="2" fill="#6B5A3E"></rect><polygon points="-62,-110 -48,-110 -84,-4 -98,-9" fill="#9DB3C9" stroke="#46546B" stroke-width="1.5"></polygon></g>
+</svg>
+
+<div class="glass" style="position: absolute; left: 540px; top: 28px; width: 360px; padding: 14px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid #E2B65C; border-radius: 6px; color: #E2B65C; font-size: 12px; font-weight: 600">Experiment · de testat</span>
+<div style="display: flex; align-items: center; gap: 10px"><span class="mut" style="font-size: 13px">Distanța</span><span class="cz" style="font-size: 22px">Departe</span></div>
+<div role="meter" aria-label="Distanța dintre luptători" aria-valuetext="Departe" style="display: flex; align-items: center; gap: 8px; font-size: 12px"><span class="mut">aproape</span><span style="width: 60px; height: 8px; border-radius: 4px; border: 1px solid #4A3E66; box-sizing: border-box"></span><span style="width: 60px; height: 8px; border-radius: 4px; background: #E2B65C"></span><span style="color: #E2B65C">departe</span></div>
+</div>
+
+<aside class="glass" aria-labelledby="dist-rules" style="position: absolute; right: 24px; top: 28px; width: 400px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="dist-rules" class="eyebrow">Ce lovește de unde</h2>
+<table><thead><tr><th scope="col">Formă</th><th scope="col">Aproape</th><th scope="col">Departe</th></tr></thead><tbody>
+<tr><td>Proiectil</td><td>lovește</td><td>lovește</td></tr>
+<tr><td>Val</td><td>lovește</td><td class="mut">nu ajunge</td></tr>
+<tr><td>Puls</td><td>lovește</td><td>lovește, ignoră distanța</td></tr>
+<tr><td>Orbită</td><td>lovește și te apără</td><td class="mut">doar te apără</td></tr>
+</tbody></table>
+<p style="margin: 0; font-size: 13px; line-height: 1.5">Avansezi sau te retragi în locul vrăjii turei. Eschiva te duce departe. Fără noroc: distanța doar decide ce ajunge.</p>
+</aside>
+
+<section class="glass" aria-label="Bara de luptă" style="position: absolute; left: 24px; right: 24px; bottom: 24px; height: 150px; padding: 16px 20px; display: flex; align-items: center; gap: 22px; background: rgba(21,17,29,.94); border-top-color: #E2B65C; border-radius: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button type="button" class="slot" aria-label="Minge de foc, Proiectil, 2 mană"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9A4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L18 6"></path><path d="M10 6h8v8"></path></svg><span class="c">2</span></button><span class="tag">oriunde</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button type="button" class="slot off" aria-label="Lamă de foc, Val, nu ajunge de departe" aria-disabled="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9A4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c3 0 3-4 6-4s3 4 6 4 3-4 6-4"></path><path d="M3 19c3 0 3-3 6-3s3 3 6 3 3-3 6-3"></path></svg><span class="c">3</span></button><span class="tag">doar aproape</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button type="button" class="slot" aria-label="Flacără lentă, Puls, 2 mană"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9A4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3"></circle><path d="M12 11v9M8 16l4 4 4-4"></path></svg><span class="c">2</span></button><span class="tag">oriunde</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button type="button" class="slot" aria-label="Scut de cenușă, Orbită, de departe doar te apără"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9A4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"></ellipse></svg><span class="c">3</span></button><span class="tag">doar scutul</span></div>
+<div style="flex-grow: 1"></div>
+<button type="button" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1ECE2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Avansează</button>
+<button type="button" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1ECE2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Retrage-te</button>
+<button type="button" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F1ECE2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"></path></svg>Pas</button>
+</section>
+<span class="mk" aria-label="Propunerea 7: distanța în arenă" style="left: 912px; top: 36px">7</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

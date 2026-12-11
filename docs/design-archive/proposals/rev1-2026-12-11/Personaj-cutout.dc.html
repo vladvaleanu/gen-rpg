@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Propuneri · Personaj cut-out, piesele Magului</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/arena/tokens.css">
+<link rel="stylesheet" href="ds/arena/components/bundle.css">
+<script src="ds/arena/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A10}
+.cz{font-family:Cinzel,serif;font-weight:700}
+.mut{color:#A69CB8}
+.eyebrow{font-family:Cinzel,serif;font-size:13px;font-weight:700;letter-spacing:.1em;color:#E2B65C;margin:0}
+.mk{position:absolute;width:24px;height:24px;border-radius:50%;border:1.5px solid #E2B65C;background:#0B0A10;color:#E2B65C;font:700 13px Cinzel,serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.cap{position:absolute;top:632px;width:220px;text-align:center;font-size:13px}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #0E0C16; color: #F1ECE2; font-family: Inter, system-ui, sans-serif">
+<svg width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-label="Magul desfăcut în patru piese cu pivoturile lor, apoi aceleași piese în trei poze: repaus, aruncare, lovit" style="position: absolute; inset: 0">
+<defs>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="16"></feGaussianBlur></filter>
+<g id="robe"><path d="M-66 -6 L-36 -148 Q0 -178 36 -148 L66 -6 Q0 6 -66 -6Z" fill="#2A2340" stroke="#4A3E66" stroke-width="2"></path><path d="M-44 -6 L-22 -128" stroke="#6E5E94" stroke-opacity=".7" stroke-width="2"></path><path d="M44 -6 L22 -128" stroke="#6E5E94" stroke-opacity=".7" stroke-width="2"></path></g>
+<g id="hood"><path d="M-34 2 Q-30 -64 0 -78 Q32 -64 36 2 Q0 -14 -34 2Z" fill="#221B35" stroke="#4A3E66" stroke-width="2"></path><ellipse cx="2" cy="-26" rx="17" ry="20" fill="#0B0A10"></ellipse><circle cx="-5" cy="-28" r="2.5" fill="#FFB347" filter="url(#glow)"></circle><circle cx="9" cy="-28" r="2.5" fill="#FFB347" filter="url(#glow)"></circle></g>
+<g id="arm"><path d="M0 0 Q28 -10 44 -40" stroke="#2A2340" stroke-width="16" stroke-linecap="round" fill="none"></path><path d="M0 0 Q28 -10 44 -40" stroke="#4A3E66" stroke-width="1.5" fill="none" opacity=".7"></path></g>
+<g id="staff"><line x1="0" y1="150" x2="0" y2="-60" stroke="#6B4E2E" stroke-width="6" stroke-linecap="round"></line><polygon points="0,-92 12,-70 0,-48 -12,-70" fill="#FF7A3D" filter="url(#glow)"></polygon></g>
+<g id="pv"><circle r="7" fill="#0B0A10" stroke="#E2B65C" stroke-width="2"></circle><circle r="2" fill="#E2B65C"></circle></g>
+</defs>
+<g font-family="Inter, sans-serif" font-size="13" fill="#F1ECE2">
+<use href="#hood" transform="translate(150 300)"></use><use href="#pv" transform="translate(150 300)"></use>
+<text x="206" y="268" font-weight="600">Glugă și cap</text><text x="206" y="286" fill="#A69CB8">pivot: gâtul</text>
+<use href="#robe" transform="translate(150 740)"></use><use href="#pv" transform="translate(150 740)"></use>
+<text x="232" y="660" font-weight="600">Trunchi și mantie</text><text x="232" y="678" fill="#A69CB8">pivot: baza, rădăcina</text>
+<use href="#arm" transform="translate(360 380)"></use><use href="#pv" transform="translate(360 380)"></use>
+<text x="330" y="420" font-weight="600">Braț</text><text x="330" y="438" fill="#A69CB8">pivot: umărul</text>
+<use href="#staff" transform="translate(540 560)"></use><use href="#pv" transform="translate(540 560)"></use>
+<text x="562" y="600" font-weight="600">Toiag</text><text x="562" y="618" fill="#A69CB8">pivot: mâna</text>
+<path d="M150 300 L150 592 M360 380 L180 612 M540 560 L404 340" stroke="#4A3E66" stroke-width="1" stroke-dasharray="3 6" fill="none"></path>
+</g>
+<g fill="none" stroke="#3A3145" stroke-width="1"><rect x="700" y="150" width="220" height="470" rx="14"></rect><rect x="936" y="150" width="220" height="470" rx="14"></rect><rect x="1172" y="150" width="220" height="470" rx="14"></rect></g>
+<g fill="#000" opacity=".5"><ellipse cx="795" cy="568" rx="66" ry="9"></ellipse><ellipse cx="1031" cy="568" rx="66" ry="9"></ellipse><ellipse cx="1259" cy="568" rx="66" ry="9"></ellipse></g>
+<g transform="translate(795 564)"><use href="#robe"></use><g transform="translate(0 -148)"><use href="#hood"></use></g><g transform="translate(30 -128)"><use href="#arm"></use><g transform="translate(44 -40) rotate(7)"><use href="#staff"></use></g></g></g>
+<g transform="translate(1031 564) rotate(3)"><use href="#robe"></use><g transform="translate(0 -148) rotate(6)"><use href="#hood"></use></g><g transform="translate(30 -128) rotate(-58)"><use href="#arm"></use><g transform="translate(44 -40) rotate(62)"><circle cx="0" cy="-70" r="34" fill="#FF7A3D" opacity=".28" filter="url(#soft)"></circle><use href="#staff"></use></g></g></g>
+<g transform="translate(1259 564) rotate(-7)"><use href="#robe"></use><g transform="translate(0 -148) rotate(-10)"><use href="#hood"></use></g><g transform="translate(30 -128) rotate(28)"><use href="#arm"></use><g transform="translate(44 -40) rotate(-10)"><use href="#staff"></use></g></g></g>
+<g stroke="#7CC8FF" stroke-width="2" stroke-linecap="round" filter="url(#glow)"><path d="M1340 440 L1356 428"></path><path d="M1338 460 L1360 462"></path><path d="M1336 480 L1352 494"></path></g>
+</svg>
+<div style="position: absolute; left: 48px; top: 40px; width: 600px; display: flex; flex-direction: column; gap: 8px">
+<p class="eyebrow">Propunerea 3 · animație cut-out</p>
+<h1 class="cz" style="margin: 0; font-size: 36px">Magul, din piese</h1>
+<p class="mut" style="margin: 0; font-size: 14px; line-height: 1.5">Patru piese vectoriale, fiecare cu un pivot. Animația rotește și mută piesele; nu desenează cadre noi.</p>
+</div>
+<h2 class="eyebrow" style="position: absolute; left: 700px; top: 112px">Aceleași piese, trei poze</h2>
+<div class="cap" style="left: 700px"><div style="font-weight: 600">Repaus</div><div class="mut">respirație lentă, 3 s</div></div>
+<div class="cap" style="left: 936px"><div style="font-weight: 600">Aruncare</div><div class="mut">lansare 150–300 ms</div></div>
+<div class="cap" style="left: 1172px"><div style="font-weight: 600">Lovit</div><div class="mut">tresărire 6–8 px, 300 ms</div></div>
+<ul style="position: absolute; left: 700px; top: 700px; width: 692px; margin: 0; padding: 18px 20px 18px 36px; box-sizing: border-box; background: #15111D; border: 1px solid #3A3145; border-radius: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45">
+<li>Piesele sunt ierarhice: toiagul urmează mâna, mâna urmează umărul, totul urmează mantia.</li>
+<li>În PixiJS, fiecare piesă e un container; la 60 fps costă puțin.</li>
+<li>Echipamentul cosmetic de după prototip înlocuiește o piesă (altă glugă, alt toiag). Puterea rămâne aceeași.</li>
+<li>Același schelet servește Cavalerul și creaturile, fiecare cu piesele lui.</li>
+</ul>
+<span class="mk" aria-label="Propunerea 3" style="left: 664px; top: 42px">3</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Propuneri · Mod local, predarea turei</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/arena/tokens.css">
+<link rel="stylesheet" href="ds/arena/components/bundle.css">
+<script src="ds/arena/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A10}
+.cz{font-family:Cinzel,serif;font-weight:700}
+.mut{color:#A69CB8}
+.eyebrow{font-family:Cinzel,serif;font-size:13px;font-weight:700;letter-spacing:.1em;color:#E2B65C;margin:0}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border:1px solid currentColor;border-radius:5px;font:500 11px 'JetBrains Mono',monospace;box-sizing:border-box;opacity:.8}
+.mk{position:absolute;width:24px;height:24px;border-radius:50%;border:1.5px solid #E2B65C;background:#0B0A10;color:#E2B65C;font:700 13px Cinzel,serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;width:170px;text-align:center;font-size:13px}
+.dot{width:32px;height:32px;border-radius:50%;border:1.5px solid #4A3E66;display:flex;align-items:center;justify-content:center;font:500 13px 'JetBrains Mono',monospace;box-sizing:border-box;background:#0B0A10}
+button:focus-visible{outline:2px solid #F1ECE2;outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #0B0A10; color: #F1ECE2; font-family: Inter, system-ui, sans-serif">
+<svg width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; inset: 0"><defs><pattern id="crowdA" width="22" height="26" patternUnits="userSpaceOnUse"><path d="M2 26 Q2 13 11 9 Q20 13 20 26Z" fill="#1F1A2A"></path></pattern></defs><rect width="1440" height="900" fill="#0E0C16"></rect><rect y="330" width="1440" height="190" fill="url(#crowdA)"></rect><rect y="520" width="1440" height="380" fill="#13101A"></rect><ellipse cx="720" cy="580" rx="600" ry="78" fill="#1E1A28" stroke="#3A3145" stroke-width="2"></ellipse><rect width="1440" height="900" fill="#0B0A10" opacity=".82"></rect></svg>
+
+<section class="ac-panel" aria-labelledby="ho-title" style="position: absolute; left: 400px; top: 150px; width: 640px; box-sizing: border-box; padding: 32px 36px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; background: #15111D; border: 1px solid #3A3145; border-top-color: #E2B65C; border-radius: 16px">
+<p class="eyebrow">Mod local · doi jucători, un calculator</p>
+<div style="width: 88px; height: 88px; border-radius: 50%; border: 2px solid #4A3E66; background: #1C2333; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="50" height="50" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 31 L8 15 Q17 3 26 15 L26 31 Q17 34 8 31Z" fill="#2F3749" stroke="#6A7C98" stroke-width="1.5"></path><path d="M17 6 V2" stroke="#6A7C98" stroke-width="2"></path><rect x="10" y="17" width="14" height="3" fill="#0B0A10"></rect><rect x="12" y="17.8" width="3" height="1.4" fill="#7CC8FF"></rect><rect x="19" y="17.8" width="3" height="1.4" fill="#7CC8FF"></rect></svg></div>
+<h1 id="ho-title" class="cz" style="margin: 0; font-size: 44px">Rândul Marei</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Vlad a ales. Alegerea lui rămâne ascunsă până la rezolvare.</p>
+<p class="mut" style="margin: 0; font-size: 15px; line-height: 1.5">Vlad, întoarce privirea. Mara, apasă Space când ești gata.</p>
+<button type="button" style="height: 52px; padding: 0 28px; border: 0; border-radius: 10px; background: #E2B65C; color: #0B0A10; font: 600 15px Inter, sans-serif; display: inline-flex; align-items: center; gap: 10px; cursor: pointer">Sunt gata<span class="kbd">Space</span></button>
+<p class="mut" style="margin: 0; font-size: 13px">Timpul turei pornește când Mara e gata.</p>
+</section>
+
+<div aria-hidden="true" style="position: absolute; left: 385px; top: 656px; width: 670px; height: 1px; background: #3A3145"></div>
+<ol aria-label="Ordinea unei ture în modul local" style="position: absolute; left: 300px; top: 640px; width: 840px; margin: 0; padding: 0; list-style: none; display: flex; justify-content: space-between">
+<li class="step"><span class="dot" style="border-color: #7BD88F; color: #7BD88F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7BD88F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>Vlad alege</span><span class="mut">ascuns</span></li>
+<li class="step"><span class="dot" style="border-color: #E2B65C; color: #E2B65C">2</span><span style="color: #E2B65C; font-weight: 600">Predarea</span><span class="mut">ecranul de acum</span></li>
+<li class="step"><span class="dot">3</span><span>Mara alege</span><span class="mut">ascuns</span></li>
+<li class="step"><span class="dot">4</span><span>Rezolvarea</span><span class="mut">privesc amândoi</span></li>
+</ol>
+
+<p class="mut" style="position: absolute; left: 400px; top: 790px; width: 640px; margin: 0; font-size: 13px; line-height: 1.5; text-align: center">Pentru terenul de joc (PR 3.8) și playtesturi: același motor, fără server. Alegerile rămân ascunse prin predarea tastaturii; numele vrăjilor și runele apar abia la rezolvare.</p>
+<span class="mk" aria-label="Propunerea 6: modul local" style="left: 1056px; top: 156px">6</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
