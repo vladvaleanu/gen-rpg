@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 16 (12 dec 2026):** echilibrul după dueluri (PR 3.7, decizia lui Vlad): HP-ul Magului 100 → 70, al Cavalerului 130 → 90, ca meciurile să dureze 5–7 ture; Lama rece rămâne Val + Ger + Străpungere; pragul duelurilor oprește CI-ul. Catalogul trece la echilibru v2.
 - **Revizia 15 (12 dec 2026):** duelurile simulate în raportul de echilibru; egalul contează pe jumătate în scorul claselor (etapa 3, PR 3.6).
 - **Revizia 14 (12 dec 2026):** Golemul de Obsidian (element, abilități) și strategiile de joc pentru dueluri (etapa 3, PR 3.5).
 - **Revizia 13 (12 dec 2026):** testele pe proprietăți ale motorului (etapa 3, PR 3.4).
@@ -81,8 +82,8 @@ Lupta e 1v1, pe ture cu alegere simultană, fără poziții și fără noroc. Un
 | Regenerare pe tură | +3 |
 | Mană maximă | 10 |
 | Cost vrajă | putere ÷ 20, rotunjit în sus (2–5 mană) |
-| HP Mag de Cenușă | 100 |
-| HP Cavaler de Ger | 130 |
+| HP Mag de Cenușă | 70 |
+| HP Cavaler de Ger | 90 |
 | HP Golem de Obsidian (bot de test) | 150 |
 | Favoarea publicului | 0–5, ±1 pe eveniment, −1 la a 3-a aruncare a aceleiași vrăji (doar cosmetică) |
 | Timp de alegere | 30 s pe tură |
@@ -189,7 +190,7 @@ O vrajă = exact 1 formă + exact 1 element permis clasei + 0–2 efecte diferit
 - **Două versiuni.** Catalogul are o versiune de lexicon (ce rune există și ce înseamnă) și una de echilibru (cifrele). O schimbare de cifre nu invalidează cache-ul de interpretări (vezi Pipeline).
 - **Echilibrul se verifică automat** cu simulatorul (`tools/balance-sim`), în două trepte:
   - *Analiza pe vrajă (etapa 2):* fiecare vrajă validă, contra unui adversar fără scut și contra unuia cu scut de 15. Raportează damage instant, damage pe 3 ture, damage/mană și o valoare totală în HP echivalent pe mană (damage întârziat × 0,85, scut propriu × 0,75, Eschivă = 15, Încetinire = 10; coeficienții stau în configul simulatorului, nu în catalog). Outlier = peste 125% din mediana clasei la același cost în mană; sub 75% = „capcană”, doar informativ. Pragurile sunt configurabile.
-  - *Dueluri (după etapa 3):* vrăjile jucate una contra alteia prin motor, cu strategii simple. Verifică durata de 5–7 ture și raportul de victorii pe clasă. Strategiile stau în `packages/engine/src/strategies.ts` și aleg doar dintre vrăjile care se pot arunca în tura respectivă, fără improvizații: *agresivă* (cel mai mult damage acum), *defensivă* (întâi scut, Eschivă contra unui Puls în așteptare, apoi cel mai mult damage pe mană), *mixtă* (agresivă cât timp ai procentul de HP cel puțin egal, defensivă când ești în urmă). `pnpm sim` joacă Magul contra Cavalerului cu 60 de grimoare eșantionate pe clasă (seed fix), fiecare pereche cu fiecare pereche de strategii, și scrie în raport, secțiunea „Dueluri”: victoriile, egalurile, scorul fiecărei clase (egalul contează pe jumătate), durata medie și vrăjile cele mai aruncate. Până la PR 3.7, o abatere de la țintă e doar un avertisment în CI.
+  - *Dueluri (după etapa 3):* vrăjile jucate una contra alteia prin motor, cu strategii simple. Verifică durata de 5–7 ture și raportul de victorii pe clasă. Strategiile stau în `packages/engine/src/strategies.ts` și aleg doar dintre vrăjile care se pot arunca în tura respectivă, fără improvizații: *agresivă* (cel mai mult damage acum), *defensivă* (întâi scut, Eschivă contra unui Puls în așteptare, apoi cel mai mult damage pe mană), *mixtă* (agresivă cât timp ai procentul de HP cel puțin egal, defensivă când ești în urmă). `pnpm sim` joacă Magul contra Cavalerului cu 60 de grimoare eșantionate pe clasă (seed fix), fiecare pereche cu fiecare pereche de strategii, și scrie în raport, secțiunea „Dueluri”: victoriile, egalurile, scorul fiecărei clase (egalul contează pe jumătate), durata medie și vrăjile cele mai aruncate. O abatere de la țintă oprește CI-ul: o schimbare în catalog care scoate duelurile din țintă cere o decizie nouă.
 
 ### Lexiconul runelor
 
@@ -220,7 +221,7 @@ Prototipul are două clase umane, construite să se contrazică: Magul lovește 
 
 |  | Mag de Cenușă | Cavaler de Ger |
 | --- | --- | --- |
-| HP | 100 | 130 |
+| HP | 70 | 90 |
 | Element permis | Foc | Ger |
 | Forme permise | Proiectil, Val, Puls, Orbită | Proiectil, Val, Orbită |
 | Efecte permise | Explozie, Arsură, Bazin, Rafală, Scut, Eschivă | Încetinire, Scut, Străpungere, Rafală, Eschivă |

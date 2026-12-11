@@ -65,8 +65,9 @@ console.log(
   `Duels: ${stats.matches} matches, Mage score ${formatNumber(stats.score.ashMage * 100, 0)}%, Knight score ${formatNumber(stats.score.frostKnight * 100, 0)}%, ${formatNumber(stats.averageTurns)} turns on average`,
 );
 if (!onTarget(stats, config)) {
-  // Informative until PR 3.7: a warning in CI, not a failure.
-  const prefix = process.env.GITHUB_ACTIONS === "true" ? "::warning::" : "";
+  // Blocking since PR 3.7: a catalog change that takes the duels off target needs a new decision.
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "::error::" : "";
   console.log(`${prefix}Duels off target: ${targetMisses(stats, config).join("; ")}`);
+  process.exitCode = 1;
 }
 console.log(`Report written to ${out}`);

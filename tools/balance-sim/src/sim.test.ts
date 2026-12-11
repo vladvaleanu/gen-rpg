@@ -1,4 +1,4 @@
-import { resolveStats } from "@arena/runes";
+import { classHp, resolveStats } from "@arena/runes";
 import { describe, expect, it } from "vitest";
 import { analyzeClass } from "./analysis";
 import { DEFAULT_CONFIG } from "./config";
@@ -120,8 +120,8 @@ describe("renderReport", () => {
       DEFAULT_CONFIG,
     );
     expect(report).toContain("# Raport de echilibru");
-    expect(report).toContain("## Mag de Cenușă (100 HP)");
-    expect(report).toContain("## Cavaler de Ger (130 HP)");
+    expect(report).toContain(`## Mag de Cenușă (${classHp("ashMage")} HP)`);
+    expect(report).toContain(`## Cavaler de Ger (${classHp("frostKnight")} HP)`);
     expect(report.match(/### Top 10/g)).toHaveLength(2);
     expect(report.match(/### Bottom 10/g)).toHaveLength(2);
     expect(report.match(/### Outlieri/g)).toHaveLength(2);

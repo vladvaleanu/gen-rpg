@@ -40,7 +40,7 @@ jobs:
       - name: Test with coverage
         run: pnpm test:coverage
 
-      - name: Balance report is up to date
+      - name: Balance report is up to date, duels on target
         run: |
           pnpm sim
           if ! git diff --exit-code -- tools/balance-sim/report.md; then

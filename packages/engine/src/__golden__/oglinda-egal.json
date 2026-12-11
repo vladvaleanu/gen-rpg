@@ -2,21 +2,21 @@
   "result": {
     "winner": null,
     "reason": "knockout",
-    "turn": 4
+    "turn": 3
   },
   "fighters": {
     "p1": {
       "hp": 0,
       "mana": 2,
-      "favor": 4,
+      "favor": 3,
       "favorSources": {
         "improvisation": {
           "count": 1,
           "total": 1
         },
         "newSpell": {
-          "count": 3,
-          "total": 3
+          "count": 2,
+          "total": 2
         },
         "interaction": {
           "count": 0,
@@ -31,15 +31,15 @@
     "p2": {
       "hp": 0,
       "mana": 2,
-      "favor": 4,
+      "favor": 3,
       "favorSources": {
         "improvisation": {
           "count": 1,
           "total": 1
         },
         "newSpell": {
-          "count": 3,
-          "total": 3
+          "count": 2,
+          "total": 2
         },
         "interaction": {
           "count": 0,
@@ -129,7 +129,7 @@
           "absorbed": 0,
           "damage": 26,
           "pierced": false,
-          "hpAfter": 74,
+          "hpAfter": 44,
           "shieldAfter": 0
         },
         {
@@ -154,7 +154,7 @@
           "absorbed": 0,
           "damage": 26,
           "pierced": false,
-          "hpAfter": 74,
+          "hpAfter": 44,
           "shieldAfter": 0
         },
         {
@@ -174,7 +174,7 @@
           "player": "p1",
           "status": "pool",
           "damage": 4,
-          "hpAfter": 70
+          "hpAfter": 40
         },
         {
           "type": "statusTick",
@@ -182,7 +182,7 @@
           "player": "p2",
           "status": "pool",
           "damage": 4,
-          "hpAfter": 70
+          "hpAfter": 40
         },
         {
           "type": "manaRegen",
@@ -288,7 +288,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 50,
+          "hpAfter": 20,
           "shieldAfter": 0
         },
         {
@@ -302,7 +302,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 50,
+          "hpAfter": 20,
           "shieldAfter": 0
         },
         {
@@ -311,7 +311,7 @@
           "player": "p1",
           "status": "pool",
           "damage": 4,
-          "hpAfter": 46
+          "hpAfter": 16
         },
         {
           "type": "statusTick",
@@ -319,7 +319,7 @@
           "player": "p2",
           "status": "pool",
           "damage": 4,
-          "hpAfter": 46
+          "hpAfter": 16
         },
         {
           "type": "manaRegen",
@@ -359,199 +359,6 @@
       "turn": 3,
       "inputs": {
         "p1": {
-          "action": {
-            "kind": "cast",
-            "slot": "grimoire1"
-          }
-        },
-        "p2": {
-          "action": {
-            "kind": "cast",
-            "slot": "grimoire1"
-          }
-        }
-      },
-      "events": [
-        {
-          "type": "cast",
-          "phase": "reveal",
-          "player": "p1",
-          "slot": "grimoire1",
-          "spell": {
-            "id": "lance-arzatoare",
-            "name": "Lance arzătoare",
-            "form": "projectile",
-            "element": "fire",
-            "effects": [
-              "burn"
-            ],
-            "visual": {
-              "shape": "lance",
-              "motion": "fastStraight",
-              "impact": "shockwave"
-            },
-            "seed": "seed-lance-arzatoare"
-          },
-          "manaSpent": 3,
-          "manaAfter": 1
-        },
-        {
-          "type": "cast",
-          "phase": "reveal",
-          "player": "p2",
-          "slot": "grimoire1",
-          "spell": {
-            "id": "lance-arzatoare",
-            "name": "Lance arzătoare",
-            "form": "projectile",
-            "element": "fire",
-            "effects": [
-              "burn"
-            ],
-            "visual": {
-              "shape": "lance",
-              "motion": "fastStraight",
-              "impact": "shockwave"
-            },
-            "seed": "seed-lance-arzatoare"
-          },
-          "manaSpent": 3,
-          "manaAfter": 1
-        },
-        {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p1",
-          "target": "p2",
-          "spellId": "lance-arzatoare",
-          "index": 0,
-          "amount": 20,
-          "absorbed": 0,
-          "damage": 20,
-          "pierced": false,
-          "hpAfter": 26,
-          "shieldAfter": 0
-        },
-        {
-          "type": "statusApplied",
-          "phase": "attack",
-          "player": "p2",
-          "by": "p1",
-          "spellId": "lance-arzatoare",
-          "status": "burn",
-          "damagePerTurn": 6,
-          "turnsLeft": 2,
-          "refreshed": false
-        },
-        {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p2",
-          "target": "p1",
-          "spellId": "lance-arzatoare",
-          "index": 0,
-          "amount": 20,
-          "absorbed": 0,
-          "damage": 20,
-          "pierced": false,
-          "hpAfter": 26,
-          "shieldAfter": 0
-        },
-        {
-          "type": "statusApplied",
-          "phase": "attack",
-          "player": "p1",
-          "by": "p2",
-          "spellId": "lance-arzatoare",
-          "status": "burn",
-          "damagePerTurn": 6,
-          "turnsLeft": 2,
-          "refreshed": false
-        },
-        {
-          "type": "statusTick",
-          "phase": "end",
-          "player": "p1",
-          "status": "burn",
-          "damage": 6,
-          "hpAfter": 20
-        },
-        {
-          "type": "statusTick",
-          "phase": "end",
-          "player": "p1",
-          "status": "pool",
-          "damage": 4,
-          "hpAfter": 16
-        },
-        {
-          "type": "statusTick",
-          "phase": "end",
-          "player": "p2",
-          "status": "burn",
-          "damage": 6,
-          "hpAfter": 20
-        },
-        {
-          "type": "statusTick",
-          "phase": "end",
-          "player": "p2",
-          "status": "pool",
-          "damage": 4,
-          "hpAfter": 16
-        },
-        {
-          "type": "statusEnded",
-          "phase": "end",
-          "player": "p1",
-          "status": "pool",
-          "reason": "expired"
-        },
-        {
-          "type": "statusEnded",
-          "phase": "end",
-          "player": "p2",
-          "status": "pool",
-          "reason": "expired"
-        },
-        {
-          "type": "manaRegen",
-          "phase": "end",
-          "player": "p1",
-          "amount": 3,
-          "penalty": 0,
-          "manaAfter": 4
-        },
-        {
-          "type": "manaRegen",
-          "phase": "end",
-          "player": "p2",
-          "amount": 3,
-          "penalty": 0,
-          "manaAfter": 4
-        },
-        {
-          "type": "favor",
-          "phase": "end",
-          "player": "p1",
-          "change": 1,
-          "reason": "newSpell",
-          "favorAfter": 3
-        },
-        {
-          "type": "favor",
-          "phase": "end",
-          "player": "p2",
-          "change": 1,
-          "reason": "newSpell",
-          "favorAfter": 3
-        }
-      ]
-    },
-    {
-      "turn": 4,
-      "inputs": {
-        "p1": {
           "improvisation": {
             "id": "pizza-in-flacari",
             "name": "Pizza în flăcări",
@@ -667,7 +474,7 @@
           "player": "p1",
           "change": 1,
           "reason": "improvisation",
-          "favorAfter": 4
+          "favorAfter": 3
         },
         {
           "type": "favor",
@@ -675,7 +482,7 @@
           "player": "p2",
           "change": 1,
           "reason": "improvisation",
-          "favorAfter": 4
+          "favorAfter": 3
         },
         {
           "type": "matchEnded",

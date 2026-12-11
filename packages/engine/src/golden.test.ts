@@ -77,7 +77,7 @@ interface Golden {
 }
 
 const GOLDEN: Record<string, Golden> = {
-  // Mage against Knight, all the interactions, a knockout in turn 8 with the Knight at 1 HP.
+  // Mage against Knight, all the interactions, a knockout in turn 7.
   "duel-mag-cavaler": {
     record: record("duel-mag-cavaler", { p1: mage, p2: knight }, [
       ["ability3", "ability2"],
@@ -87,9 +87,8 @@ const GOLDEN: Record<string, Golden> = {
       ["ability2", "ability2"],
       ["grimoire1", "ability1"],
       ["ability3", "grimoire2"],
-      ["ability1", "improvisation"],
     ]),
-    expected: { winner: "p2", reason: "knockout", turn: 8 },
+    expected: { winner: "p2", reason: "knockout", turn: 7 },
     shows: ["pulsePending", "dodged", "slowApplied", "shieldEnded", "statusApplied", "statusTick"],
   },
   // A careful match: automatic passes, an extinguished burn, a Val against a shield, a
@@ -101,12 +100,12 @@ const GOLDEN: Record<string, Golden> = {
       [imp(MAGE.emberWave), "pass"],
       ["ability2", imp(KNIGHT.frozenLance)],
       ["ability1", "timeout"],
-      ["pass", "ability1"],
-      ["ability1", "ability2"],
-      ["grimoire1", "timeout"],
-      ["pass", "grimoire1"],
       ["pass", "pass"],
+      ["ability1", "ability2"],
+      ["pass", "timeout"],
       ["ability1", "pass"],
+      ["pass", "pass"],
+      ["pass", "pass"],
       ["pass", "pass"],
     ]),
     expected: { winner: "p1", reason: "turnLimit", turn: 12 },
@@ -117,10 +116,9 @@ const GOLDEN: Record<string, Golden> = {
     record: record("oglinda-egal", { p1: mage, p2: mage }, [
       ["grimoire2", "grimoire2"],
       ["ability1", "ability1"],
-      ["grimoire1", "grimoire1"],
       [imp(MAGE.pizza), imp(MAGE.pizza)],
     ]),
-    expected: { winner: null, reason: "knockout", turn: 4 },
+    expected: { winner: null, reason: "knockout", turn: 3 },
     shows: ["matchEnded"],
   },
 };
