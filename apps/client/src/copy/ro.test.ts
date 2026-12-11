@@ -20,6 +20,7 @@ const INTERFACE_PREFIXES = [
   "inteligent", // "inteligență artificială"
   "spinner",
   "loading",
+  "regenera", // "regenerare" hides "generare"; say "la finalul turei" instead
 ];
 
 /**
@@ -107,6 +108,79 @@ describe("ro copy", () => {
     expect(ro.runeTooltips.pool()).toBe(
       "4 damage la finalul turei, 3 ture. Trece prin scut și nu se stinge.",
     );
+  });
+});
+
+/** Second-person words the announcer never uses: it speaks about the fighters. */
+const SECOND_PERSON = [
+  "tu",
+  "ai",
+  "tau",
+  "ta",
+  "tale",
+  "tai",
+  "te",
+  "ti",
+  "iti",
+  "poti",
+  "vei",
+  "esti",
+];
+
+describe("announcer", () => {
+  const lines: Array<[string, string]> = [];
+  collect(ro.announcer, "ro.announcer", lines);
+  const replies = lines.filter(
+    ([path]) => !/\.(title|fighter|fighterObject|fighterGenitive)\b/.test(path),
+  );
+
+  it("has a template for every event type", () => {
+    expect(Object.keys(ro.announcer)).toEqual(
+      expect.arrayContaining([
+        "cast",
+        "pass",
+        "timeout",
+        "hit",
+        "absorbed",
+        "shieldUp",
+        "iceShieldBroken",
+        "burnApplied",
+        "burnTick",
+        "burnExtinguished",
+        "poolApplied",
+        "poolTick",
+        "slowed",
+        "dodged",
+        "pulsePending",
+        "pulseLands",
+        "falls",
+        "bothFall",
+      ]),
+    );
+  });
+
+  it.each(replies)("%s speaks in the third person, in full sentences", (_path, text) => {
+    for (const word of comparableWords(text))
+      expect(SECOND_PERSON, `"${word}"`).not.toContain(word);
+    expect(text).toMatch(/\.$/);
+  });
+
+  it("writes the example from docs/DESIGN.md", () => {
+    const who = ro.announcer.fighter.frostKnight;
+    expect(ro.announcer.shieldUp(who, "un zid de brumă", 25)).toBe(
+      "Cavalerul ridică un zid de brumă. Scutul ține 25.",
+    );
+  });
+});
+
+describe("favor", () => {
+  it("signs its changes with a real minus", () => {
+    expect(ro.favor.delta(2)).toBe("+2");
+    expect(ro.favor.delta(-1)).toBe("−1");
+  });
+
+  it("names the crowd favorite as in docs/DESIGN.md", () => {
+    expect(ro.result.crowdFavorite).toBe("Favoritul mulțimii");
   });
 });
 

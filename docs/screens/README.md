@@ -2,8 +2,9 @@
 
 Contractul pentru PR-urile care construiesc clientul (etapele 6–8). Fiecare ecran are un fișier aici și
 una sau mai multe pagini în [canvasul de mockup-uri](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss)
-(„Arena de Cenușă — mockup-uri”, pagina „Ecrane · rev2”). Revizia arhivată a mockup-urilor, cu capturi PNG,
-e în [`../design-archive/mockups/rev2-2026-12-11/`](../design-archive/mockups/rev2-2026-12-11/).
+(„Arena de Cenușă — mockup-uri”, pagina „Ecrane · rev3”). Reviziile arhivate, cu capturi PNG, sunt în
+[`../design-archive/mockups/`](../design-archive/mockups/): rev2 (aprobată) și rev3 (în lucru, cu publicul arenei,
+crainicul și modul local din `DESIGN.md` revizia 4).
 
 Ierarhia (vezi [`../README.md`](../README.md)): `DESIGN.md` → design system → specificațiile ecranelor →
 mockup-uri → cod. `DESIGN.md` câștigă în fața specificației; specificația câștigă în fața mockup-ului.
@@ -26,6 +27,7 @@ Intrare ──► Clasă ──► Lobby ──► Pregătire ──► Luptă �
 | Clasă | Pregătire | jucătorul a venit dintr-un link de invitație: intră direct în camera din link |
 | Lobby | Clasă | „Schimbă clasa” |
 | Lobby | Grimoar | „Grimoar” (fără cameră) |
+| Lobby | Mod local | „Joacă local”: al doilea jucător pe același calculator ([11](11-mod-local.md)) |
 | Grimoar | Lobby | „Înapoi în lobby” |
 | Lobby | Lobby — aștepți adversarul | „Creează cameră” |
 | Lobby / așteptare | Pregătire | camera are doi jucători (starea `preparing`) |
@@ -63,6 +65,7 @@ clasă salvată).
 | [08-rezultat.md](08-rezultat.md) | [victorie](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Rezultat-victorie), [înfrângere](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Rezultat-infrangere), [egal](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Rezultat-egal) | 8.4 ([#33](https://github.com/vladvaleanu/gen-rpg/issues/33)); o variantă minimă în 6.3 |
 | [09-grimoar.md](09-grimoar.md) | [09 · Grimoar](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Grimoar) | 6.4 ([#25](https://github.com/vladvaleanu/gen-rpg/issues/25)); manechinul cu 7.1/7.2 ([#26](https://github.com/vladvaleanu/gen-rpg/issues/26), [#27](https://github.com/vladvaleanu/gen-rpg/issues/27)) |
 | [10-reconectare.md](10-reconectare.md) | [tu](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Reconectare), [adversarul](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Reconectare-adversar) | server 5.3 ([#17](https://github.com/vladvaleanu/gen-rpg/issues/17)); client 8.3 ([#32](https://github.com/vladvaleanu/gen-rpg/issues/32)) |
+| [11-mod-local.md](11-mod-local.md) | [11 · Mod local — predarea turei](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Mod-local) | terenul de joc 3.8 ([#10](https://github.com/vladvaleanu/gen-rpg/issues/10)); în client, PR propus în etapa 8 |
 
 Componentele, cu toate stările lor, apar în `/ui-lab`, PR 6.2 ([#23](https://github.com/vladvaleanu/gen-rpg/issues/23)).
 
@@ -78,7 +81,8 @@ se construiește acum.
 - **Componentele** poartă numele din design system ([`../design-system/`](../design-system/), PR #39, și artefactul
   [„Arena de Cenușă — design system”](https://claude.ai/artifact/MpsRM9v9ArLbkoKAtK9GPa)): `Button`, `Panel`, `AbilitySlot`, `RuneChip`,
   `SpellCard`, `HpBar`, `ManaPips`, `StatusChip`, `Tooltip`, `FailureMessage`, `NamePlate`, `TurnTimer`,
-  `RuneCircle`, `TurnLogEntry`, `IncantationField`, `ClassCard`, `RoomCode`, `ResultSummary`. Un ecran nu
+  `RuneCircle`, `TurnLogEntry` (și varianta „crainic”), `IncantationField`, `ClassCard`, `RoomCode`, `ResultSummary`,
+  plus, de la `DESIGN.md` revizia 4, `FavorMeter`, `CrowdReaction` și `TextField`. Un ecran nu
   inventează componente: ce lipsește e trecut la „Componente noi propuse pentru design system” și intră
   întâi în design system.
 - **Textele** se referă prin cheia lor din [`apps/client/src/copy/ro.ts`](../../apps/client/src/copy/ro.ts)

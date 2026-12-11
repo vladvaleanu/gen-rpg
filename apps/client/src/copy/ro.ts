@@ -54,7 +54,8 @@ const runeTooltips: Readonly<Record<RuneId, () => string>> = {
     `${catalog.effects.burn.damagePerTurn} damage la finalul turei, ${turns(catalog.effects.burn.durationTurns)}. Trece prin scut. O stinge un scut de gheață.`,
   pool: () =>
     `${catalog.effects.pool.damagePerTurn} damage la finalul turei, ${turns(catalog.effects.pool.durationTurns)}. Trece prin scut și nu se stinge.`,
-  slow: () => `−${catalog.effects.slow.manaPenalty} mană la următoarea regenerare a țintei.`,
+  slow: () =>
+    `La finalul turei, ținta primește +${catalog.rules.manaRegenPerTurn - catalog.effects.slow.manaPenalty} mană în loc de +${catalog.rules.manaRegenPerTurn}.`,
   shield: () =>
     `Absoarbe ${catalog.effects.shield.absorb} damage din lovituri directe, până la finalul turei următoare.`,
   pierce: () => "Loviturile vrăjii ignoră complet scutul țintei.",
@@ -221,7 +222,7 @@ export const ro = {
       burnTick: (n: number) => `arsură, ${n} damage`,
       poolTick: (n: number) => `bazin, ${n} damage`,
       burnExtinguished: "scutul de gheață stinge arsura",
-      slowed: (n: number) => `−${n} mană la regenerare`,
+      slowed: (n: number) => `${n} mană mai puțin la finalul turei`,
       pulseLands: (n: number) => `pulsul lovește, ${n} damage`,
       regen: (n: number) => `+${n} mană`,
     },
@@ -314,6 +315,9 @@ export const ro = {
     acceptRematch: "Acceptă",
     backToLobby: "Înapoi în lobby",
     opponentLeft: (name: string) => `${name} a ieșit din cameră.`,
+    favorTitle: "Favoarea publicului",
+    crowdFavorite: "Favoritul mulțimii",
+    opponentFavor: (name: string, n: number, max: number) => `${name}: ${n} / ${max}`,
   },
 
   /** 09 · Grimoar */
@@ -362,6 +366,89 @@ export const ro = {
     expired: "Legătura nu a revenit la timp. Meciul s-a încheiat.",
   },
 
+  /** The crowd's favor (DESIGN.md, "Publicul arenei"): FavorMeter, CrowdReaction, the result breakdown */
+  favor: {
+    label: "Favoare",
+    value: (n: number, max: number) => `${n} / ${max}`,
+    tooltip:
+      "Publicul răsplătește improvizațiile, vrăjile noi și interacțiunile. Nu schimbă lupta.",
+    delta: (n: number) => (n < 0 ? `−${Math.abs(n)}` : `+${n}`),
+    sources: {
+      improvisation: "Improvizații aruncate",
+      newSpell: "Vrăji noi în meci",
+      interaction: "Interacțiuni între elemente",
+      repeat: "Aceeași vrajă a treia oară",
+    },
+    sourceCount: (count: number, delta: string) => `${count} · ${delta}`,
+    reasons: {
+      improvisation: "improvizație",
+      newSpell: "vrajă nouă în meci",
+      interaction: "focul și gheața s-au întâlnit",
+      repeat: "aceeași vrajă a treia oară",
+    },
+    crowdRises: (spell: string) => `Publicul se ridică pentru ${spell}`,
+    crowdBored: (spell: string) => `Publicul se plictisește de ${spell}`,
+    logLine: (delta: string, reason: string) => `Publicul: ${delta} favoare · ${reason}`,
+  },
+
+  /**
+   * The arena announcer reads the turn log: one line per event, third person, no exclamations
+   * (DESIGN.md, "Publicul arenei"). Exact numbers stay under the line, from the event.
+   * Fighters are named by class; both class nouns are masculine, so the forms below always agree.
+   */
+  announcer: {
+    title: "Crainicul arenei",
+    fighter: { ashMage: "Magul", frostKnight: "Cavalerul" },
+    fighterObject: { ashMage: "Mag", frostKnight: "Cavaler" },
+    fighterGenitive: { ashMage: "Magului", frostKnight: "Cavalerului" },
+    cast: (who: string, spell: string) => `${who} aruncă ${spell}.`,
+    pass: (who: string) => `${who} așteaptă și își păstrează mana.`,
+    timeout: (who: string) => `${who} nu alege la timp.`,
+    hit: (spell: string, target: string) => `${spell} îl lovește pe ${target}.`,
+    absorbed: (target: string) => `Scutul îl apără pe ${target}.`,
+    shieldUp: (who: string, spell: string, absorb: number) =>
+      `${who} ridică ${spell}. Scutul ține ${absorb}.`,
+    iceShieldBroken: (ownerGenitive: string) =>
+      `Focul sparge scutul de gheață al ${ownerGenitive}.`,
+    burnApplied: (target: string) => `${target} ia foc.`,
+    burnTick: (target: string) => `Flăcările îl ard pe ${target}.`,
+    burnExtinguished: (target: string) => `Gheața stinge flăcările de pe ${target}.`,
+    poolApplied: (target: string) => `Pământul se aprinde sub ${target}.`,
+    poolTick: (target: string) => `Pământul încins îl arde pe ${target}.`,
+    slowed: (targetGenitive: string) => `Mâinile ${targetGenitive} amorțesc.`,
+    dodged: (who: string) => `${who} se ferește la timp.`,
+    pulsePending: (who: string) => `${who} adună o vrajă. Cade în tura următoare.`,
+    pulseLands: (spell: string, target: string) => `${spell} cade peste ${target}.`,
+    falls: (who: string) => `${who} cade în cenușa arenei.`,
+    bothFall: "Amândoi cad în aceeași clipă.",
+  },
+
+  /** 11 · Mod local: two players, one computer, the keyboard handed over between choices */
+  local: {
+    entry: "Mod local",
+    entryHint: "Doi jucători, un calculator. Vă dați tastatura de la unul la altul.",
+    start: "Joacă local",
+    secondPlayer: "Al doilea jucător",
+    eyebrow: "Mod local · doi jucători, un calculator",
+    next: (name: string) => `Urmează ${name}`,
+    chose: (name: string) => `${name} a ales. Alegerea rămâne ascunsă până la rezolvare.`,
+    handover: (previous: string, next: string) =>
+      `${previous}, întoarce privirea. ${next}, apasă Space când ești gata.`,
+    ready: "Sunt gata",
+    clockNote: (name: string) => `Timpul turei pornește când ${name} e gata.`,
+    resolveTitle: "Priviți amândoi",
+    resolveBody: "Ați ales amândoi. Urmează rezolvarea.",
+    showResolution: "Arată rezolvarea",
+    steps: {
+      chooses: (name: string) => `${name} alege`,
+      hidden: "ascuns",
+      handover: "Predarea",
+      now: "acum",
+      resolution: "Rezolvarea",
+      both: "privesc amândoi",
+    },
+  },
+
   /** Tooltips: statuses on characters and runes on spell cards (DESIGN.md, "Principii UX") */
   statuses: {
     burn: "Arsură",
@@ -377,7 +464,8 @@ export const ro = {
       `${damage} damage la finalul turei, încă ${turns(turnsLeft)}. Trece prin scut. O stinge un scut de gheață.`,
     pool: (damage: number, turnsLeft: number) =>
       `${damage} damage la finalul turei, încă ${turns(turnsLeft)}. Trece prin scut.`,
-    slow: (penalty: number) => `−${penalty} mană la următoarea regenerare.`,
+    slow: (gain: number, usual: number) =>
+      `La finalul turei primești +${gain} mană în loc de +${usual}.`,
     shield: (absorb: number) =>
       `Oprește încă ${absorb} damage din lovituri directe, până la finalul turei următoare.`,
     iceShield: (absorb: number) =>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>11 · Mod local — predarea turei</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A10}
+a{color:#E2B65C}a:hover{color:#F3D48F}
+.root{position:relative;width:1440px;height:900px;overflow:hidden;background:#0B0A10;color:#F1ECE2;font-family:Inter,system-ui,sans-serif}
+.cz{font-family:Cinzel,serif;font-weight:700}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500}
+.mut{color:#A69CB8}
+.panel{background:#15111D;border:1px solid #3A3145;border-radius:16px;box-sizing:border-box}
+.glass{background:rgba(21,17,29,.9);border:1px solid #3A3145;border-radius:14px;box-sizing:border-box}
+.eyebrow{font-family:Cinzel,serif;font-size:13px;font-weight:700;letter-spacing:.1em;color:#E2B65C;margin:0}
+.btn{height:44px;padding:0 18px;border-radius:10px;font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-p{background:#E2B65C;color:#0B0A10;border:0}
+.btn-s{background:transparent;color:#F1ECE2;border:1px solid #6F5D99}
+.btn-fire{background:#FF7A3D;color:#0B0A10;border:0}
+.btn-frost{background:#7CC8FF;color:#0B0A10;border:0}
+.btn-q{background:transparent;color:#A69CB8;border:0;padding:0 10px}
+.btn-lg{height:52px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:5px;font:500 11px 'JetBrains Mono',monospace;box-sizing:border-box;opacity:.8}
+.field{box-sizing:border-box;width:100%;background:#0B0A10;border:1px solid #6F5D99;border-radius:10px;padding:12px 14px;color:#F1ECE2;font:400 16px/1.45 Inter,sans-serif;resize:none}
+.field::placeholder{color:#A69CB8}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;background:#1E1A28;border:1px solid #3A3145;color:#F1ECE2;font:500 13px Inter,sans-serif;white-space:nowrap;box-sizing:border-box}
+.chip.cut{background:transparent;border-style:dashed;color:#A69CB8;text-decoration:line-through}
+button.chip{cursor:pointer}
+.q{font-size:12px;color:#A69CB8;white-space:nowrap}
+.pts{font:500 12px 'JetBrains Mono',monospace;color:#A69CB8}
+.rh{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px}
+.st{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:6px;border:1px solid;background:#1E1A28;color:#F1ECE2;font:500 12px Inter,sans-serif;white-space:nowrap;box-sizing:border-box;cursor:default}
+.badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;box-sizing:border-box}
+.hpbar{position:relative;flex-grow:1;height:12px;background:#0B0A10;border:1px solid #3A3145;border-radius:6px;overflow:hidden;box-sizing:border-box}
+.hpbar i{position:absolute;top:0;bottom:0;background:#C8403F}
+.pips{display:flex;gap:6px;align-items:center}
+.pip{width:9px;height:9px;margin:0 1px;transform:rotate(45deg);background:#6FA8FF;flex-shrink:0;box-sizing:border-box}
+.pip.e{background:transparent;border:1.5px solid #6FA8FF}
+.pip.s{background:#0B0A10;border:3px solid #6FA8FF}
+.slot{position:relative;width:56px;height:56px;border-radius:10px;background:#1E1A28;border:1px solid #6F5D99;color:#F1ECE2;display:flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;padding:0;flex-shrink:0}
+.slot .k{position:absolute;left:3px;top:3px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;background:#3A3145;border-radius:6px;font:500 12px 'JetBrains Mono',monospace;color:#F1ECE2}
+.slot .c{position:absolute;right:5px;bottom:3px;font:500 12px 'JetBrains Mono',monospace;color:#6FA8FF}
+.slot.sel{box-shadow:inset 0 0 0 2px #E2B65C;border-color:#E2B65C}
+.slot .dim{opacity:.45;filter:grayscale(1)}
+.slot.cd{background:#15111D;border-style:dashed}
+.slot .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px Cinzel,serif;color:#F1ECE2}
+.slot.empty{background:transparent;border:1px dashed #3A3145;color:#A69CB8}
+.slot:disabled{cursor:default}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:12px;color:#A69CB8}
+.row{display:flex;gap:8px}
+.bal{height:8px;background:#0B0A10;border-radius:6px;overflow:hidden}
+.bal i{display:block;height:100%;background:#E2B65C}
+.fx{transform-box:fill-box;transform-origin:center}
+.up{transform-box:fill-box;transform-origin:50% 100%}
+.spin{animation:spin 14s linear infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.breathe{animation:pulse 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #F1ECE2;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+
+</style>
+</helmet>
+<div class="root"><svg width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.35"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"></feGaussianBlur></filter></defs><rect width="1440" height="900" fill="#0E0C16"></rect><circle cx="1120" cy="170" r="120" fill="#E9E1CF" opacity=".05"></circle><circle cx="1120" cy="170" r="46" fill="#E9E1CF" opacity=".85"></circle><g fill="#E9E1CF" opacity=".5"><circle cx="140" cy="160" r="1.5"></circle><circle cx="420" cy="120" r="1"></circle><circle cx="610" cy="200" r="1.5"></circle><circle cx="860" cy="110" r="1"></circle><circle cx="1320" cy="260" r="1.5"></circle><circle cx="260" cy="260" r="1"></circle><circle cx="760" cy="300" r="1"></circle></g><polygon points="0,470 120,330 230,420 380,290 520,410 640,340 780,430 920,300 1060,400 1200,320 1330,420 1440,360 1440,520 0,520" fill="#16131F"></polygon><polygon points="0,500 160,410 300,480 470,400 640,490 820,420 1000,490 1180,430 1340,480 1440,440 1440,560 0,560" fill="#1B1726"></polygon><rect y="520" width="1440" height="380" fill="#13101A"></rect><ellipse cx="720" cy="580" rx="600" ry="78" fill="#1E1A28" stroke="#3A3145" stroke-width="2"></ellipse><ellipse cx="720" cy="580" rx="470" ry="56" fill="none" stroke="#E2B65C" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 14"></ellipse><g fill="#221D2C" stroke="#2E2839" stroke-width="2"><rect x="120" y="440" width="24" height="142"></rect><rect x="1296" y="440" width="24" height="142"></rect></g><g fill="#2E2839"><rect x="112" y="430" width="40" height="12"></rect><rect x="1288" y="430" width="40" height="12"></rect></g></svg><main class="panel" role="dialog" aria-labelledby="next" style="position: absolute; left: 400px; top: 130px; width: 640px; padding: 36px 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: rgba(21,17,29,.96); border-top-color: #E2B65C"><p class="eyebrow">Mod local · doi jucători, un calculator</p><div style="width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; border: 2px solid #6F5D99; background: #1C2333; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="47" height="47" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 31 L8 15 Q17 3 26 15 L26 31 Q17 34 8 31Z" fill="#2F3749" stroke="#6A7C98" stroke-width="1.5"></path><path d="M17 6 V2" stroke="#6A7C98" stroke-width="2"></path><rect x="10" y="17" width="14" height="3" fill="#0B0A10"></rect><rect x="12" y="17.8" width="3" height="1.4" fill="#7CC8FF"></rect><rect x="19" y="17.8" width="3" height="1.4" fill="#7CC8FF"></rect></svg></div><h1 id="next" class="cz" style="margin: 0; font-size: 40px" aria-live="assertive">Urmează Mara</h1><p style="margin: 0; font-size: 16px">Vlad a ales. Alegerea rămâne ascunsă până la rezolvare.</p><p class="mut" style="margin: 0; font-size: 15px">Vlad, întoarce privirea. Mara, apasă Space când ești gata.</p><button type="button" class="btn btn-p btn-lg" style="margin-top: 6px; padding: 0 28px">Sunt gata<span class="kbd">Space</span></button><p class="mut" style="margin: 0; font-size: 13px">Timpul turei pornește când Mara e gata.</p></main><ol aria-label="Ordinea turei" style="position: absolute; left: 320px; top: 610px; width: 800px; list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between"><li style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 200px; text-align: center"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #7BD88F; color: #7BD88F; display: flex; align-items: center; justify-content: center; background: #0B0A10"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7BD88F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="font-size: 14px; font-weight: 600; color: #F1ECE2">Vlad alege</span><span class="mut" style="font-size: 13px">ascuns · făcut</span></li><li style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 200px; text-align: center"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #E2B65C; color: #E2B65C; display: flex; align-items: center; justify-content: center; background: #0B0A10"><span class="mono" style="font-size: 12px">2</span></span><span style="font-size: 14px; font-weight: 600; color: #E2B65C">Predarea</span><span class="mut" style="font-size: 13px">acum</span></li><li style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 200px; text-align: center"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #A69CB8; color: #A69CB8; display: flex; align-items: center; justify-content: center; background: #0B0A10"><span class="mono" style="font-size: 12px">3</span></span><span style="font-size: 14px; font-weight: 600; color: #F1ECE2">Mara alege</span><span class="mut" style="font-size: 13px">ascuns</span></li><li style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 200px; text-align: center"><span style="width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #A69CB8; color: #A69CB8; display: flex; align-items: center; justify-content: center; background: #0B0A10"><span class="mono" style="font-size: 12px">4</span></span><span style="font-size: 14px; font-weight: 600; color: #F1ECE2">Rezolvarea</span><span class="mut" style="font-size: 13px">privesc amândoi</span></li></ol><div aria-hidden="true" style="position: absolute; left: 435px; top: 624px; width: 570px; height: 1px; background: #3A3145; z-index: -1"></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
