@@ -1,10 +1,24 @@
 import { createServer } from "node:http";
-import { handleRequest, portFrom } from "./http";
+import { fileURLToPath } from "node:url";
+import { createApp } from "./app";
+import { portFrom } from "./http";
+
+const archiveRoot = fileURLToPath(new URL("../../../docs/design-archive/", import.meta.url));
+const app = await createApp({ archiveRoot, env: process.env });
 
 const server = createServer((request, response) => {
-  const { status, body } = handleRequest(request.method ?? "GET", request.url ?? "/", process.env);
-  response.writeHead(status, { "content-type": "application/json; charset=utf-8" });
-  response.end(request.method === "HEAD" ? undefined : JSON.stringify(body));
+  const method = request.method ?? "GET";
+  app(method, request.url ?? "/").then(
+    ({ status, headers, body }) => {
+      response.writeHead(status, headers);
+      response.end(method === "HEAD" ? undefined : body);
+    },
+    (error: unknown) => {
+      console.error(error);
+      response.writeHead(500, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "internal" }));
+    },
+  );
 });
 
 const port = portFrom(process.env);

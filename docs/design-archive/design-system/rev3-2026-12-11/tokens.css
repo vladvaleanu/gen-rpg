@@ -1,0 +1,92 @@
+/* Arena de Cenușă — design system — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #0b0a10;
+  --sky: #0e0c16;
+  --panel: #15111d;
+  --panel-raised: #1e1a28;
+  --border: #3a3145;
+  --border-strong: #6f5d99;
+  --text: #f1ece2;
+  --text-muted: #a69cb8;
+  --gold: #e2b65c;
+  --hp: #c8403f;
+  --mana: #6fa8ff;
+  --ok: #7bd88f;
+  --fire-core: #ffe2a8;
+  --fire: #ff9a4d;
+  --fire-deep: #ff7a3d;
+  --frost-core: #e3f4ff;
+  --frost: #7cc8ff;
+  --frost-deep: #2e5a7a;
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-round: 999px;
+  --size-control: 44px;
+  --size-control-lg: 52px;
+  --size-slot: 56px;
+  --size-portrait: 64px;
+  --size-pip: 12px;
+  --size-icon: 24px;
+  --size-icon-sm: 16px;
+  --border-hairline: 1px;
+  --border-focus: 2px;
+  --opacity-overlay: 0.9;
+  --opacity-disabled: 0.45;
+  --dur-rune-stagger: 150ms;
+  --dur-ink: 800ms;
+  --dur-ritual-min: 1200ms;
+  --dur-ritual-max: 10000ms;
+  --dur-launch-min: 150ms;
+  --dur-launch-max: 300ms;
+  --dur-flight-min: 400ms;
+  --dur-flight-max: 700ms;
+  --dur-impact: 300ms;
+  --dur-hit-stop: 60ms;
+  --dur-circle-turn: 12000ms;
+  --dur-dissipate: 400ms;
+  --dur-ink-retract: 600ms;
+  --dur-hover: 120ms;
+  --dur-panel: 180ms;
+  --dur-tooltip-delay: 300ms;
+  --dur-hp-drain: 400ms;
+  --shake-min: 2px;
+  --shake-max: 4px;
+  --recoil-min: 6px;
+  --recoil-max: 8px;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-flight: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --ease-liquid: cubic-bezier(0.45, 0, 0.2, 1);
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+.damage { font-family: var(--font-display); font-size: 44px; line-height: 1; font-weight: 700; }
+.title-xl { font-family: var(--font-display); font-size: 32px; line-height: 1.1; font-weight: 700; }
+.title-lg { font-family: var(--font-display); font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: 0.04em; }
+.title-md { font-family: var(--font-display); font-size: 20px; line-height: 1.2; font-weight: 700; }
+.title-sm { font-family: var(--font-display); font-size: 18px; line-height: 1.25; font-weight: 700; }
+.spell-name { font-family: var(--font-display); font-size: 16px; line-height: 1.25; font-weight: 600; }
+.section { font-family: var(--font-display); font-size: 15px; line-height: 1.3; font-weight: 700; letter-spacing: 0.02em; }
+.body { font-family: var(--font-ui); font-size: 16px; line-height: 1.5; font-weight: 400; }
+.ui { font-family: var(--font-ui); font-size: 14px; line-height: 1.43; font-weight: 500; }
+.ui-strong { font-family: var(--font-ui); font-size: 14px; line-height: 1.43; font-weight: 600; }
+.label { font-family: var(--font-ui); font-size: 13px; line-height: 1.38; font-weight: 500; }
+.caption { font-family: var(--font-ui); font-size: 12px; line-height: 1.33; font-weight: 400; }
+.code { font-family: var(--font-mono); font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: 0.12em; }
+.num-md { font-family: var(--font-mono); font-size: 15px; line-height: 1.33; font-weight: 500; }
+.num-sm { font-family: var(--font-mono); font-size: 12px; line-height: 1.33; font-weight: 500; }

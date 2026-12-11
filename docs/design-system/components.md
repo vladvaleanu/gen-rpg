@@ -1,6 +1,6 @@
 # Componente
 
-Cele 18 componente ale prototipului. Numele sunt aceleași în documente, mockup-uri și cod (componente
+Cele 21 de componente ale prototipului. Numele sunt aceleași în documente, mockup-uri și cod (componente
 Svelte în `apps/client`). Fiecare are aici anatomia, toate stările, datele pe care le arată, tastatura,
 accesibilitatea și notele de text; artefactul „Arena de Cenușă — design system” le arată desenate.
 
@@ -19,13 +19,16 @@ scrise în componentă.
 | [`HpBar`](#hpbar) | Stare | bara de viață |
 | [`ManaPips`](#manapips) | Stare | cele 10 pietre de mană |
 | [`StatusChip`](#statuschip) | Stare | o stare activă, cu iconiță și ture |
+| [`FavorMeter`](#favormeter) | Stare | favoarea publicului, 0–5 |
 | [`Tooltip`](#tooltip) | Informație | valoarea exactă și durata |
 | [`FailureMessage`](#failuremessage) | Informație | orice refuz, mană insuficientă, risipire |
 | [`NamePlate`](#nameplate) | Luptă | portret, nume, clasă, HP, mană, stări, indicatorul adversarului |
 | [`TurnTimer`](#turntimer) | Luptă | tura și clepsidra, care devine cerc de rune |
 | [`RuneCircle`](#runecircle) | Vrăji | cercul cu 4 locașuri al incantației |
-| [`TurnLogEntry`](#turnlogentry) | Luptă | un rând din jurnalul turei |
+| [`TurnLogEntry`](#turnlogentry) | Luptă | un rând din jurnalul turei; varianta crainicului |
+| [`CrowdReaction`](#crowdreaction) | Luptă | anunțul scurt al publicului de după tură |
 | [`IncantationField`](#incantationfield) | Vrăji | câmpul de text, „Incantează” și exemplele |
+| [`TextField`](#textfield) | Acțiuni | câmpul de o linie: numele jucătorului, codul camerei |
 | [`ClassCard`](#classcard) | Ecrane | cardul unei clase |
 | [`RoomCode`](#roomcode) | Ecrane | codul de 5 litere al camerei |
 | [`ResultSummary`](#resultsummary) | Ecrane | rezultatul meciului |
@@ -373,6 +376,47 @@ focalizabil, cu tooltip la focus.
 
 ---
 
+## FavorMeter
+
+Favoarea publicului pentru un jucător, de la 0 la 5. Doar cosmetică în prototip: nu schimbă lupta.
+
+**Anatomie**
+
+1. Eticheta „Favoare”: Inter 12, `text-muted` (în varianta compactă, doar în tooltip).
+2. Iconița publicului: trei capete, 16 px, `gold`.
+3. 5 segmente de 14 × 6 px, la 4 px unul de altul, rază 3 px: pline în `gold`, goale cu contur 1 px
+   `border-strong`.
+4. Valoarea: „4 / 5”, JetBrains Mono 12, `gold`.
+
+Aurul e aici al interfeței: favoarea e o răsplată a publicului, nu magie.
+
+**Variante**
+
+| Variantă | Unde | Ce arată |
+| --- | --- | --- |
+| `plate` | `NamePlate`, sub mană | eticheta, iconița, segmentele, valoarea; oglindită la adversar |
+| `compact` | jurnal, spații înguste | iconița, segmentele, valoarea |
+| `large` | `ResultSummary` | segmente de 28 × 8 px, valoarea în Cinzel 20; la 5 / 5, titlul „Favoritul mulțimii” |
+
+**Stări**
+
+| Stare | Cum arată |
+| --- | --- |
+| 0 / 5 | toate segmentele goale |
+| 1–4 / 5 | segmentele pline de la stânga (la adversar, de la dreapta) |
+| 5 / 5 | toate pline; iconița capătă un al doilea rând de capete (publicul în picioare) |
+| câștig | segmentul nou se umple cu un singur flash de contur, 180 ms; anunțul vine din `CrowdReaction` |
+| pierdere | segmentul golit rămâne o tură cu contur punctat |
+
+**Date:** favoarea curentă (0–5), schimbarea din tura asta, din evenimentele turei (motorul o calculează).
+
+**Accesibilitate:** `role="meter"`, `aria-valuemin="0"`, `aria-valuemax="5"`, `aria-valuenow`,
+`aria-label="Favoarea publicului"`. Schimbările se anunță prin `CrowdReaction`, nu prin contor.
+
+**Text:** „Favoare”, „Favoarea publicului”, „Favoritul mulțimii”. Fără stele, fără procente.
+
+---
+
 ## Tooltip
 
 Valoarea exactă și durata, pe orice rună, stare și slot.
@@ -466,8 +510,9 @@ Placa unui luptător: portret, nume, clasă, HP, mană, stări și, la adversar,
 3. Nume: Cinzel 18, 700, `text`. Clasă: Inter 12, `text-muted` („Mag de Cenușă”).
 4. `HpBar`.
 5. `ManaPips` (la adversar: aceleași pietre, fără previzualizare de cost).
-6. Rândul de stări: `StatusChip`.
-7. Indicatorul adversarului, lângă nume: „canalizează” (cerc de rune mic care se rotește, în culoarea
+6. `FavorMeter`, sub pietrele de mană (la adversar, oglindit).
+7. Rândul de stări: `StatusChip`.
+8. Indicatorul adversarului, lângă nume: „canalizează” (cerc de rune mic care se rotește, în culoarea
    elementului lui) sau „a ales” (bifă, `text`). Inter 12, 500.
 
 **Stări**
@@ -481,7 +526,7 @@ Placa unui luptător: portret, nume, clasă, HP, mană, stări și, la adversar,
 | se reconectează | portretul la 45%, „se reconectează · 0:48” (60 s de grație) |
 | oglindită | la adversar, ordinea e inversată: portretul la dreapta, barele aliniate la dreapta |
 
-**Date:** numele jucătorului, clasa, HP-ul, mana, stările, starea adversarului
+**Date:** numele jucătorului, clasa, HP-ul, mana, favoarea, stările, starea adversarului
 (`idle` / `channeling` / `ready` din `opponent.status`), timpul de reconectare.
 
 **Accesibilitate:** `<section aria-label="Tu">` și `<section aria-label="Adversarul">`; schimbarea
@@ -575,6 +620,7 @@ Un rând din jurnalul turei. Jurnalul e compact, în colțul stânga-sus al aren
 | vraja adversarului | T7 · Andrei · Lamă rece → 16 damage, ignoră scutul |
 | efect de final de tură | T7 · Arsură → 6 damage |
 | sistem | T7 · Andrei trece tura. · +3 mană |
+| crainic (`announcer`) | T3 · Andrei · Zid de brumă / „Cavalerul ridică un zid de brumă. Scutul ține 25.” / 8 damage pe tine |
 
 **Stări**
 
@@ -585,6 +631,18 @@ Un rând din jurnalul turei. Jurnalul e compact, în colțul stânga-sus al aren
 | jurnal pliat | doar ultimul rând, cu butonul „Jurnal” (44 px) care îl deschide |
 | jurnal deschis | toate turele, cele noi sus, defilare |
 
+**Varianta crainicului** (`variant="announcer"`): jurnalul se cheamă „Crainicul arenei”, iar fiecare rând are
+trei linii:
+
+1. tura, cine, vraja și runele, ca mai sus;
+2. replica crainicului: Inter 13, `text`, la persoana a treia, fără exclamații, dintr-un șablon pe tip de
+   eveniment („Magul adună o flacără. Cade în tura următoare.”);
+3. cifrele exacte, dedesubt: Inter 12, `text-muted` („8 damage pe tine”); dacă favoarea s-a schimbat, încă un
+   rând cu iconița publicului în `gold`: „Publicul: +1 favoare · vrajă nouă în meci”.
+
+Replicile vin doar din șabloanele scrise de mână din `apps/client/src/copy/ro.ts`, niciodată de la
+interpretor. Cifrele rămân mereu lângă replică: replica e culoare, cifrele sunt informația.
+
 **Date:** evenimentele din `turn.resolved`, în ordinea lor: cine, ce vrajă (nume și rune), țintă, damage,
 stări aplicate, scuturi, regenerare.
 
@@ -594,6 +652,51 @@ stări aplicate, scuturi, regenerare.
 
 **Text:** propoziții scurte, la persoana a doua pentru tine („Ai trecut tura.”). Adversarul apare doar cu
 numele vrăjii și runele, niciodată cu textul lui.
+
+---
+
+## CrowdReaction
+
+Anunțul scurt al publicului, după ce se termină animația turei: cine a câștigat sau a pierdut favoare și
+pentru ce.
+
+**Anatomie**
+
+1. Container: `panel` la 90%, contur 1 px `gold` (la câștig) sau `border-strong` (la pierdere), rază 10 px,
+   padding 8 × 12 px; centrat sub `TurnTimer`, peste scenă.
+2. Iconița publicului: 16 px, `gold` la câștig, `text-muted` la pierdere.
+3. Replica: Inter 13, `text`, la persoana a treia, din șabloane („Publicul se ridică pentru Flacăra lentă”).
+4. Schimbarea: „+1”, „+2” sau „−1”, JetBrains Mono 12, `gold` la câștig, `text-muted` la pierdere.
+
+**Variante**
+
+| Variantă | Exemplu |
+| --- | --- |
+| improvizație | Publicul se ridică pentru Lance de jar · +1 |
+| vrajă nouă în meci | Publicul se ridică pentru Flacăra lentă · +1 |
+| interacțiune între elemente | Focul a spart gheața. Tribunele urlă · +1 |
+| mai multe motive | Publicul se ridică pentru Lance de jar · +2 |
+| repetare | Publicul a mai văzut Minge de foc · −1 |
+| adversarul | Publicul o aclamă pe Mara · +1 (aliniat spre placa adversarului) |
+
+**Stări**
+
+| Stare | Cum arată | Durată |
+| --- | --- | --- |
+| apare | opacitate și 4 px pe verticală | 180 ms (`motion.ui.panelMs`) |
+| vizibil | stă pe loc | până la 3 s (`motion.presentationMs.max`) sau până începe alegerea |
+| pleacă | opacitate | 180 ms |
+| două anunțuri | al tău primul, al adversarului dedesubt; niciodată mai mult de două | — |
+
+Cu mișcare redusă rămâne doar fade-ul. Fără confetti, fără scântei, fără cifre care sar.
+
+**Date:** jucătorul, motivul (`improvisation`, `first_cast`, `interaction`, `repeat`), vraja, schimbarea.
+
+**Accesibilitate:** `role="status"`, `aria-live="polite"`; textul anunțului e tot ce trebuie, iconița e
+`aria-hidden`.
+
+**Text:** replicile vin din `apps/client/src/copy/ro.ts`, câte un șablon pe motiv. Fără exclamații, fără
+emoji, fără superlative.
 
 ---
 
@@ -637,6 +740,52 @@ sloturi sau confirmă tura; `Esc` scoate focusul din câmp.
 completează câmpul. Sublinierea cuvintelor se face cu un strat oglindă sub `textarea`.
 
 **Text:** verbul e „Incantează”, nu „Analizează” sau „Generează”. Nicio etichetă nu pomenește tehnologia.
+
+---
+
+## TextField
+
+Câmpul de o linie: numele jucătorului la intrare și codul camerei în lobby. Același tipar ca
+`IncantationField`, fără ritual.
+
+**Anatomie**
+
+1. Eticheta: Inter 13, 500, `text`, deasupra câmpului, legată cu `<label>`.
+2. Câmpul: înălțime 44 px (`sizes.control`), `bg`, contur 1 px `border-strong`, rază 10 px, padding 0 × 14 px,
+   Inter 16, `text`; textul de sugestie în `text-muted`.
+3. Regula, sub câmp: Inter 12, `text-muted` („Între 3 și 16 caractere.”).
+4. Eroarea, în locul regulii: iconița cercului crăpat (16 px, `text-muted`) și mesajul în Inter 12, `text`.
+5. Contorul, opțional: JetBrains Mono 12, `text-muted`, în dreapta câmpului.
+
+**Variante**
+
+| Variantă | Ce se schimbă |
+| --- | --- |
+| `text` | numele jucătorului: 3–16 caractere |
+| `code` | codul camerei: JetBrains Mono 28, majuscule, spațiere 0,12em, 5 litere, alfabetul fără O și I; se poate desena în 5 celule (`RoomCode`) |
+
+**Stări**
+
+| Stare | Cum arată |
+| --- | --- |
+| gol | textul de sugestie; regula dedesubt |
+| focus | inelul de focus în jurul câmpului |
+| scrii | textul în `text`; regula rămâne |
+| eroare | contur 1 px `text` și iconița cercului crăpat în dreapta câmpului; mesajul în locul regulii; `aria-invalid="true"` |
+| dezactivat | 45%, fără focus |
+
+Eroarea nu e roșie: roșul înseamnă doar viață. Se recunoaște după iconiță, contur și mesaj.
+
+**Date:** valoarea, eticheta, regula, eroarea (din `ro.ts`), limita de caractere.
+
+**Tastatură:** `Enter` trimite formularul; în varianta `code`, literele mici devin majuscule și orice alt
+caracter se ignoră.
+
+**Accesibilitate:** `<label for>`; regula și eroarea sunt legate cu `aria-describedby`; eroarea se anunță
+politicos o singură dată.
+
+**Text:** eticheta e un substantiv („Numele tău”, „Codul camerei”); regula și erorile vin din
+`apps/client/src/copy/ro.ts`.
 
 ---
 
@@ -703,7 +852,8 @@ majuscule; orice alt caracter se ignoră.
 `Enter` intră.
 
 **Accesibilitate:** la afișare, `aria-label` cu literele despărțite („K V R T M”); la introducere, un singur
-`<input>` cu `aria-label="Codul camerei, 5 litere"`, desenat în 5 celule.
+`<input>` cu `aria-label="Codul camerei, 5 litere"`, desenat în 5 celule. Introducerea e un `TextField` în
+varianta `code`, cu aceleași reguli de alfabet.
 
 ---
 
@@ -717,8 +867,11 @@ Rezultatul meciului: victorie, înfrângere sau egal, cifrele, improvizațiile �
 2. Titlul: „Victorie”, „Înfrângere” sau „Egal”, Cinzel 32, 700, `text`.
 3. Subtitlul: Inter 14, `text-muted` („În 6 ture.”).
 4. Cifrele: damage total și vraja cea mai puternică (nume în miezul elementului, damage în Cinzel 20).
-5. Improvizațiile tale: `SpellCard` `compact`, fiecare cu `Button` secundar „Păstrează în Grimoar”.
-6. Acțiunile: „Revanșă” (principal, `interface`) și „Înapoi în lobby” (secundar).
+5. Favoarea publicului: `FavorMeter` mare și defalcarea ei, rând cu rând („Improvizații aruncate 2 · +2”,
+   „Vrăji noi în meci 5 · +2”, „Focul a spart gheața 1 · +1”, „Aceeași vrajă repetată 0 · 0”). La 5 / 5, sub
+   titlu apare „Favoritul mulțimii” (Cinzel 18, `gold`).
+6. Improvizațiile tale: `SpellCard` `compact`, fiecare cu `Button` secundar „Păstrează în Grimoar”.
+7. Acțiunile: „Revanșă” (principal, `interface`) și „Înapoi în lobby” (secundar).
 
 **Stări**
 
@@ -730,7 +883,8 @@ Rezultatul meciului: victorie, înfrângere sau egal, cifrele, improvizațiile �
 | adversarul a plecat | subtitlul spune de ce („Adversarul a părăsit meciul.”) |
 | revanșă cerută | „Revanșă” rămâne apăsat; „Adversarul vrea revanșă.” când celălalt a cerut-o |
 
-**Date:** rezultatul (`match.finished`), turele, damage-ul total, vraja cea mai puternică, improvizațiile
+**Date:** rezultatul (`match.finished`), turele, damage-ul total, vraja cea mai puternică, favoarea finală și
+defalcarea ei, improvizațiile
 tale (doar ale tale), care a fost păstrată, cererea de revanșă.
 
 **Tastatură:** focusul pornește pe titlu; `Tab` trece prin improvizații, apoi prin acțiuni.
