@@ -1,0 +1,77 @@
+# Arena de Cenușă
+
+Prototip de joc PvP 1v1, pe ture, dark fantasy. Jucătorii își scriu vrăjile în cuvinte,
+iar sistemul le transformă în mecanici echilibrate, compuse din rune predefinite.
+Server autoritar, client care doar animă, reguli de joc în pachete pure și deterministe.
+
+**Sursa de adevăr este `docs/DESIGN.md`.** Citește-l înainte de orice schimbare de reguli.
+Dacă o cerință contrazice documentul, documentul câștigă: oprește-te și întreabă.
+Deciziile noi de design se trec în document; cele de arhitectură, în `docs/decisions/`.
+
+## Comenzi
+
+```
+pnpm install      # dependențe
+pnpm dev          # pornește ce are script de dev (server, client, când există)
+pnpm test         # Vitest, toate pachetele
+pnpm lint         # Biome: lint + verificare format
+pnpm format       # Biome: repară formatul și importurile
+pnpm typecheck    # tsc în fiecare pachet
+pnpm sim          # simulatorul de echilibru -> tools/balance-sim/report.md
+```
+
+## Structură
+
+```
+packages/runes      catalog, lexicon, clase, scheme zod, buget, validare, nume, descrieri
+packages/engine     starea de luptă și resolveTurn (etapa 3)
+packages/protocol   tipurile mesajelor client <-> server
+apps/server         Colyseus, interpretorul de vrăji, cache, moderare, SQLite
+apps/client         Vite + Svelte 5 + PixiJS
+tools/balance-sim   analiza pe vrajă și duelurile simulate
+tools/spell-eval    cele 50 de descrieri de test prin interpretor
+```
+
+## Reguli de arhitectură
+
+- `packages/runes` și `packages/engine` sunt pure: fără I/O, fără API-uri Node, fără importuri
+  din `apps/`. Biome blochează importurile `node:*` și `apps/` acolo.
+- Toate cifrele de echilibru stau în `packages/runes/src/catalog.ts`. Nicio valoare numerică de
+  joc în altă parte; `classes.ts` descrie doar structura.
+- Clientul nu calculează niciodată rezultatul unei ture. Primește evenimente și le animă.
+- Cheia API a modelului de limbaj există doar pe server, în `.env`. Niciodată în client.
+- Interpretorul de vrăji e o interfață (`MockInterpreter`, `AnthropicInterpreter`).
+- Cache-ul și Grimoarul păstrează alegeri (rune, priorități, fragmente, nume, seed), nu cifre.
+- Determinism: aceeași intrare dă același rezultat. Fără `Math.random` sau `Date.now` în
+  `runes` și `engine`; variația vine din seed.
+
+## Anti-slop
+
+- Modelul alege doar rune, priorități, straturi vizuale din liste și propune un nume.
+  Numerele vin doar din catalog. Textul de pe ecran vine din șabloane scrise de mână.
+- Numele de vrăji: 2–4 cuvinte în română, majusculă doar la primul cuvânt, primul cuvânt
+  din lista de obiecte ale lumii, fără cuvinte din lista neagră (suprem, ultim, epic,
+  legendar, infinit, divin, mistic, întunecat, absolut, orice superlativ).
+- Motivul unei respingeri vine din lista fixă de categorii, cu mesaje scrise de mână.
+- Fără imagini generate; efectele vizuale vin dintr-o bibliotecă fixă, limitată de rune.
+- **Interzis în interfață:** „AI”, „prompt”, „model”, „generare”, „Se generează”,
+  „Se încarcă”, „analiză”, spinner, bară de progres cu procente, emoji, exclamații.
+- **Vocabular de folosit:** incantație, a descifra, rune, a canaliza, grimoar.
+- Ton: scurt, direct, la persoana a doua. „Ai nevoie de 4 mană”, nu „Mană insuficientă”.
+
+## Limbi
+
+- Interfața și orice text vizibil jucătorului: română, cu diacritice corecte
+  (ș și ț cu virgulă dedesubt, U+0219 și U+021B, nu cu sedilă).
+- Codul, identificatorii, comentariile și numele de fișiere: engleză.
+- Documentația proiectului (`docs/`): română.
+
+## Mod de lucru
+
+- O etapă din planul de dezvoltare (`docs/DESIGN.md`) pe rând; nu începe următoarea fără acord.
+- Înainte de commit: `pnpm test`, `pnpm lint` și `pnpm typecheck` trec.
+- Un commit pe etapă, cu mesaj care descrie etapa.
+- Valorile din catalog nu se schimbă fără acordul lui Vlad. Dacă simulatorul arată
+  dezechilibre, propune ajustări concrete și așteaptă confirmarea.
+- O decizie nouă de arhitectură = un fișier scurt în `docs/decisions/` (NNNN-titlu.md).
+- Testele acoperă complet `runes` și `engine`; fiecare rună are cel puțin un test.
