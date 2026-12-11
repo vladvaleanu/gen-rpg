@@ -134,7 +134,7 @@ Fiecare rună are în catalog o descriere scrisă de mână: ce înseamnă și c
 | Val | val, suflu, răsuflare, se revarsă, mătură, potop | un singur obiect aruncat (Proiectil) |
 | Puls | meteor, cade din cer, se adună, crește, mai târziu, cu întârziere | o lovitură imediată |
 | Orbită | în jurul meu, mă înconjoară, aură, cerc, cioburi care se rotesc | un atac aruncat de departe |
-| Explozie | explodează, detonează, erupe, se sparge, uriaș, devastator | foc care rămâne (Arsură, Bazin) |
+| Explozie | explodează, detonează, erupe, se sparge, bubuie | foc care rămâne (Arsură, Bazin); cuvintele de intensitate („uriaș”, „devastator”) nu cheamă nicio rună |
 | Arsură | îl aprinde, ia foc, arde pe el, îl mistuie, îl carbonizează | foc pe pământ (Bazin); un obiect care arde („în flăcări” cheamă doar Focul) |
 | Bazin | lavă, jar pe pământ, pământul arde, rămâne, baltă de foc | ținta care arde (Arsură) |
 | Încetinire | îl amorțește, îi îngheață mâinile, îl încetinește, îl îngreunează | oprirea completă (respinsă: control); un obiect înghețat („înghețată” cheamă doar Gerul) |
@@ -211,6 +211,7 @@ Jucătorul trebuie să vadă de ce textul lui a dat exact aceste rune.
 | Răspuns care nu trece schema | tratat ca risipire („Incantația s-a risipit.”); nu consumă improvizația |
 | Lipsește forma | respinsă (fără vrajă) |
 | Mai multe forme | rămâne cea cu prioritatea mare; „Ajustat” |
+| Formă pe care clasa n-o are (Puls la Cavaler) | înlocuită cu prima formă a clasei (Proiectil); „Ajustat” |
 | Lipsește elementul | se pune elementul clasei, fără marcaj |
 | Element străin clasei | respinsă (element străin) |
 | Efect interzis clasei | scos; „Ajustat” (greșeala e a interpretorului, nu a jucătorului) |
@@ -292,8 +293,8 @@ Modelul de limbaj produce doar alegeri într-un spațiu desenat de oameni. Nimic
 ### Text
 
 - **Numele vrăjilor:** 2–4 cuvinte în română, structură din listă („Substantiv + de/al + Substantiv”, „Substantiv + Adjectiv”). Majusculă doar la primul cuvânt, ca la abilitățile de bază („Minge de foc”). Doar litere românești și cratimă, fără cifre.
-- **Numele rămân în lume.** Primul cuvânt al numelui e un substantiv dintr-o listă scrisă de mână cu obiecte ale lumii (lance, sferă, colț, spin, jar, val, zid…), cu formele lui articulate; lista stă în `packages/runes/names.ts` și include substantivele generatorului de rezervă. Restul cuvintelor nu pot fi din lista neagră și nici dintr-o listă de obiecte din afara lumii (pizza, telefon, pistol…), completată din setul de test. „Pizza în flăcări” e respins, iar adversarul vede un nume de rezervă, de exemplu „Sferă de jar”.
-- **Lista neagră de cuvinte în nume:** suprem, ultim, epic, legendar, infinit, divin, mistic, întunecat, absolut, cu toate formele lor („întunecată”, „supremul”), orice superlativ („cel mai”, „atot-”, „prea-”, „ultra-”, „super-”, „hiper-”, „mega-”) și vocabularul interzis în interfață. Se verifică pe textul normalizat.
+- **Numele rămân în lume.** Primul cuvânt al numelui e un substantiv dintr-o listă scrisă de mână cu obiecte ale lumii (lance, sferă, colț, spin, jar, val, zid…), cu formele lui articulate și de plural; lista stă în `packages/runes/src/names.ts` și include substantivele generatorului de rezervă. Fiecare substantiv al generatorului e marcat cu formele de vrajă cărora li se potrivește, ca o Orbită să nu primească numele unei săgeți. Restul cuvintelor nu pot fi din lista neagră și nici dintr-o listă de obiecte din afara lumii (pizza, telefon, pistol…), completată din setul de test. „Pizza în flăcări” e respins, iar adversarul vede un nume de rezervă, de exemplu „Sferă de jar”.
+- **Lista neagră de cuvinte în nume:** suprem, ultim, epic, legendar, infinit, divin, mistic, întunecat, absolut și aceeași hiperbolă în alte cuvinte (nesfârșit, nemărginit, etern, veșnic), cu toate formele lor („întunecată”, „supremul”), orice superlativ („cel mai”, „atot-”, „prea-”, „ultra-”, „super-”, „hiper-”, „mega-”) și vocabularul interzis în interfață. Se verifică pe textul normalizat.
 - **Generator de rezervă:** dacă numele propus încalcă regulile, se construiește din liste scrise de mână pe element, cu seed din hash: substantive marcate cu genul și complemente fie invariabile („de jar”, „din cenușă”), fie adjective cu formă de masculin și de feminin, ca acordul să iasă mereu corect. Generatorul nu folosește „al/a”. Minimum 20 de substantive și 20 de complemente pe element, fără clișee.
 - **Diacritice corecte:** ș și ț cu virgulă dedesubt (U+0219, U+021B), nu cu sedilă.
 - **Fără text de atmosferă generat în meci.** Descrierea scurtă a vrăjii vine din șabloane pe rune („Lovește și lasă pământul în flăcări.”), scrise de mână.
@@ -395,7 +396,7 @@ Fiecare vrajă are automat o animație spectaculoasă, compusă din trei stratur
 | Proiectil | formă: lance, sferă sau șuvoi de cioburi; mișcare: dreaptă rapidă, arc sau spirală |
 | Val | formă: val; mișcare: dreaptă rapidă sau lentă cu accelerare |
 | Puls | formă: sferă sau coloană; mișcare: întârziată |
-| Orbită | formă: inel orbital; scut vizibil pe tine |
+| Orbită | formă: inel orbital; mișcare: spirală sau lentă cu accelerare; scut vizibil pe tine |
 | Explozie | impact: explozie sau erupție din pământ |
 | Fără Explozie | impact: inel de șoc, spargere în cioburi sau, la ger, îngheț |
 | Bazin | după impact: bazin persistent |
