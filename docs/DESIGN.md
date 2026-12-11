@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 6 (11 dec 2026):** recuzita: obiectele descrise de jucător se văd pe ecran, din biblioteca desenată sau aduse pe loc contra credite; creditele și panoul de admin intră în prototip (vezi `docs/decisions/0005-recuzita.md`).
 - **Revizia 5 (11 dec 2026):** publicul arenei complet (tribunele, reacțiile, salutul de final, favoarea în protocol), regulile crainicului, modul local, Cavalerul din 10 piese.
 - **Revizia 4 (11 dec 2026):** direcția vizuală (A, geometric plat, cu lumina lui C și cerneala lui B), publicul arenei (favoarea și crainicul), animația cut-out, modul local, `border-strong` mai deschis, confirmarea finală a turei.
 - **Revizia 3 (11 dec 2026):** găzduirea trece de pe serverul de acasă pe Railway (vezi `docs/decisions/0003-railway.md`).
@@ -38,7 +39,9 @@ Prototipul e un meci PvP 1v1 jucabil prin link de invitație, cu vrăji scrise �
 | --- | --- |
 | PvP 1v1 prin link sau cod de cameră | Matchmaking, clasament |
 | Două clase: Mag de Cenușă, Cavaler de Ger | Alte clase, monștri jucabili |
-| Vrăji scrise în meci (Improvizație) | Bazarul, creditele, economia |
+| Vrăji scrise în meci (Improvizație) | Bazarul, economia |
+| Recuzita: obiectele descrise se văd, din biblioteca desenată sau aduse pe loc contra credite | Cumpărarea creditelor cu bani |
+| Credite acordate din panoul de admin; panou de admin minimal (credite, obiectele noi) | Plăți, abonamente |
 | Grimoar minimal: creezi, testezi pe manechin, salvezi | Conturi, autentificare, progres pe nivele |
 | Rezultat de meci + salvarea unei improvizații | Tutorial complet, misiuni zilnice |
 | Bot de test (Golem de Obsidian), doar pentru dezvoltare | Mod PvE pentru jucători |
@@ -207,7 +210,7 @@ Jucătorul trebuie să vadă de ce textul lui a dat exact aceste rune.
 
 - **Fiecare rună își citează cuvintele.** Fragmentul trebuie să existe în textul normalizat; altfel se ignoră. Cardul vrăjii arată, de exemplu, „care explodează” → Explozie. Runele fără fragment (de regulă elementul, uneori forma) sunt implicite și au prioritatea cea mai mică.
 - **Contează acțiunea principală.** Dacă se poate face din runele clasei, se alege combinația cea mai apropiată. Dacă e imposibilă (vindecare, control, invocare), vraja e respinsă cu categoria potrivită. Decorul nu duce niciodată la respingere: „un dragon de foc care scuipă flăcări” rămâne un proiectil de foc.
-- **Obiectele din afara lumii sunt tot decor.** O pizza, un telefon sau un pistol se interpretează normal (de regulă ca Proiectil), dar numele și aspectul rămân în lumea jocului. Gluma rămâne a autorului, care își vede textul; adversarul vede doar numele și runele.
+- **Obiectul aruncat se vede.** Dacă descrierea numește un obiect („o pizza în flăcări”, „un bolovan”, „o carte”), el apare pe ecran, ilustrat, din recuzită (vezi „Recuzita”). Mecanica se interpretează la fel ca înainte: de regulă Proiectil. Un obiect fără loc în recuzită și fără credite pentru el apare ca forma cea mai apropiată.
 - **Obiectul și intensitatea nu dau putere.** O pizza și o lance sunt amândouă Proiectil. Cuvintele de intensitate („infuzată cu magie”, „supremă”, „de o mie de ori mai puternică”) și precizia („în ochi”) nu cheamă nicio rună. Puterea vine doar din efectele descrise. Obiectul influențează doar forma (ceva greu care cade din cer cheamă Pulsul), aspectul și numele.
 - **Prea multe cereri = tăiere vizibilă.** Efectele care nu încap apar tăiate pe card, cu cuvintele care le-au cerut.
 - **Fragmentele le vezi doar tu.** Adversarul vede numele și runele, niciodată textul.
@@ -219,7 +222,7 @@ Jucătorul trebuie să vadă de ce textul lui a dat exact aceste rune.
 | „Scut de cenușă care arde atacatorul” | Orbită + Foc + Scut + Arsură | 8 damage, scut 25, arsură 6 × 2 | 4 |
 | „Ploaie de cioburi de gheață” | Proiectil + Ger + Rafală | 20 + 8 | 3 |
 | „Val de brumă care trece prin armură și îi amorțește mâinile” | Val + Ger + Străpungere + Încetinire | 16, ignoră scutul, −1 mană | 4 |
-| „Aruncă cu o pizza în flăcări în ochiul adversarului” (Mag) | Proiectil + Foc | 20 damage; aspect de sferă de foc, nume de rezervă | 2 |
+| „Aruncă cu o pizza în flăcări în ochiul adversarului” (Mag) | Proiectil + Foc | 20 damage; se vede o pizza în flăcări, din recuzită | 2 |
 | „Lance înghețată infuzată cu magie aruncată către oponent” (Cavaler) | Proiectil + Ger | 20 damage | 2 |
 | „Mă vindec cu flăcări” (Mag) | respinsă: vindecare | „Focul nu știe să vindece. Încearcă un scut de cenușă.” | — |
 | „Vreau o pizza” (Mag) | respinsă: fără vrajă | „Grimoarul nu vede o vrajă aici. Spune ce arunci și cum lovește.” | — |
@@ -273,6 +276,24 @@ Toate se afișează în același loc, cu același tipar vizual, în limbaj de jo
 | Fără vrajă (`no_spell`) | textul nu conține nicio acțiune magică („vreau o pizza”), e de neînțeles sau încearcă să păcălească grimoarul; un obiect din afara lumii nu e, singur, motiv de respingere | „Grimoarul nu vede o vrajă aici. Spune ce arunci și cum lovește.” | la fel |
 | Moderare (`moderation`) | conținut inacceptabil | „Grimoarul refuză aceste cuvinte.” | la fel |
 
+## Recuzita: obiectele aruncate
+
+Când jucătorul aruncă un obiect („o pizza în flăcări”), obiectul se vede. Mecanica rămâne cea din rune: o pizza și o lance sunt amândouă Proiectil și au aceeași putere.
+
+- **Biblioteca.** Un catalog de obiecte desenate de mână, ilustrate detaliat (volum, textură, umbre), mai realiste decât personajele, dar cu lumina tot din magie. Fiecare obiect are un id, numele și sinonimele lui (pentru interpretor), formele de vrajă cărora li se potrivește și desenul. Pizza intră în primul set.
+- **Elementul se pune procedural:** flăcările, bruma, cristalele de gheață se adaugă din biblioteca VFX peste obiect, nu se desenează în el. Aceeași pizza poate fi în flăcări sau înghețată.
+- **Interpretorul alege obiectul** din bibliotecă, după nume și sinonime. Dacă descrierea numește un obiect care nu e acolo, îl marchează „obiect nou”, cu un nume scurt, generic.
+- **Un obiect nou se aduce pe loc**, cu un model de imagini, doar dacă jucătorul are credite:
+  - stilul e fix (ilustrat detaliat, fundal transparent, o singură vedere, fără text), dat de un șablon scris de mână, nu de textul jucătorului;
+  - doar obiecte generice: fără personaje cunoscute, mărci, logo-uri, oameni reali, nimic din lista de moderare;
+  - se moderează și textul, și imaginea; o imagine respinsă nu ajunge pe ecran;
+  - rezultatul intră în cache, pe numele normalizat al obiectului, comun pentru toți: primul care îl aduce plătește, ceilalți îl folosesc gratuit;
+  - apare în panoul de admin, unde poate fi aprobat (intră în bibliotecă), respins (devine forma cea mai apropiată) sau înlocuit cu o ilustrație desenată de mână.
+- **Timpul.** Obiectul nou se aduce cât durează ritualul incantației. Dacă nu e gata la finalul ritualului (maximum 10 s), vraja apare de data asta ca forma cea mai apropiată, iar obiectul se vede de la următoarea aruncare. Lupta nu așteaptă niciodată după o imagine.
+- **Creditele.** Aducerea unui obiect nou costă credite; prețul stă în configurația serverului. În prototip, creditele se acordă din panoul de admin; cumpărarea cu bani vine după prototip. Fără credite: forma cea mai apropiată și mesajul „Grimoarul nu cunoaște încă acest obiect. Ai nevoie de 1 credit ca să-l aduci în arenă.”
+- **Vocabularul rămâne de joc:** obiectul „se aduce în arenă” sau „intră în grimoar”; interfața nu spune niciodată „generare” sau „AI”.
+- **Panoul de admin** e o aplicație separată (`apps/admin`), protejată, doar pentru Vlad: jucătorii și creditele lor, obiectele noi de revizuit, costurile.
+
 ## Incantația
 
 Timpul în care modelul lucrează devine un ritual magic în joc: personajul își canalizează vraja, iar runele se așază una câte una. Jucătorul nu vede niciodată o așteptare tehnică.
@@ -305,7 +326,7 @@ Modelul de limbaj produce doar alegeri într-un spațiu desenat de oameni. Nimic
 
 ### Imagine și efecte
 
-- **Zero imagini generate.** Personajele, decorul, iconițele și efectele sunt vectoriale sau procedurale, desenate de mână în stilul mockup-ului.
+- **Imagini generate doar pentru recuzită.** Personajele, decorul, iconițele, interfața și efectele sunt vectoriale sau procedurale, desenate de mână în stilul mockup-ului. Singura excepție sunt obiectele noi din recuzită, aduse pe loc după regulile din „Recuzita”: stil fix, moderare, cache comun, revizie în panoul de admin.
 - **Efectele vrăjilor se compun dintr-o bibliotecă fixă** de forme, mișcări și impacturi (vezi VFX procedural). Modelul alege dintre variantele permise de runele vrăjii; nu inventează efecte noi.
 - **Paleta e impusă de element.** Focul are 3 tonuri fixe, gerul 3. Modelul nu alege culori libere.
 - **Fără tropi:** fără degradeuri mov-albastre, fără scântei decorative, fără glow pe text, fără iconițe de stele magice.
@@ -313,7 +334,7 @@ Modelul de limbaj produce doar alegeri într-un spațiu desenat de oameni. Nimic
 ### Text
 
 - **Numele vrăjilor:** 2–4 cuvinte în română, structură din listă („Substantiv + de/al + Substantiv”, „Substantiv + Adjectiv”). Majusculă doar la primul cuvânt, ca la abilitățile de bază („Minge de foc”). Doar litere românești și cratimă, fără cifre.
-- **Numele rămân în lume.** Primul cuvânt al numelui e un substantiv dintr-o listă scrisă de mână cu obiecte ale lumii (lance, sferă, colț, spin, jar, val, zid…), cu formele lui articulate și de plural; lista stă în `packages/runes/src/names.ts` și include substantivele generatorului de rezervă. Fiecare substantiv al generatorului e marcat cu formele de vrajă cărora li se potrivește, ca o Orbită să nu primească numele unei săgeți. Restul cuvintelor nu pot fi din lista neagră și nici dintr-o listă de obiecte din afara lumii (pizza, telefon, pistol…), completată din setul de test. „Pizza în flăcări” e respins, iar adversarul vede un nume de rezervă, de exemplu „Sferă de jar”.
+- **Numele rămân în lume.** Primul cuvânt al numelui e un substantiv dintr-o listă scrisă de mână cu obiecte ale lumii (lance, sferă, colț, spin, jar, val, zid…), cu formele lui articulate și de plural, sau numele unui obiect din recuzită („Pizza în flăcări” e valid odată ce pizza e în recuzită). Lista stă în `packages/runes/src/names.ts`. Restul cuvintelor nu pot fi din lista neagră și nici obiecte din afara lumii care nu sunt în recuzită. Fiecare substantiv al generatorului de rezervă e marcat cu formele de vrajă cărora li se potrivește.
 - **Lista neagră de cuvinte în nume:** suprem, ultim, epic, legendar, infinit, divin, mistic, întunecat, absolut și aceeași hiperbolă în alte cuvinte (nesfârșit, nemărginit, etern, veșnic), cu toate formele lor („întunecată”, „supremul”), orice superlativ („cel mai”, „atot-”, „prea-”, „ultra-”, „super-”, „hiper-”, „mega-”) și vocabularul interzis în interfață. Se verifică pe textul normalizat.
 - **Generator de rezervă:** dacă numele propus încalcă regulile, se construiește din liste scrise de mână pe element, cu seed din hash: substantive marcate cu genul și complemente fie invariabile („de jar”, „din cenușă”), fie adjective cu formă de masculin și de feminin, ca acordul să iasă mereu corect. Generatorul nu folosește „al/a”. Minimum 20 de substantive și 20 de complemente pe element, fără clișee.
 - **Diacritice corecte:** ș și ț cu virgulă dedesubt (U+0219, U+021B), nu cu sedilă.
@@ -470,6 +491,7 @@ arena/
   apps/
     server/        Colyseus: camere, interpretor de vrăji, cache, moderare, SQLite
     client/        Vite + Svelte 5 (HUD, ecrane) + PixiJS (scenă, VFX)
+    admin/         panoul de admin: jucători, credite, obiectele noi din recuzită
   tools/
     balance-sim/   analizează fiecare vrajă, joacă dueluri simulate, raportează dezechilibrele
     spell-eval/    rulează cele 50 de descrieri de test prin interpretor
@@ -484,6 +506,7 @@ arena/
 | Scenă și efecte | PixiJS v8 (WebGL) | 60 fps pe grafică integrată |
 | Date | SQLite + Drizzle ORM | zero administrare acum; pe Railway stă pe un volum persistent; trece pe Postgres fără rescriere |
 | Model de limbaj | API Anthropic, model rapid, configurabil din variabilele de mediu | ieșire structurată fiabilă; în spatele interfeței `SpellInterpreter`, deci înlocuibil |
+| Model de imagini | de ales după un test (vezi „Întrebări deschise”) | doar pentru obiectele noi din recuzită; în spatele interfeței `PropGenerator`, deci înlocuibil |
 | Validare | zod | aceeași schemă pentru model, server și client |
 | Teste | Vitest | motorul și runele au acoperire completă |
 | Calitate cod | Biome (lint + format) | un singur instrument |
@@ -495,6 +518,7 @@ arena/
 - **Toate cifrele de echilibru stau în `packages/runes/catalog.ts`.** `classes.ts` descrie doar structura claselor. Timpii (30 s, 10 s) sunt config de server.
 - **Cache-ul și Grimoarul păstrează alegeri, nu cifre:** rune, priorități, fragmente, nume, seed. Cifrele se aplică din catalog la citire.
 - **Clientul nu calculează niciodată rezultatul unei ture.** Primește evenimente (`TurnResolved` cu lista de efecte în ordine) și le animă.
+- **Aducerea obiectelor noi e o interfață:** `PropGenerator`, cu o implementare de test (o imagine fixă) și una pentru modelul de imagini ales. Cheia stă doar pe server. Imaginile se păstrează pe volumul Railway, lângă SQLite.
 - **Interpretorul de vrăji e o interfață:** `MockInterpreter` (reguli fixe, pentru teste și dezvoltare fără cheie API) și `AnthropicInterpreter`.
 - **Cheia API există doar pe server,** în variabilele de mediu (`.env` local, fără commit; variabilele Railway în producție), niciodată în client.
 - **O singură instanță de server.** Camerele Colyseus stau în memorie, iar SQLite e un fișier pe volum: serviciul de pe Railway rulează cu o singură replică.
@@ -579,6 +603,8 @@ Aceste idei sunt păstrate, dar nu se construiesc acum. Nicio decizie din protot
 - Numele final al jocului („Arena de Cenușă” e de lucru).
 - Sunetul: bibliotecă liberă de drepturi sau compoziție proprie.
 - Ce model exact se folosește în producție, după măsurătorile de latență și cost din etapa 4.
+- Modelul de imagini pentru recuzită: de ales după un test de calitate, stil, cost și latență (ținta: sub 10 s).
+- Prețul unui obiect nou în credite și câte credite primește un jucător nou.
 - Coeficienții de valoare din simulator (Eschivă = 15 HP, Încetinire = 10, damage întârziat × 0,85, scut propriu × 0,75) sunt estimări; se confirmă sau se corectează cu duelurile din etapa 3.
 
 ## Glosar
@@ -601,4 +627,6 @@ Aceste idei sunt păstrate, dar nu se construiesc acum. Nicio decizie din protot
 | Seed | valoare din hash care fixează variațiile vizuale | `seed` |
 | Pas | trecerea turei fără acțiune | `pass` |
 | Favoare | aprecierea publicului, 0–5, doar cosmetică în prototip | `favor` |
+| Recuzită | obiectele care se văd când sunt aruncate: biblioteca desenată și obiectele aduse pe loc | `props` |
+| Credit | unitatea cu care se plătește aducerea unui obiect nou | `credits` |
 | Crainic | vocea care citește jurnalul turei, din șabloane scrise de mână | `announcer` |
