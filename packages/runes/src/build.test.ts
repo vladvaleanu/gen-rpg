@@ -303,20 +303,39 @@ describe("buildSpell: examples from docs/DESIGN.md", () => {
     expect(stats.mana).toBe(4);
   });
 
-  it("the flaming pizza is a fire projectile with an in-world name", () => {
-    const spell = spellOf(
-      build("ashMage", "aruncă cu o pizza în flăcări în ochiul adversarului", {
+  describe("the flaming pizza", () => {
+    const input = {
+      classId: "ashMage",
+      text: "aruncă cu o pizza în flăcări în ochiul adversarului",
+      seed: "seed-1",
+      choice: {
         pertinent: true,
         runes: [pick("projectile", 6, "aruncă"), pick("fire", 5, "în flăcări")],
         proposedName: "Pizza în flăcări",
-      }),
-    );
-    const stats = resolveStats(spell);
-    expect([spell.form, spell.element, spell.effects]).toEqual(["projectile", "fire", []]);
-    expect(stats.directDamage).toBe(20);
-    expect(stats.mana).toBe(2);
-    expect(spell.nameSource).toBe("fallback");
-    expect(spell.name).not.toMatch(/pizza/i);
+      },
+    } as const;
+    // A stand-in for packages/props (PROP_NAME_NOUNS), which runes cannot import.
+    const propNouns = [{ word: "pizza", gender: "f", forms: ["pizze", "pizzele"] }] as const;
+
+    it("is a plain fire projectile: the object adds no power", () => {
+      const spell = spellOf(buildSpell({ ...input, propNouns }));
+      const stats = resolveStats(spell);
+      expect([spell.form, spell.element, spell.effects]).toEqual(["projectile", "fire", []]);
+      expect(stats.directDamage).toBe(20);
+      expect(stats.mana).toBe(2);
+    });
+
+    it("keeps its proposed name once pizza is a prop", () => {
+      const spell = spellOf(buildSpell({ ...input, propNouns }));
+      expect(spell.name).toBe("Pizza în flăcări");
+      expect(spell.nameSource).toBe("proposed");
+    });
+
+    it("falls back to an in-world name without the props", () => {
+      const spell = spellOf(buildSpell(input));
+      expect(spell.nameSource).toBe("fallback");
+      expect(spell.name).not.toMatch(/pizza/i);
+    });
   });
 
   it("the magic-infused ice lance is a plain frost projectile", () => {

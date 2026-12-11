@@ -5,12 +5,18 @@ import {
   generateFallbackName,
   IN_WORLD_NOUNS,
   type NameIssue,
+  type NameOptions,
   validateName,
 } from "./names";
 
-const issues = (name: string): readonly NameIssue[] => {
-  const check = validateName(name);
+const issues = (name: string, options?: NameOptions): readonly NameIssue[] => {
+  const check = validateName(name, options);
   return check.ok ? [] : check.issues;
+};
+
+// A stand-in for packages/props, which runes cannot import (props depends on runes).
+const withPizza: NameOptions = {
+  propNouns: [{ word: "pizza", gender: "f", forms: ["pizze", "pizzele", "pizzei", "pizzelor"] }],
 };
 
 describe("validateName", () => {
@@ -71,6 +77,24 @@ describe("validateName", () => {
     );
     expect(issues("Sferă de pizza")).toEqual(["out_of_world"]);
     expect(issues("Frost lance")).toContain("head_not_in_world");
+  });
+
+  it("accepts a prop's name as the head noun once the props are passed", () => {
+    expect(validateName("Pizza în flăcări", withPizza)).toEqual({ ok: true });
+    expect(validateName("Pizzele înghețate", withPizza)).toEqual({ ok: true });
+    expect(validateName("Sferă de pizza", withPizza)).toEqual({ ok: true });
+  });
+
+  it("keeps every other rule for names with a prop", () => {
+    expect(issues("Telefon în flăcări", withPizza)).toEqual(
+      expect.arrayContaining(["head_not_in_world", "out_of_world"]),
+    );
+    expect(issues("Pizza de telefon", withPizza)).toEqual(["out_of_world"]);
+    expect(issues("Pizzerie în flăcări", withPizza)).toEqual(
+      expect.arrayContaining(["head_not_in_world", "out_of_world"]),
+    );
+    expect(issues("Pizza supremă", withPizza)).toEqual(["blacklisted"]);
+    expect(issues("Pizza", withPizza)).toEqual(["word_count"]);
   });
 });
 

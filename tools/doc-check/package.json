@@ -7,11 +7,13 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "extract-props": "tsx src/extract-props.ts",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@arena/balance-sim": "workspace:*",
     "@arena/runes": "workspace:*",
-    "@arena/engine": "workspace:*"
+    "@arena/engine": "workspace:*",
+    "@arena/props": "workspace:*"
   }
 }

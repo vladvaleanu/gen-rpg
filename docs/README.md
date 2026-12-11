@@ -17,6 +17,7 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 | Istoria mockup-urilor și a designurilor, pe revizii | [`design-archive/`](design-archive/) | nimic nu se șterge |
 | Textele interfeței | `apps/client/src/copy/ro.ts` | test de vocabular și diacritice |
 | Recuzita: obiectele aruncate (biblioteca desenată, obiectele aduse pe loc, creditele) | [`DESIGN.md`](DESIGN.md), „Recuzita”; [decizia 0005](decisions/0005-recuzita.md) | — |
+| Catalogul recuzitei și desenele lui | `packages/props/src/catalog.ts`; desenele în `apps/client/public/props/`, tăiate din panourile rev3 | `tools/doc-check`: primul set, formele, desenele byte cu byte |
 | Mesajele de respingere | `packages/runes/src/messages.ts`, oglindite în `DESIGN.md` | `tools/doc-check` |
 | Decizii de arhitectură | [`decisions/`](decisions/) | — |
 | Animații și ținta Discord | [decizia 0006](decisions/0006-animatii-discord.md) | — |

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalSpellSchema, interpreterChoiceSchema } from "./schemas";
+import { finalSpellSchema, finalSpellSchemaFor, interpreterChoiceSchema } from "./schemas";
 
 const valid = {
   classId: "ashMage",
@@ -40,6 +40,13 @@ describe("finalSpellSchema", () => {
 
   it("refuses a name that breaks the name rules", () => {
     expect(messages({ ...valid, name: "Lancea Supremă" })).toEqual(["name breaks the name rules"]);
+  });
+
+  it("accepts a name that starts with a prop only when given the props' names", () => {
+    const withProp = { ...valid, name: "Pizza în flăcări" };
+    const propNouns = [{ word: "pizza", gender: "f", forms: [] }] as const;
+    expect(finalSpellSchemaFor({ propNouns }).safeParse(withProp).success).toBe(true);
+    expect(messages(withProp)).toEqual(["name breaks the name rules"]);
   });
 
   it("refuses more effects than the catalog allows", () => {
