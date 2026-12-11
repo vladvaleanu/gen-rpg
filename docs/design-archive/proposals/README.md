@@ -5,4 +5,4 @@ Canvasul: [„Arena de Cenușă — propuneri din genul arenei”](https://claud
 
 | Revizie | Data | Versiunea artefactului | Stare | Ce s-a schimbat |
 | --- | --- | --- | --- | --- |
-| [rev1](rev1-2026-12-11/) | 2026-12-11 | `1797021904-bbcb` | în lucru | prima variantă: 5 ecrane cu 7 propuneri |
+| [rev1](rev1-2026-12-11/) | 2026-12-11 | `1797021904-bbcb` | aprobată | prima variantă: 5 ecrane cu 7 propuneri |

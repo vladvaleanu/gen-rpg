@@ -8,4 +8,4 @@ fiecare zonă. Regulile sunt în [`../README.md`](../README.md).
 | Revizie | Data | Versiunea artefactului | Stare | Ce s-a schimbat |
 | --- | --- | --- | --- | --- |
 | [rev1](rev1-2026-12-11/) | 2026-12-11 | `1797017576-ec0d` | înlocuită | mockup-urile originale: Luptă (contra Golemului), Atelier, Piață |
-| [rev2](rev2-2026-12-11/) | 2026-12-11 | `1797020666-e274` | în lucru | cele 10 ecrane ale prototipului la revizia 3 a `DESIGN.md`, cu design system-ul din PR #39; rev1 mutată în pagina „Arhivă” |
+| [rev2](rev2-2026-12-11/) | 2026-12-11 | `1797020666-e274` | aprobată | cele 10 ecrane ale prototipului la revizia 3 a `DESIGN.md`, cu design system-ul din PR #39; rev1 mutată în pagina „Arhivă” |

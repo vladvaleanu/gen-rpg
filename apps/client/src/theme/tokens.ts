@@ -15,7 +15,7 @@ export const colors = {
   panel: "#15111D",
   "panel-raised": "#1E1A28",
   border: "#3A3145",
-  "border-strong": "#4A3E66",
+  "border-strong": "#6F5D99",
   text: "#F1ECE2",
   "text-muted": "#A69CB8",
   gold: "#E2B65C",
@@ -133,16 +133,17 @@ export const NON_TEXT_PAIRS: readonly ContrastPair[] = [
   { fg: "fire", bg: "panel-raised", use: "iconițe de stare de foc" },
   { fg: "frost", bg: "panel-raised", use: "iconițe de stare de ger" },
   { fg: "ok", bg: "panel", use: "bifa de la „Pertinentă”" },
+  { fg: "border-strong", bg: "bg", use: "conturul câmpului de text" },
+  { fg: "border-strong", bg: "panel", use: "conturul butonului secundar" },
+  { fg: "border-strong", bg: "panel-raised", use: "conturul slotului și al tooltip-ului" },
 ];
 
 /**
- * Lines that are never text and never the only sign of a state. `border-strong` is under 3:1
- * on the panels (1.9:1): a control drawn with it must also be identifiable by its label and
- * its fill. See "Propuneri pentru DESIGN.md" in docs/design-system/foundations.md.
+ * Lines that are never text and never the only sign of a state. (`border-strong` left this list
+ * on 11 Dec 2026: at `#6F5D99` it holds 3:1 as a control outline, see NON_TEXT_PAIRS.)
  */
 export const DECORATIVE_ONLY: Readonly<Partial<Record<ColorToken, string>>> = {
   border: "contururi de panou, separatoare",
-  "border-strong": "contururi de control (câmp, buton secundar, slot)",
 };
 
 export const fonts = {

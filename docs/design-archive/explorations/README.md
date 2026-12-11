@@ -7,4 +7,4 @@ care Vlad alege direcția jocului. Regulile arhivei sunt în [`../README.md`](..
 
 | Revizie | Data | Versiunea artefactului | Stare | Ce s-a schimbat |
 | --- | --- | --- | --- | --- |
-| [rev1-2026-12-11](rev1-2026-12-11/) | 2026-12-11 | `1797021819-48ac` | în lucru | Prima revizie: 8 pagini, 31 de panouri, direcțiile A · Geometric plat, B · Linie gravată, C · Siluetă și lumină, cu recomandare și întrebări |
+| [rev1-2026-12-11](rev1-2026-12-11/) | 2026-12-11 | `1797021819-48ac` | aprobată | Prima revizie: 8 pagini, 31 de panouri, direcțiile A · Geometric plat, B · Linie gravată, C · Siluetă și lumină, cu recomandare și întrebări |

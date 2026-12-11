@@ -5,8 +5,8 @@
 - **Versiunea artefactului la arhivare:** `1797021819-48ac`
 - **Data:** 2026-12-11
 - **Issue:** #41 (milestone E)
-- **Stare:** în lucru
-- **Direcția aleasă:** —
+- **Stare:** aprobată de Vlad (PR #45, 11 dec 2026)
+- **Direcția aleasă:** A · Geometric plat ca bază, cu lumina din C doar în momentele de magie și cerneala din B doar în Grimoar, în cercul de rune și la runele mari (Vlad, 11 dec 2026; în `docs/DESIGN.md`, „Direcția vizuală”)
 
 Fișierele de aici sunt cele ale artefactului, exportate cu `read_file`, byte cu byte: 31 de panouri
 (`*.dc.html`), `canvas.json` și copia tokenurilor design system-ului (`ds/arena-de-cenusa/tokens.json`,

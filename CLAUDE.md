@@ -82,6 +82,8 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
   legendar, infinit, divin, mistic, întunecat, absolut, orice superlativ).
 - Motivul unei respingeri vine din lista fixă de categorii, cu mesaje scrise de mână.
 - Fără imagini generate; efectele vizuale vin dintr-o bibliotecă fixă, limitată de rune.
+- Direcția vizuală (A geometric plat, lumina lui C în momentele de magie, cerneala lui B în Grimoar,
+  personaje cut-out) e în `docs/DESIGN.md`, „Direcția vizuală”.
 - **Interzis în interfață:** „AI”, „prompt”, „model”, „generare”, „Se generează”,
   „Se încarcă”, „analiză”, spinner, bară de progres cu procente, emoji, exclamații.
 - **Vocabular de folosit:** incantație, a descifra, rune, a canaliza, grimoar.

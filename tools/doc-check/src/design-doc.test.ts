@@ -27,6 +27,7 @@ import {
   validateSpell,
 } from "@arena/runes";
 import { describe, expect, it } from "vitest";
+import { colors } from "../../../apps/client/src/theme/tokens";
 import { listItems, numbersIn, rowOf, section, tableIn, tables, unquote } from "./markdown";
 
 /**
@@ -334,5 +335,26 @@ describe("manaCost sanity for the document's range", () => {
   it("reaches both ends of the stated range", () => {
     expect(minMana).toBe(manaCost(catalog.forms.projectile.cost + catalog.elements.fire.cost));
     expect(maxMana).toBe(manaCost(catalog.rules.powerBudget));
+  });
+});
+
+describe("DESIGN.md › Culori", () => {
+  it("has exactly the color tokens of apps/client/src/theme/tokens.ts", () => {
+    const fromDoc: Record<string, string> = {};
+    for (const [names = "", values = ""] of tableIn(DOC, "Culori").rows) {
+      const tokens = names
+        .replace(/`/g, "")
+        .split("/")
+        .map((name) => name.trim());
+      const hexes = values.match(/#[0-9A-Fa-f]{6}/g) ?? [];
+      expect(hexes, names).toHaveLength(tokens.length);
+      tokens.forEach((token, i) => {
+        fromDoc[token] = (hexes[i] ?? "").toUpperCase();
+      });
+    }
+    const fromCode = Object.fromEntries(
+      Object.entries(colors).map(([token, hex]) => [token, hex.toUpperCase()]),
+    );
+    expect(fromDoc).toEqual(fromCode);
   });
 });
