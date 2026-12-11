@@ -1,0 +1,25 @@
+{
+  "v": 3,
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-11T20:00:32Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [],
+  "lastChange": {
+    "at": "2026-12-11T20:00:32Z",
+    "by": "Vlad",
+    "note": "Prima versiune: fundații, tokenuri și lista de componente.",
+    "via": "Claude Code"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "Arena",
+  "sections": {},
+  "title": "Arena de Cenușă — design system"
+}
