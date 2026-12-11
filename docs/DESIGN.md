@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 14 (12 dec 2026):** Golemul de Obsidian (element, abilități) și strategiile de joc pentru dueluri (etapa 3, PR 3.5).
 - **Revizia 13 (12 dec 2026):** testele pe proprietăți ale motorului (etapa 3, PR 3.4).
 - **Revizia 12 (12 dec 2026):** jurnalul meciului (pornire + intrări) și testele golden (etapa 3, PR 3.3).
 - **Revizia 11 (12 dec 2026):** precizări din motor (PR 3.2): HP-ul se verifică după întreaga fază de atac; scutul pierde doar cât a absorbit; reîncărcarea începe după tura aruncării; limitele favoarei și a treia aruncare stau în catalog.
@@ -81,6 +82,7 @@ Lupta e 1v1, pe ture cu alegere simultană, fără poziții și fără noroc. Un
 | Cost vrajă | putere ÷ 20, rotunjit în sus (2–5 mană) |
 | HP Mag de Cenușă | 100 |
 | HP Cavaler de Ger | 130 |
+| HP Golem de Obsidian (bot de test) | 150 |
 | Favoarea publicului | 0–5, ±1 pe eveniment, −1 la a 3-a aruncare a aceleiași vrăji (doar cosmetică) |
 | Timp de alegere | 30 s pe tură |
 | Timp de incantație (generare) | până la 10 s, separat de cele 30 s |
@@ -186,7 +188,7 @@ O vrajă = exact 1 formă + exact 1 element permis clasei + 0–2 efecte diferit
 - **Două versiuni.** Catalogul are o versiune de lexicon (ce rune există și ce înseamnă) și una de echilibru (cifrele). O schimbare de cifre nu invalidează cache-ul de interpretări (vezi Pipeline).
 - **Echilibrul se verifică automat** cu simulatorul (`tools/balance-sim`), în două trepte:
   - *Analiza pe vrajă (etapa 2):* fiecare vrajă validă, contra unui adversar fără scut și contra unuia cu scut de 15. Raportează damage instant, damage pe 3 ture, damage/mană și o valoare totală în HP echivalent pe mană (damage întârziat × 0,85, scut propriu × 0,75, Eschivă = 15, Încetinire = 10; coeficienții stau în configul simulatorului, nu în catalog). Outlier = peste 125% din mediana clasei la același cost în mană; sub 75% = „capcană”, doar informativ. Pragurile sunt configurabile.
-  - *Dueluri (după etapa 3):* vrăjile jucate una contra alteia prin motor, cu strategii simple. Verifică durata de 5–7 ture și raportul de victorii pe clasă.
+  - *Dueluri (după etapa 3):* vrăjile jucate una contra alteia prin motor, cu strategii simple. Verifică durata de 5–7 ture și raportul de victorii pe clasă. Strategiile stau în `packages/engine/src/strategies.ts` și aleg doar dintre vrăjile care se pot arunca în tura respectivă, fără improvizații: *agresivă* (cel mai mult damage acum), *defensivă* (întâi scut, Eschivă contra unui Puls în așteptare, apoi cel mai mult damage pe mană), *mixtă* (agresivă cât timp ai procentul de HP cel puțin egal, defensivă când ești în urmă).
 
 ### Lexiconul runelor
 
@@ -227,7 +229,7 @@ Prototipul are două clase umane, construite să se contrazică: Magul lovește 
 
 - **Pertinența** înseamnă: descrierea se poate exprima prin runele permise clasei. O vrajă de vindecare cerută de Mag e respinsă cu un motiv din lista fixă de categorii (vezi Eșecuri).
 - **Cifrele claselor** (HP) stau în catalog. `classes.ts` descrie doar structura: element, forme și efecte permise, abilitățile de bază ca liste de rune.
-- **Golemul de Obsidian** (din mockup) e bot de test pentru dezvoltare: 150 HP, abilități fixe, fără improvizații. Nu apare în PvP.
+- **Golemul de Obsidian** (din mockup) e bot de test pentru dezvoltare: 150 HP, element foc, abilități fixe, fără Grimoar și fără improvizații. Nu apare în PvP. Abilitățile: Pumn de obsidian (Proiectil + Foc, 2 mană) · Piele de piatră (Orbită + Foc + Scut, 3) · Cutremur de piatră (Puls + Foc + Explozie, 3).
 - **Ilustrația personajelor** e vectorială, desenată de mână în stilul mockup-ului: forme geometrice, siluete clare, lumină doar în punctele magice.
 
 ## Vrăji create de jucător

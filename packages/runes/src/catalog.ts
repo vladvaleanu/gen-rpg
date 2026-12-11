@@ -21,12 +21,15 @@ export const EFFECT_IDS = [
 ] as const;
 export const RUNE_IDS = [...FORM_IDS, ...ELEMENT_IDS, ...EFFECT_IDS] as const;
 export const CLASS_IDS = ["ashMage", "frostKnight"] as const;
+/** Test bots: development only, never in PvP (docs/DESIGN.md, "Clase"). */
+export const BOT_IDS = ["obsidianGolem"] as const;
 
 export type FormId = (typeof FORM_IDS)[number];
 export type ElementId = (typeof ELEMENT_IDS)[number];
 export type EffectId = (typeof EFFECT_IDS)[number];
 export type RuneId = (typeof RUNE_IDS)[number];
 export type ClassId = (typeof CLASS_IDS)[number];
+export type BotId = (typeof BOT_IDS)[number];
 export type RuneKind = "form" | "element" | "effect";
 
 const label = z.string().min(1);
@@ -105,6 +108,9 @@ const catalogSchema = z
       ashMage: z.object({ hp: positiveInt }),
       frostKnight: z.object({ hp: positiveInt }),
     }),
+    botStats: z.object({
+      obsidianGolem: z.object({ hp: positiveInt }),
+    }),
     forms: z.object({
       projectile: formSchema,
       wave: formSchema,
@@ -167,6 +173,9 @@ const RAW_CATALOG = {
   classStats: {
     ashMage: { hp: 100 },
     frostKnight: { hp: 130 },
+  },
+  botStats: {
+    obsidianGolem: { hp: 150 },
   },
   forms: {
     projectile: {

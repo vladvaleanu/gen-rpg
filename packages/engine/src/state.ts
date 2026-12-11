@@ -1,5 +1,6 @@
-import { type ClassId, catalog, classHp, classIdSchema } from "@arena/runes";
+import { catalog } from "@arena/runes";
 import { z } from "zod";
+import { type FighterClass, fighterClassSchema, fighterHp } from "./fighters";
 import { abilitySpells, isSpellAllowed, type MatchSpell, matchSpellSchema } from "./spells";
 
 /**
@@ -67,7 +68,7 @@ export interface FavorSource {
 
 export interface FighterState {
   readonly id: PlayerId;
-  readonly classId: ClassId;
+  readonly classId: FighterClass;
   readonly hp: number;
   readonly maxHp: number;
   readonly mana: number;
@@ -104,7 +105,8 @@ export interface MatchState {
 }
 
 const fighterSetupSchema = z.object({
-  classId: classIdSchema,
+  /** A player class, or a test bot (with an empty Grimoire). */
+  classId: fighterClassSchema,
   /** Up to 3 spells chosen from the Grimoire before the match. */
   grimoire: z.array(matchSpellSchema).max(3),
 });
@@ -144,7 +146,7 @@ function emptyFavorSources(): Record<FavorReason, FavorSource> {
 
 function createFighter(id: PlayerId, setup: MatchSetup["players"][PlayerId]): FighterState {
   const [ability1, ability2, ability3] = abilitySpells(setup.classId);
-  const hp = classHp(setup.classId);
+  const hp = fighterHp(setup.classId);
   const slots: Record<SlotId, MatchSpell | null> = {
     ability1,
     ability2,

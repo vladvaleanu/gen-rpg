@@ -3,6 +3,8 @@ import { enumerateSpells } from "@arena/balance-sim";
 import { EVENT_PHASES, EVENT_TYPES, type Phase } from "@arena/engine";
 import {
   allowedVisuals,
+  BOTS,
+  botHp,
   CLASS_IDS,
   CLASSES,
   type ClassId,
@@ -113,6 +115,7 @@ describe("DESIGN.md › Resurse", () => {
     for (const id of CLASS_IDS) {
       expect(value(`HP ${CLASSES[id].label}`)).toBe(`${classHp(id)}`);
     }
+    expect(value(`HP ${BOTS.obsidianGolem.label} (bot de test)`)).toBe(`${botHp("obsidianGolem")}`);
   });
 });
 
@@ -263,6 +266,36 @@ describe("DESIGN.md › Clase", () => {
         });
         expect(Number(mana)).toBe(manaOf(spell));
       });
+    });
+  });
+});
+
+describe("DESIGN.md › Clase › Golemul de Obsidian", () => {
+  it("matches the bot's HP, element and abilities", () => {
+    const golem = BOTS.obsidianGolem;
+    const line =
+      section(DOC, "Clase")
+        .split("\n")
+        .find((item) => item.startsWith(`- **Golemul de Obsidian**`)) ?? "";
+    expect(line).toContain(
+      `${botHp("obsidianGolem")} HP, element ${runeLabel(golem.element).toLowerCase()}`,
+    );
+    const items = (line.split("Abilitățile: ")[1] ?? "").replace(/\.$/, "").split(" · ");
+    expect(items).toHaveLength(golem.baseAbilities.length);
+    items.forEach((item, j) => {
+      const match = item.match(/^(.+?) \((.+?), (\d+)(?: mană)?\)$/);
+      const ability = golem.baseAbilities[j];
+      expect(match, item).not.toBeNull();
+      if (!match || !ability) return;
+      const [, name, runes = "", mana] = match;
+      const { spell } = spellFrom(runes);
+      expect(name).toBe(ability.name);
+      expect(spell).toEqual({
+        form: ability.form,
+        element: golem.element,
+        effects: ability.effects,
+      });
+      expect(Number(mana)).toBe(manaOf(spell));
     });
   });
 });
