@@ -1,6 +1,6 @@
 # 0001 — Stack tehnic
 
-Data: 11 decembrie 2026 · Stare: acceptată
+Data: 11 decembrie 2026 · Stare: acceptată; rândul „Găzduire” e înlocuit de 0003
 
 ## Context
 
@@ -22,7 +22,7 @@ simulator, de un server autoritar cu camere și reconectare, și de o scenă car
 | Validare | zod | aceeași schemă pentru model, server și client |
 | Teste | Vitest | rapid, ESM nativ; o singură configurație la rădăcină |
 | Calitate cod | Biome (lint + format) | un singur instrument, rapid |
-| Găzduire | Docker Compose pe serverul de acasă, în spatele reverse proxy-ului existent | control complet, cost zero |
+| Găzduire | ~~Docker Compose pe serverul de acasă~~ → Railway (vezi 0003) | vezi 0003 |
 
 ## Detalii de implementare
 

@@ -11,6 +11,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Ce e ajustabil:** valorile numerice (damage, costuri, HP) sunt punct de plecare. Se reglează după simulatorul de echilibru, nu după impresie.
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
+- **Revizia 3 (11 dec 2026):** găzduirea trece de pe serverul de acasă pe Railway (vezi `docs/decisions/0003-railway.md`).
 - **Revizia 2 (11 dec 2026):** catalog reechilibrat (mană = putere ÷ 20), interpretare ancorată în textul jucătorului, reguli de rezolvare complete, validare, categorii de respingere, reguli de nume pentru română și reguli pentru obiectele din afara lumii.
 
 ## Viziune și principii
@@ -439,12 +440,12 @@ arena/
 | Server de joc | Colyseus (Node) | camere, stare sincronizată, reconectare incluse |
 | Client UI | Svelte 5 | HUD reactiv, puțin cod, rapid |
 | Scenă și efecte | PixiJS v8 (WebGL) | 60 fps pe grafică integrată |
-| Date | SQLite + Drizzle ORM | zero administrare acum, trece pe Postgres fără rescriere |
-| Model de limbaj | API Anthropic, model rapid, configurabil din `.env` | ieșire structurată fiabilă; în spatele interfeței `SpellInterpreter`, deci înlocuibil |
+| Date | SQLite + Drizzle ORM | zero administrare acum; pe Railway stă pe un volum persistent; trece pe Postgres fără rescriere |
+| Model de limbaj | API Anthropic, model rapid, configurabil din variabilele de mediu | ieșire structurată fiabilă; în spatele interfeței `SpellInterpreter`, deci înlocuibil |
 | Validare | zod | aceeași schemă pentru model, server și client |
 | Teste | Vitest | motorul și runele au acoperire completă |
 | Calitate cod | Biome (lint + format) | un singur instrument |
-| Găzduire | Docker Compose pe serverul de acasă, în spatele reverse proxy-ului existent | control complet, cost zero |
+| Găzduire | Railway: proiectul `gen-rpg`, deploy automat din GitHub (`vladvaleanu/gen-rpg`, ramura `main`) | fără server de administrat; HTTPS și WebSocket incluse; deploy la fiecare push |
 
 ### Reguli de arhitectură
 
@@ -453,7 +454,8 @@ arena/
 - **Cache-ul și Grimoarul păstrează alegeri, nu cifre:** rune, priorități, fragmente, nume, seed. Cifrele se aplică din catalog la citire.
 - **Clientul nu calculează niciodată rezultatul unei ture.** Primește evenimente (`TurnResolved` cu lista de efecte în ordine) și le animă.
 - **Interpretorul de vrăji e o interfață:** `MockInterpreter` (reguli fixe, pentru teste și dezvoltare fără cheie API) și `AnthropicInterpreter`.
-- **Cheia API există doar pe server,** în `.env`, niciodată în client.
+- **Cheia API există doar pe server,** în variabilele de mediu (`.env` local, fără commit; variabilele Railway în producție), niciodată în client.
+- **O singură instanță de server.** Camerele Colyseus stau în memorie, iar SQLite e un fișier pe volum: serviciul de pe Railway rulează cu o singură replică.
 - **Fiecare decizie de arhitectură nouă** se scrie în `docs/decisions/` (un fișier scurt pe decizie).
 
 ## Multiplayer
@@ -497,7 +499,7 @@ Nouă etape, fiecare cu un criteriu clar de „gata”. Ordinea pune întâi reg
    - Gata când: meciuri scriptate cap-coadă au teste „golden” (aceeași intrare dă exact aceleași evenimente); duelurile simulate dau meciuri de 5–7 ture, iar fiecare clasă câștigă între 45% și 55% din ele.
 4. **Interpretorul de vrăji.** `MockInterpreter`, `AnthropicInterpreter`, normalizare, cache, moderare, nume, setul de 50 de descrieri (`tools/spell-eval`).
    - Gata când: evaluarea trece; latența p95 e măsurată și sub 4 s.
-5. **Server.** Camera Colyseus cu mașina de stări, mesajele, timpii, reconectarea, limitele; SQLite pentru jucători, Grimoar și cache.
+5. **Server.** Camera Colyseus cu mașina de stări, mesajele, timpii, reconectarea, limitele; SQLite pentru jucători, Grimoar și cache; serviciul de server pe Railway, legat de GitHub, cu volum pentru SQLite.
    - Gata când: un test automat cu doi clienți fără interfață joacă un meci complet, cu improvizații.
 6. **Ecranele clientului.** Design tokens, intrare, alegerea clasei, lobby, pregătire, rezultat, Grimoar.
    - Gata când: două browsere ajung împreună în ecranul de luptă.
@@ -505,7 +507,7 @@ Nouă etape, fiecare cu un criteriu clar de „gata”. Ordinea pune întâi reg
    - Gata când: 60 fps; Vlad aprobă vizual fiecare combinație din `/vfx-lab`.
 8. **Lupta completă.** HUD-ul, sloturile, Grimoarul din meci, jurnalul, tooltip-urile, animarea evenimentelor primite de la server.
    - Gata când: criteriul de reușită din Scope e îndeplinit cu doi oameni reali.
-9. **Finisare și publicare.** Sunet, `prefers-reduced-motion`, imagine Docker, Compose pe serverul de acasă, domeniu.
+9. **Finisare și publicare.** Sunet, `prefers-reduced-motion`, domeniu propriu pe Railway.
    - Gata când: un link trimis unui prieten pornește un meci.
 
 **Mod de lucru cu Claude Code:** o etapă pe sesiune sau două; la final, testele trec, documentul e actualizat dacă s-a decis ceva nou, iar commit-ul descrie etapa.

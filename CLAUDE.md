@@ -40,11 +40,19 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 - Toate cifrele de echilibru stau în `packages/runes/src/catalog.ts`. Nicio valoare numerică de
   joc în altă parte; `classes.ts` descrie doar structura.
 - Clientul nu calculează niciodată rezultatul unei ture. Primește evenimente și le animă.
-- Cheia API a modelului de limbaj există doar pe server, în `.env`. Niciodată în client.
+- Cheia API a modelului de limbaj există doar pe server, în variabilele de mediu (`.env` local,
+  fără commit; variabilele Railway în producție). Niciodată în client.
+- Serverul rulează într-o singură instanță: camerele stau în memorie, SQLite pe un volum.
 - Interpretorul de vrăji e o interfață (`MockInterpreter`, `AnthropicInterpreter`).
 - Cache-ul și Grimoarul păstrează alegeri (rune, priorități, fragmente, nume, seed), nu cifre.
 - Determinism: aceeași intrare dă același rezultat. Fără `Math.random` sau `Date.now` în
   `runes` și `engine`; variația vine din seed.
+
+## Găzduire
+
+- Cod: GitHub `vladvaleanu/gen-rpg`, ramura `main`.
+- Producție: Railway, proiectul `gen-rpg`, mediul `production`. Deploy automat din `main`
+  după ce serviciul de server e legat de GitHub (etapa 5). Vezi `docs/decisions/0003-railway.md`.
 
 ## Anti-slop
 
