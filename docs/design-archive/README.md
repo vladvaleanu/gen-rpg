@@ -12,6 +12,7 @@ regăsită și comparată mai târziu.
 | Mockup-urile ecranelor | [canvasul de mockup-uri](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss) · slug `1b7035c7-0463-48e9-bce1-9d9e1ffd2ea0` | `mockups` | [`mockups/`](mockups/) |
 | Design system | [„Arena de Cenușă — design system”](https://claude.ai/artifact/MpsRM9v9ArLbkoKAtK9GPa) · slug `a8a5cd7c-d032-4984-8e16-3cdfd33826b9` | `design-system` | [`design-system/`](design-system/) |
 | Explorări vizuale: creaturi, efecte, animații, obiecte, atacuri | canvasul „Arena de Cenușă — explorări vizuale” (în lucru) | `explorari-vizuale` | [`explorations/`](explorations/) |
+| Propuneri din genul arenei: publicul, favoarea, crainicul, cut-out, salutul, modul local, distanța | [canvasul de propuneri](https://claude.ai/artifact/7CexgABSFR9HbV15JSzTSQ) · slug `32376835-0d69-4f32-b7a7-54995790ed81` | sesiunea principală | [`proposals/`](proposals/) |
 
 Artefactele sunt private; linkurile merg doar pentru Vlad.
 
