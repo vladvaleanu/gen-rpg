@@ -19,9 +19,14 @@ merge. În plus, documentul de design, codul și mockup-urile trebuie să rămâ
 - **Scheletul de server** (`apps/server`) are de acum un singur endpoint, `/health`, care
   întoarce versiunile catalogului și commit-ul publicat. Lanțul GitHub → Railway e verificat
   înainte să existe joc; etapa 5 înlocuiește scheletul cu serverul Colyseus.
-- **`railway.json` ține configurația de deploy în repo:** Railpack, Node din `.nvmrc`, comanda
-  de start, health check-ul, repornirea la eroare și `watchPatterns`. Astfel, o schimbare doar
-  în documente sau în client nu republică serverul.
+- **Infrastructura Railway e cod, în `.railway/railway.ts`** (SDK-ul `railway`, „Infrastructure as
+  Code”). Conține sursa (`main`, cu „Wait for CI”), Railpack cu Node din `.nvmrc`, comanda de
+  start, health check-ul, repornirea la eroare, o replică și `watchPatterns`, ca o schimbare doar
+  în documente sau în client să nu republice serverul. Fișierul deține doar partea `server` a
+  proiectului. Se verifică cu `railway config plan` și se aplică cu `railway config apply`.
+- **`railway.json` e doar o punte.** Railway nu mai acceptă „Config as Code” de la 1 ianuarie
+  2027. Fișierul rămâne până la trecerea serviciului pe IaC (`railway config migrate cutover`,
+  apoi `apply`), care se face după merge, și se șterge apoi.
 - **Documentul și codul sunt verificate unul față de altul** (`tools/doc-check`). Tabelele din
   `docs/DESIGN.md` se compară cu catalogul și cu clasele: resurse, rune, lexicon, clase,
   abilități, exemple, mesaje de respingere, biblioteca vizuală. Testul pică la orice abatere.
@@ -33,4 +38,3 @@ merge. În plus, documentul de design, codul și mockup-urile trebuie să rămâ
 ## Rămâne de făcut manual, în Railway (o singură dată)
 
 - Pornirea PR environments în setările proiectului (CLI-ul nu are comandă pentru asta).
-- Opțional: „Wait for CI” pe serviciul `server`, ca deploy-ul din `main` să aștepte CI-ul verde.

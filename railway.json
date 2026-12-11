@@ -9,7 +9,8 @@
       "pnpm-lock.yaml",
       "pnpm-workspace.yaml",
       ".nvmrc",
-      "railway.json"
+      "railway.json",
+      ".railway/**"
     ]
   },
   "deploy": {

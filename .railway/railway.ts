@@ -1,0 +1,43 @@
+import { defineRailway, github, project, service } from "railway/iac";
+
+/**
+ * Railway infrastructure for the game server (docs/decisions/0004-dev-flow.md).
+ * Preview with `railway config plan`, apply with `railway config apply`.
+ * This repository owns only the "server" partial: other services in the project are untouched.
+ */
+export const partial = "server";
+
+export default defineRailway(() => {
+  const server = service("server", {
+    // Production follows main and waits for the GitHub CI checks before deploying.
+    source: github("vladvaleanu/gen-rpg", { branch: "main", checkSuites: true }),
+    build: {
+      builder: "RAILPACK",
+      buildEnvironment: "V3",
+      // Changes only to docs, tools or the client do not redeploy the server.
+      watchPatterns: [
+        "apps/server/**",
+        "packages/**",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        ".nvmrc",
+        ".railway/**",
+      ],
+    },
+    deploy: {
+      startCommand: "pnpm --filter @arena/server start",
+      healthcheckPath: "/health",
+      healthcheckTimeout: 120,
+      restartPolicyType: "ON_FAILURE",
+      restartPolicyMaxRetries: 5,
+    },
+    // One replica: Colyseus rooms live in memory and SQLite is a file (decision 0003).
+    replicas: { iad: 1 },
+  });
+
+  return project("gen-rpg", {
+    variables: { managed: false },
+    resources: [server],
+  });
+});

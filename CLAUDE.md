@@ -57,7 +57,8 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
   verificarea că `tools/balance-sim/report.md` e la zi (după o schimbare în catalog, rulează
   `pnpm sim` și fă commit la raport).
 - Producție: Railway, proiectul `gen-rpg`, serviciul `server`, deploy automat din `main`.
-  Configurația e în `railway.json` (Railpack, Node din `.nvmrc`, health check pe `/health`).
+  Configurația e cod, în `.railway/railway.ts` (Railpack, Node din `.nvmrc`, health check pe
+  `/health`, „Wait for CI”); se aplică cu `railway config plan`, apoi `railway config apply`.
   Schimbările doar în documente nu declanșează deploy. Vezi deciziile 0003 și 0004.
 - Secrete: `.env.example` arată variabilele; valorile reale stau în `.env` (fără commit) și în
   variabilele Railway.
