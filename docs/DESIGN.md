@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 8 (11 dec 2026):** stilul recuzitei, ales din explorările vizuale rev3: nivelul ilustrat, mărimea din luptă, primul set de zece obiecte, rotația elementului, miniatura din cardul vrăjii.
 - **Revizia 7 (11 dec 2026):** animațiile (GSAP, personaje din piese animate din cod, particule și filtre PixiJS) și Discordul ca țintă după prototip (vezi `docs/decisions/0006-animatii-discord.md`).
 - **Revizia 6 (11 dec 2026):** recuzita: obiectele descrise de jucător se văd pe ecran, din biblioteca desenată sau aduse pe loc contra credite; creditele și panoul de admin intră în prototip (vezi `docs/decisions/0005-recuzita.md`).
 - **Revizia 5 (11 dec 2026):** publicul arenei complet (tribunele, reacțiile, salutul de final, favoarea în protocol), regulile crainicului, modul local, Cavalerul din 10 piese.
@@ -281,15 +282,17 @@ Toate se afișează în același loc, cu același tipar vizual, în limbaj de jo
 
 Când jucătorul aruncă un obiect („o pizza în flăcări”), obiectul se vede. Mecanica rămâne cea din rune: o pizza și o lance sunt amândouă Proiectil și au aceeași putere.
 
-- **Biblioteca.** Un catalog de obiecte desenate de mână, ilustrate detaliat (volum, textură, umbre), mai realiste decât personajele, dar cu lumina tot din magie. Fiecare obiect are un id, numele și sinonimele lui (pentru interpretor), formele de vrajă cărora li se potrivește și desenul. Pizza intră în primul set.
-- **Elementul se pune procedural:** flăcările, bruma, cristalele de gheață se adaugă din biblioteca VFX peste obiect, nu se desenează în el. Aceeași pizza poate fi în flăcări sau înghețată.
+- **Biblioteca.** Un catalog de obiecte desenate de mână, ilustrate: același contur ca personajele, plus volum, textură și umbre (nivelul 2 din explorările vizuale rev3). Sunt mai realiste decât personajele, dar lumina vine tot din magie. Fiecare obiect are un id, numele și sinonimele lui (pentru interpretor), formele de vrajă cărora li se potrivește și desenul. În zbor, un obiect are aproape 80 px lățime pe ecranul de 1440.
+- **Primul set:** pizza, bolovan, pâine, carte, cană, scaun, pește, oală, potcoavă, butuc. Toate se potrivesc cu Proiectil; bolovanul, oala și butucul se potrivesc și cu Puls (cad din cer).
+- **Elementul se pune procedural:** flăcările, bruma, cristalele de gheață se adaugă din biblioteca VFX peste obiect, nu se desenează în el. Aceeași pizza poate fi în flăcări sau înghețată. Când obiectul se rotește în zbor, flăcările rămân în sus, iar gheața se rotește odată cu el.
 - **Interpretorul alege obiectul** din bibliotecă, după nume și sinonime. Dacă descrierea numește un obiect care nu e acolo, îl marchează „obiect nou”, cu un nume scurt, generic.
 - **Un obiect nou se aduce pe loc**, cu un model de imagini, doar dacă jucătorul are credite:
-  - stilul e fix (ilustrat detaliat, fundal transparent, o singură vedere, fără text), dat de un șablon scris de mână, nu de textul jucătorului;
+  - stilul e fix (ilustrat, ca biblioteca; fundal transparent, o singură vedere, fără text), dat de un șablon scris de mână, nu de textul jucătorului;
   - doar obiecte generice: fără personaje cunoscute, mărci, logo-uri, oameni reali, nimic din lista de moderare;
   - se moderează și textul, și imaginea; o imagine respinsă nu ajunge pe ecran;
   - rezultatul intră în cache, pe numele normalizat al obiectului, comun pentru toți: primul care îl aduce plătește, ceilalți îl folosesc gratuit;
   - apare în panoul de admin, unde poate fi aprobat (intră în bibliotecă), respins (devine forma cea mai apropiată) sau înlocuit cu o ilustrație desenată de mână.
+- **Cardul vrăjii arată miniatura obiectului** lângă numele vrăjii (componentă nouă, intră întâi în design system). Un obiect adus pe loc are în card marcajul „nou în arenă”; cât nu e gata, vraja se vede ca forma cea mai apropiată (pentru Proiectil + Foc, sfera de foc).
 - **Timpul.** Obiectul nou se aduce cât durează ritualul incantației. Dacă nu e gata la finalul ritualului (maximum 10 s), vraja apare de data asta ca forma cea mai apropiată, iar obiectul se vede de la următoarea aruncare. Lupta nu așteaptă niciodată după o imagine.
 - **Creditele.** Aducerea unui obiect nou costă credite; prețul stă în configurația serverului. În prototip, creditele se acordă din panoul de admin; cumpărarea cu bani vine după prototip. Fără credite: forma cea mai apropiată și mesajul „Grimoarul nu cunoaște încă acest obiect. Ai nevoie de 1 credit ca să-l aduci în arenă.”
 - **Vocabularul rămâne de joc:** obiectul „se aduce în arenă” sau „intră în grimoar”; interfața nu spune niciodată „generare” sau „AI”.
