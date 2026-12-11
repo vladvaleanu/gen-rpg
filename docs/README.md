@@ -16,6 +16,7 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 | Mockup-urile | [canvasul de mockup-uri](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss) | aprobarea lui Vlad |
 | Istoria mockup-urilor și a designurilor, pe revizii | [`design-archive/`](design-archive/) | nimic nu se șterge |
 | Textele interfeței | `apps/client/src/copy/ro.ts` | test de vocabular și diacritice |
+| Recuzita: obiectele aruncate (biblioteca desenată, obiectele aduse pe loc, creditele) | [`DESIGN.md`](DESIGN.md), „Recuzita”; [decizia 0005](decisions/0005-recuzita.md) | — |
 | Mesajele de respingere | `packages/runes/src/messages.ts`, oglindite în `DESIGN.md` | `tools/doc-check` |
 | Decizii de arhitectură | [`decisions/`](decisions/) | — |
 | Roadmap: etape, PR-uri, ordine | [milestone-urile A–I și issues pe GitHub](https://github.com/vladvaleanu/gen-rpg/milestones) | — |
