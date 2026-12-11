@@ -1,7 +1,10 @@
 import { readFile } from "node:fs/promises";
+import { MockInterpreter } from "@arena/interpreter";
 import { contentType, resolveArchiveFile, scanArchive } from "./archive";
 import { renderGallery } from "./gallery";
 import { type Env, handleRequest, healthReport } from "./http";
+import { createPlayground, type Playground } from "./playground/match";
+import { createPlaygroundRoutes } from "./playground/routes";
 
 export interface AppResponse {
   readonly status: number;
@@ -13,19 +16,28 @@ const JSON_TYPE = "application/json; charset=utf-8";
 
 /**
  * The server's routes until Colyseus arrives (stage 5): the design gallery at `/`, the archive
- * files under `/design/`, and `/health`. The archive is read once, at start: it only changes
- * with a deploy.
+ * files under `/design/`, the rules playground under `/teren` and `/health`. The archive is read
+ * once, at start: it only changes with a deploy.
  */
 export async function createApp(options: {
   archiveRoot: string;
   env: Env;
-}): Promise<(method: string, url: string) => Promise<AppResponse>> {
+  playground?: Playground;
+}): Promise<(method: string, url: string, body?: string) => Promise<AppResponse>> {
   const zones = await scanArchive(options.archiveRoot);
   const gallery = renderGallery(zones, { commit: healthReport(options.env).commit });
+  const script = await readFile(new URL("./playground/client.js", import.meta.url), "utf8");
+  const playground = createPlaygroundRoutes(
+    options.playground ?? createPlayground({ interpreter: new MockInterpreter() }),
+    script,
+  );
 
-  return async (method, url) => {
+  return async (method, url, requestBody = "") => {
     const path = url.split("?")[0] ?? "/";
     const readOnly = method === "GET" || method === "HEAD";
+
+    const fromPlayground = await playground(method, path, requestBody);
+    if (fromPlayground) return fromPlayground;
 
     if (path === "/" || path === "/design" || path === "/design/") {
       if (!readOnly) return json(405, { error: "method_not_allowed" });
@@ -56,8 +68,8 @@ export async function createApp(options: {
       }
     }
 
-    const { status, body } = handleRequest(method, url, options.env);
-    return json(status, body);
+    const health = handleRequest(method, url, options.env);
+    return json(health.status, health.body);
   };
 }
 

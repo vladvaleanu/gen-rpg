@@ -17,6 +17,7 @@ export default defineRailway(() => {
       // Changes only to docs, tools or the client do not redeploy the server.
       watchPatterns: [
         "apps/server/**",
+        "apps/client/**",
         "packages/**",
         "package.json",
         "pnpm-lock.yaml",

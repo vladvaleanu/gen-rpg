@@ -196,6 +196,12 @@ importers:
 
   apps/server:
     dependencies:
+      '@arena/client':
+        specifier: workspace:*
+        version: link:../client
+      '@arena/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
       '@arena/interpreter':
         specifier: workspace:*
         version: link:../../packages/interpreter
@@ -205,6 +211,9 @@ importers:
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
   packages/engine:
     dependencies:

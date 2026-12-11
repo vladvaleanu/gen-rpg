@@ -398,9 +398,13 @@ export const ro = {
    */
   announcer: {
     title: "Crainicul arenei",
-    fighter: { ashMage: "Magul", frostKnight: "Cavalerul" },
-    fighterObject: { ashMage: "Mag", frostKnight: "Cavaler" },
-    fighterGenitive: { ashMage: "Magului", frostKnight: "Cavalerului" },
+    fighter: { ashMage: "Magul", frostKnight: "Cavalerul", obsidianGolem: "Golemul" },
+    fighterObject: { ashMage: "Mag", frostKnight: "Cavaler", obsidianGolem: "Golem" },
+    fighterGenitive: {
+      ashMage: "Magului",
+      frostKnight: "Cavalerului",
+      obsidianGolem: "Golemului",
+    },
     cast: (who: string, spell: string) => `${who} aruncă ${spell}.`,
     pass: (who: string) => `${who} așteaptă și își păstrează mana.`,
     timeout: (who: string) => `${who} nu alege la timp.`,
@@ -447,6 +451,33 @@ export const ro = {
       resolution: "Rezolvarea",
       both: "privesc amândoi",
     },
+  },
+
+  /**
+   * The rules playground (PR 3.8): a real match without graphics, two players on one computer,
+   * incantations read by the test interpreter. Development only.
+   */
+  playground: {
+    title: "Terenul de joc",
+    intro:
+      "Un meci adevărat, fără grafică: regulile, evenimentele și cifrele. Incantațiile le descifrează grimoarul de test, după cuvintele din lexicon.",
+    firstPlayer: "Primul jucător",
+    nameLabel: "Nume",
+    classLabel: "Clasa",
+    defaultNames: ["Mara", "Radu"],
+    golem: "Golem de Obsidian, bot de test",
+    golemNote: "Golemul alege singur, fără predare.",
+    golemChose: "Golemul a ales.",
+    opponent: "Adversarul",
+    statusNone: "fără stări",
+    cooldownShort: (n: number) => `revine în ${turns(n)}`,
+    noMana: "fără mană",
+    incantationsLeft: (n: number) => `Încă ${count(n, "incantație", "incantații")} tura asta.`,
+    castImprovisation: "Pune în slotul de Improvizație și aruncă",
+    nextTurn: "Tura următoare",
+    newMatch: "Meci nou",
+    sameMatch: "Revanșă cu aceleași clase",
+    gone: "Meciul nu mai există. Pornește unul nou.",
   },
 
   /** Tooltips: statuses on characters and runes on spell cards (DESIGN.md, "Principii UX") */

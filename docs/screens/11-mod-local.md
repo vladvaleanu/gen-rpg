@@ -5,6 +5,9 @@
 client, propus ca PR separat în etapa 8, după 8.3 ([#32](https://github.com/vladvaleanu/gen-rpg/issues/32)) ·
 **Componente:** `Panel`, `Button`, `TextField`, `ClassCard`, `TurnTimer`
 
+> **Implementat întâi în terenul de joc** (PR 3.8): `/teren` pe server, fără grafică. Predarea, pașii, Space
+> ignorat 600 ms, cele 30 s ale fiecăruia și „Priviți amândoi” sunt ca aici; animația și HUD-ul vin în etapa 8.
+
 ## Scop
 
 Doi jucători pe același calculator (`DESIGN.md`, „Scope prototip”): pentru terenul de joc și pentru
