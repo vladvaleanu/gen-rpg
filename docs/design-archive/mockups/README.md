@@ -9,4 +9,4 @@ fiecare zonă. Regulile sunt în [`../README.md`](../README.md).
 | --- | --- | --- | --- | --- |
 | [rev1](rev1-2026-12-11/) | 2026-12-11 | `1797017576-ec0d` | înlocuită | mockup-urile originale: Luptă (contra Golemului), Atelier, Piață |
 | [rev2](rev2-2026-12-11/) | 2026-12-11 | `1797020666-e274` | aprobată | cele 10 ecrane ale prototipului la revizia 3 a `DESIGN.md`, cu design system-ul din PR #39; rev1 mutată în pagina „Arhivă” |
-| [rev3](rev3-2026-12-11/) | 2026-12-11 | `1797023089-ede2` | în lucru | `DESIGN.md` revizia 4: favoarea publicului, reacția lui și crainicul în jurnal, ecranul nou „11 · Mod local”, `border-strong` `#6F5D99`, `TextField` pentru nume și cod; rev2 mutată în pagina „Arhivă” |
+| [rev3](rev3-2026-12-11/) | 2026-12-11 | `1797023089-ede2` | aprobată | `DESIGN.md` revizia 4: favoarea publicului, reacția lui și crainicul în jurnal, ecranul nou „11 · Mod local”, `border-strong` `#6F5D99`, `TextField` pentru nume și cod; rev2 mutată în pagina „Arhivă” |
