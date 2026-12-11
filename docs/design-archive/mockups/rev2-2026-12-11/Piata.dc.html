@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Bazar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A10}
+a{color:#E2B65C}a:hover{color:#F3D48F}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{padding:15px 16px;border-bottom:1px solid #2A2433}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.spin{animation:spin 6s linear infinite;transform-box:view-box;transform-origin:70px 70px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #0B0A10; color: #F1ECE2; font-family: Inter, system-ui, sans-serif">
+
+  <header style="height: 64px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; background: #15111D; border: 1px solid #3A3145; border-bottom: 1px solid #E2B65C; border-radius: 14px">
+    <div style="display: flex; align-items: baseline; gap: 14px; width: 420px">
+      <h1 style="margin: 0; font-family: Cinzel, serif; font-size: 26px; font-weight: 700">Bazar</h1>
+      <span style="color: #A69CB8; font-size: 13px">Vrăji create de alți jucători</span>
+    </div>
+    <nav style="display: flex; gap: 4px">
+      <a href="Main.dc.html" style="padding: 10px 18px; border-radius: 8px; color: #A69CB8; font: 600 14px Cinzel, serif; text-decoration: none">Arenă</a>
+      <a href="Atelier.dc.html" style="padding: 10px 18px; border-radius: 8px; color: #A69CB8; font: 600 14px Cinzel, serif; text-decoration: none">Grimoar</a>
+      <a href="Piata.dc.html" style="padding: 10px 18px; border-radius: 8px; background: #221B35; color: #E2B65C; font: 600 14px Cinzel, serif; text-decoration: none; box-shadow: inset 0 -2px 0 #E2B65C">Bazar</a>
+    </nav>
+    <div style="width: 420px; display: flex; justify-content: flex-end; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#2A2433" stroke="#E2B65C" stroke-width="1.5"></circle><path d="M10 5l3 5-3 5-3-5z" fill="#E2B65C"></path></svg>
+      <span style="font: 500 16px 'JetBrains Mono', monospace">1 240</span><span style="font-size: 13px; color: #A69CB8">credite</span>
+    </div>
+  </header>
+
+  <div style="height: 772px; display: flex; gap: 16px">
+    <section style="flex: 999 1 560px; min-width: 0; background: #15111D; border: 1px solid #3A3145; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid #3A3145">
+        <div style="display: flex; gap: 6px; font-size: 13px">
+          <span style="padding: 6px 12px; border-radius: 999px; background: #E2B65C; color: #1A1208; font-weight: 600">Toate</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #FF9A4D; color: #FF9A4D">Foc</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3A3145; color: #A69CB8">Ger</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3A3145; color: #A69CB8">Umbră</span>
+          <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #3A3145; color: #A69CB8">Doar compatibile cu clasa mea</span>
+        </div>
+        <span style="font-size: 13px; color: #A69CB8">Sortare: <span style="color: #F1ECE2">cele mai jucate</span></span>
+      </div>
+      <table class="t" style="width: 100%; font-size: 14px">
+        <thead>
+          <tr style="background: #120F19; color: #A69CB8; font-size: 12px; text-align: left; letter-spacing: .06em; text-transform: uppercase">
+            <th scope="col" style="width: 24%; font-weight: 500">Vrajă</th>
+            <th scope="col" style="width: 26%; font-weight: 500">Rune</th>
+            <th scope="col" style="width: 10%; font-weight: 500; text-align: right">DMG · Mană</th>
+            <th scope="col" style="width: 12%; font-weight: 500; text-align: center">Clasa ta</th>
+            <th scope="col" style="width: 14%; font-weight: 500">Creator</th>
+            <th scope="col" style="width: 14%; font-weight: 500; text-align: right">Preț</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background: #221B35">
+            <th scope="row" style="text-align: left; font-family: Cinzel, serif; font-weight: 700; color: #FFE2A8; box-shadow: inset 3px 0 0 #E2B65C">Coroana de Jar</th>
+            <td style="color: #A69CB8">Orbită · Arsură · Scut 10</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace">9 · <span style="color: #6FA8FF">4</span></td>
+            <td style="text-align: center; color: #7BD88F">Compatibilă</td>
+            <td style="color: #A69CB8">Mara_K</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace; color: #E2B65C">420</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align: left; font-family: Cinzel, serif; font-weight: 700; color: #FF9A4D">Cometa Leneșă</th>
+            <td style="color: #A69CB8">Proiectil lent · Zonă · Arsură</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace">20 · <span style="color: #6FA8FF">4</span></td>
+            <td style="text-align: center; color: #7BD88F">Compatibilă</td>
+            <td style="color: #A69CB8">Mara_K</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace; color: #E2B65C">550</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align: left; font-family: Cinzel, serif; font-weight: 700; color: #FF9A4D">Pumnul Forjei</th>
+            <td style="color: #A69CB8">Puls · Recul · Critic</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace">24 · <span style="color: #6FA8FF">4</span></td>
+            <td style="text-align: center; color: #7BD88F">Compatibilă</td>
+            <td style="color: #A69CB8">nordvik</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace; color: #E2B65C">700</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align: left; font-family: Cinzel, serif; font-weight: 700; color: #7CC8FF">Ace de Chiciură</th>
+            <td style="color: #A69CB8">Proiectil ×5 · Critic</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace">15 · <span style="color: #6FA8FF">4</span></td>
+            <td style="text-align: center; color: #A69CB8">Altă clasă</td>
+            <td style="color: #A69CB8">nordvik</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace; color: #E2B65C">610</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align: left; font-family: Cinzel, serif; font-weight: 700; color: #7CC8FF">Zid de Brumă</th>
+            <td style="color: #A69CB8">Zonă · Scut 30</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace">0 · <span style="color: #6FA8FF">3</span></td>
+            <td style="text-align: center; color: #A69CB8">Altă clasă</td>
+            <td style="color: #A69CB8">tomas_r</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace; color: #E2B65C">240</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align: left; font-family: Cinzel, serif; font-weight: 700; color: #B9A6E8">Pasul Corbului</th>
+            <td style="color: #A69CB8">Teleport · Invizibil 1 tură</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace">0 · <span style="color: #6FA8FF">2</span></td>
+            <td style="text-align: center; color: #A69CB8">Altă clasă</td>
+            <td style="color: #A69CB8">ilinca.dev</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace; color: #E2B65C">380</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align: left; font-family: Cinzel, serif; font-weight: 700; color: #FF9A4D">Scântei în Lanț</th>
+            <td style="color: #A69CB8">Lanț ×2 · Critic</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace">14 · <span style="color: #6FA8FF">4</span></td>
+            <td style="text-align: center; color: #7BD88F">Compatibilă</td>
+            <td style="color: #A69CB8">sorin.b</td>
+            <td style="text-align: right; font-family: 'JetBrains Mono', monospace; color: #E2B65C">380</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside style="width: 380px; flex-shrink: 0; background: #15111D; border: 1px solid #3A3145; border-radius: 16px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <div style="font-family: Cinzel, serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #E2B65C">Ofertă selectată</div>
+      <div style="height: 180px; background: #0E0C16; border: 1px solid #3A3145; border-radius: 12px; display: flex; align-items: center; justify-content: center">
+        <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+          <defs><filter id="og" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter></defs>
+          <circle cx="70" cy="70" r="44" fill="none" stroke="#FF7A3D" stroke-opacity=".25" stroke-width="12"></circle>
+          <g class="spin" filter="url(#og)"><circle cx="114" cy="70" r="7" fill="#FFE2A8"></circle><circle cx="48" cy="32" r="6" fill="#FFB347"></circle><circle cx="48" cy="108" r="6" fill="#FFB347"></circle></g>
+          <polygon points="70,50 74,62 86,58 78,70 86,82 74,78 70,90 66,78 54,82 62,70 54,58 66,62" fill="#E2B65C"></polygon>
+        </svg>
+      </div>
+      <div>
+        <h2 style="margin: 0 0 6px; font-family: Cinzel, serif; font-size: 22px; font-weight: 700; color: #FFE2A8">Coroana de Jar</h2>
+        <p style="margin: 0; font-size: 13px; color: #A69CB8">Creată de Mara_K · folosită în 41 de meciuri · 63% victorii</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <div style="display: flex; justify-content: space-between"><span style="color: #A69CB8">Preț</span><span style="font-family: 'JetBrains Mono', monospace">420</span></div>
+        <div style="display: flex; justify-content: space-between"><span style="color: #A69CB8">Taxa bazarului · 5%</span><span style="font-family: 'JetBrains Mono', monospace">21</span></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #3A3145; font-weight: 600"><span>Total</span><span style="font-family: 'JetBrains Mono', monospace; color: #E2B65C">441</span></div>
+      </div>
+      <div style="padding: 12px 14px; border: 1px solid #3A3145; border-radius: 10px; font-size: 13px; line-height: 1.5; color: #A69CB8">Vraja e unică: după cumpărare trece din grimoarul creatorului în al tău. Limită: 5 tranzacții pe zi.</div>
+      <div style="flex-grow: 1"></div>
+      <button style="height: 52px; border: 0; border-radius: 10px; background: #E2B65C; color: #1A1208; font: 700 15px Inter, sans-serif; cursor: pointer">Cumpără · 441 credite</button>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
