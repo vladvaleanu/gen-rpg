@@ -56,3 +56,5 @@ trimit la ea), **înlocuită** (o revizie mai nouă a luat-o locul).
 
 - [`mockups/rev1-2026-12-11/`](mockups/rev1-2026-12-11/): mockup-urile originale (Luptă, Atelier, Piață),
   înainte de revizia 3 a documentului de design.
+- [`mockups/rev2-2026-12-11/`](mockups/rev2-2026-12-11/): cele 10 ecrane ale prototipului la revizia 3 a
+  documentului de design, cu capturi PNG (în lucru). Indexul zonei: [`mockups/`](mockups/).
