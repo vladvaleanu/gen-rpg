@@ -51,6 +51,9 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 ## Găzduire
 
 - Cod: GitHub `vladvaleanu/gen-rpg`, ramura `main`.
+- CI: `.github/workflows/ci.yml`, la fiecare push pe `main` și la fiecare PR: lint, typecheck,
+  teste și verificarea că `tools/balance-sim/report.md` e la zi (după o schimbare în catalog,
+  rulează `pnpm sim` și fă commit la raport).
 - Producție: Railway, proiectul `gen-rpg`, mediul `production`. Deploy automat din `main`
   după ce serviciul de server e legat de GitHub (etapa 5). Vezi `docs/decisions/0003-railway.md`.
 
