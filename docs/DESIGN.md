@@ -11,6 +11,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Ce e ajustabil:** valorile numerice (damage, costuri, HP) sunt punct de plecare. Se reglează după simulatorul de echilibru, nu după impresie.
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
+- **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
 - **Revizia 3 (11 dec 2026):** găzduirea trece de pe serverul de acasă pe Railway (vezi `docs/decisions/0003-railway.md`).
 - **Revizia 2 (11 dec 2026):** catalog reechilibrat (mană = putere ÷ 20), interpretare ancorată în textul jucătorului, reguli de rezolvare complete, validare, categorii de respingere, reguli de nume pentru română și reguli pentru obiectele din afara lumii.
 
@@ -314,6 +315,8 @@ Modelul de limbaj produce doar alegeri într-un spațiu desenat de oameni. Nimic
 
 Un jucător nou ajunge în luptă în sub un minut: nume, clasă, link, luptă.
 
+Fiecare ecran are o specificație în `docs/screens/` (componente, stări, date, taste, texte, criterii de „gata”) și o pagină în canvasul de mockup-uri. Secțiunea de față rămâne sursa pentru flux și principii.
+
 1. **Intrare.** Doar un nume (3–16 caractere). Serverul creează un jucător anonim, iar clientul păstrează un token în `localStorage`.
 2. **Alegerea clasei.** Două carduri mari cu portretul, HP-ul, elementul și o frază. Alegerea se poate schimba înainte de fiecare meci.
 3. **Lobby.** „Creează cameră” dă un link și un cod de 5 litere; „Intră în cameră” primește codul. Ecran de așteptare cu portretul tău și un loc gol pentru adversar.
@@ -342,7 +345,7 @@ Un jucător nou ajunge în luptă în sub un minut: nume, clasă, link, luptă.
 
 ## Design vizual
 
-Stilul e dark fantasy sobru: noapte, piatră, aur stins, iar lumina vine doar din magie. Valorile de mai jos sunt cele din mockup și devin design tokens în `apps/client/src/theme/tokens.ts`.
+Stilul e dark fantasy sobru: noapte, piatră, aur stins, iar lumina vine doar din magie. Valorile de mai jos sunt cele din mockup și devin design tokens în `apps/client/src/theme/tokens.ts`. Componentele, stările lor și mișcarea sunt descrise în design system: `docs/design-system/` și artefactul „Arena de Cenușă — design system”.
 
 ### Culori
 

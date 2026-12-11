@@ -8,6 +8,14 @@ Server autoritar, client care doar animă, reguli de joc în pachete pure și de
 Dacă o cerință contrazice documentul, documentul câștigă: oprește-te și întreabă.
 Deciziile noi de design se trec în document; cele de arhitectură, în `docs/decisions/`.
 
+## Documentație
+
+- Harta: `docs/README.md` (ce e unde, sursa de adevăr pe subiect, ierarhia
+  DESIGN.md → design system → specificații de ecran → mockup-uri → cod).
+- Un ecran se construiește după specificația lui din `docs/screens/`, cu componente din
+  `docs/design-system/`; o componentă nouă intră întâi în design system.
+- Roadmap: milestone-urile A–I și issues pe GitHub; fiecare PR închide un issue („Closes #N”).
+
 ## Comenzi
 
 ```
