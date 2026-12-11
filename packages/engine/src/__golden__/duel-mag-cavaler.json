@@ -2,12 +2,12 @@
   "result": {
     "winner": "p2",
     "reason": "knockout",
-    "turn": 8
+    "turn": 7
   },
   "fighters": {
     "p1": {
       "hp": 0,
-      "mana": 3,
+      "mana": 2,
       "favor": 5,
       "favorSources": {
         "improvisation": {
@@ -15,8 +15,8 @@
           "total": 1
         },
         "newSpell": {
-          "count": 5,
-          "total": 5
+          "count": 4,
+          "total": 4
         },
         "interaction": {
           "count": 1,
@@ -29,7 +29,7 @@
       }
     },
     "p2": {
-      "hp": 1,
+      "hp": 11,
       "mana": 1,
       "favor": 5,
       "favorSources": {
@@ -140,7 +140,7 @@
           "absorbed": 0,
           "damage": 8,
           "pierced": false,
-          "hpAfter": 92,
+          "hpAfter": 62,
           "shieldAfter": 0
         },
         {
@@ -273,7 +273,7 @@
           "absorbed": 20,
           "damage": 0,
           "pierced": false,
-          "hpAfter": 130,
+          "hpAfter": 90,
           "shieldAfter": 5
         },
         {
@@ -298,7 +298,7 @@
           "absorbed": 0,
           "damage": 8,
           "pierced": false,
-          "hpAfter": 84,
+          "hpAfter": 54,
           "shieldAfter": 0
         },
         {
@@ -307,7 +307,7 @@
           "player": "p2",
           "status": "burn",
           "damage": 6,
-          "hpAfter": 124
+          "hpAfter": 84
         },
         {
           "type": "manaRegen",
@@ -424,7 +424,7 @@
           "absorbed": 0,
           "damage": 26,
           "pierced": false,
-          "hpAfter": 98,
+          "hpAfter": 58,
           "shieldAfter": 0
         },
         {
@@ -449,7 +449,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 64,
+          "hpAfter": 34,
           "shieldAfter": 0
         },
         {
@@ -466,7 +466,7 @@
           "player": "p2",
           "status": "burn",
           "damage": 6,
-          "hpAfter": 92
+          "hpAfter": 52
         },
         {
           "type": "statusTick",
@@ -474,7 +474,7 @@
           "player": "p2",
           "status": "pool",
           "damage": 4,
-          "hpAfter": 88
+          "hpAfter": 48
         },
         {
           "type": "statusEnded",
@@ -625,7 +625,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 68,
+          "hpAfter": 28,
           "shieldAfter": 0
         },
         {
@@ -639,7 +639,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 44,
+          "hpAfter": 14,
           "shieldAfter": 0
         },
         {
@@ -648,7 +648,7 @@
           "player": "p2",
           "status": "pool",
           "damage": 4,
-          "hpAfter": 64
+          "hpAfter": 24
         },
         {
           "type": "manaRegen",
@@ -776,7 +776,7 @@
           "absorbed": 8,
           "damage": 0,
           "pierced": false,
-          "hpAfter": 64,
+          "hpAfter": 24,
           "shieldAfter": 17
         },
         {
@@ -790,7 +790,7 @@
           "absorbed": 8,
           "damage": 0,
           "pierced": false,
-          "hpAfter": 44,
+          "hpAfter": 14,
           "shieldAfter": 17
         },
         {
@@ -799,7 +799,7 @@
           "player": "p2",
           "status": "pool",
           "damage": 4,
-          "hpAfter": 60
+          "hpAfter": 20
         },
         {
           "type": "statusEnded",
@@ -906,7 +906,7 @@
           "absorbed": 17,
           "damage": 3,
           "pierced": false,
-          "hpAfter": 57,
+          "hpAfter": 17,
           "shieldAfter": 0
         },
         {
@@ -937,7 +937,7 @@
           "absorbed": 17,
           "damage": 3,
           "pierced": false,
-          "hpAfter": 41,
+          "hpAfter": 11,
           "shieldAfter": 0
         },
         {
@@ -952,7 +952,7 @@
           "player": "p2",
           "status": "burn",
           "damage": 6,
-          "hpAfter": 51
+          "hpAfter": 11
         },
         {
           "type": "manaRegen",
@@ -1058,7 +1058,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 21,
+          "hpAfter": 0,
           "shieldAfter": 0
         },
         {
@@ -1072,157 +1072,13 @@
           "absorbed": 0,
           "damage": 8,
           "pierced": false,
-          "hpAfter": 13,
-          "shieldAfter": 0
-        },
-        {
-          "type": "statusTick",
-          "phase": "end",
-          "player": "p2",
-          "status": "burn",
-          "damage": 6,
-          "hpAfter": 45
-        },
-        {
-          "type": "statusEnded",
-          "phase": "end",
-          "player": "p2",
-          "status": "burn",
-          "reason": "expired"
-        },
-        {
-          "type": "manaRegen",
-          "phase": "end",
-          "player": "p1",
-          "amount": 3,
-          "penalty": 0,
-          "manaAfter": 5
-        },
-        {
-          "type": "manaRegen",
-          "phase": "end",
-          "player": "p2",
-          "amount": 3,
-          "penalty": 0,
-          "manaAfter": 4
-        },
-        {
-          "type": "favor",
-          "phase": "end",
-          "player": "p2",
-          "change": 1,
-          "reason": "newSpell",
-          "favorAfter": 5
-        }
-      ]
-    },
-    {
-      "turn": 8,
-      "inputs": {
-        "p1": {
-          "action": {
-            "kind": "cast",
-            "slot": "ability1"
-          }
-        },
-        "p2": {
-          "action": {
-            "kind": "cast",
-            "slot": "improvisation"
-          }
-        }
-      },
-      "events": [
-        {
-          "type": "cast",
-          "phase": "reveal",
-          "player": "p1",
-          "slot": "ability1",
-          "spell": {
-            "id": "fireball",
-            "name": "Minge de foc",
-            "form": "projectile",
-            "element": "fire",
-            "effects": [],
-            "visual": {
-              "shape": "lance",
-              "motion": "fastStraight",
-              "impact": "shockwave"
-            },
-            "seed": "ashMage:fireball"
-          },
-          "manaSpent": 2,
-          "manaAfter": 3
-        },
-        {
-          "type": "cast",
-          "phase": "reveal",
-          "player": "p2",
-          "slot": "improvisation",
-          "spell": {
-            "id": "lance-inghetata",
-            "name": "Lance înghețată",
-            "form": "projectile",
-            "element": "frost",
-            "effects": [
-              "pierce"
-            ],
-            "visual": {
-              "shape": "lance",
-              "motion": "fastStraight",
-              "impact": "shockwave"
-            },
-            "seed": "seed-lance-inghetata"
-          },
-          "manaSpent": 3,
-          "manaAfter": 1
-        },
-        {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p1",
-          "target": "p2",
-          "spellId": "slowFlame",
-          "index": 0,
-          "amount": 24,
-          "absorbed": 0,
-          "damage": 24,
-          "pierced": false,
-          "hpAfter": 21,
-          "shieldAfter": 0
-        },
-        {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p1",
-          "target": "p2",
-          "spellId": "fireball",
-          "index": 0,
-          "amount": 20,
-          "absorbed": 0,
-          "damage": 20,
-          "pierced": false,
-          "hpAfter": 1,
-          "shieldAfter": 0
-        },
-        {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p2",
-          "target": "p1",
-          "spellId": "lance-inghetata",
-          "index": 0,
-          "amount": 20,
-          "absorbed": 0,
-          "damage": 20,
-          "pierced": false,
           "hpAfter": 0,
           "shieldAfter": 0
         },
         {
           "type": "favor",
           "phase": "end",
-          "player": "p1",
+          "player": "p2",
           "change": 1,
           "reason": "newSpell",
           "favorAfter": 5

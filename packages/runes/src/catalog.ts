@@ -152,7 +152,7 @@ export type Catalog = z.infer<typeof catalogSchema>;
 
 const RAW_CATALOG = {
   lexiconVersion: 1,
-  balanceVersion: 1,
+  balanceVersion: 2,
   rules: {
     powerBudget: 100,
     powerPerMana: 20,
@@ -171,8 +171,8 @@ const RAW_CATALOG = {
     ],
   },
   classStats: {
-    ashMage: { hp: 100 },
-    frostKnight: { hp: 130 },
+    ashMage: { hp: 70 },
+    frostKnight: { hp: 90 },
   },
   botStats: {
     obsidianGolem: { hp: 150 },

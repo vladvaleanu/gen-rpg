@@ -213,7 +213,7 @@ export function duelSection(duels: readonly DuelOutcome[], config: SimConfig): s
     "",
     onTarget(stats, config)
       ? "**În țintă.**"
-      : `**În afara țintei:** ${targetMisses(stats, config).join("; ")}. Informativ până la PR 3.7.`,
+      : `**În afara țintei:** ${targetMisses(stats, config).join("; ")}. CI-ul se oprește până la o decizie nouă.`,
     "",
     "| Strategii (Mag / Cavaler) | Meciuri | Mag câștigă | Cavalerul câștigă | Egal | Scor Mag | Ture în medie | 5–7 ture | La limita de ture |",
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",

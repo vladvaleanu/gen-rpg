@@ -6,7 +6,7 @@
   },
   "fighters": {
     "p1": {
-      "hp": 24,
+      "hp": 34,
       "mana": 10,
       "favor": 3,
       "favorSources": {
@@ -29,17 +29,17 @@
       }
     },
     "p2": {
-      "hp": 23,
+      "hp": 10,
       "mana": 10,
-      "favor": 5,
+      "favor": 3,
       "favorSources": {
         "improvisation": {
           "count": 1,
           "total": 1
         },
         "newSpell": {
-          "count": 3,
-          "total": 3
+          "count": 1,
+          "total": 1
         },
         "interaction": {
           "count": 1,
@@ -110,7 +110,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 110,
+          "hpAfter": 70,
           "shieldAfter": 0
         },
         {
@@ -130,7 +130,7 @@
           "player": "p2",
           "status": "burn",
           "damage": 6,
-          "hpAfter": 104
+          "hpAfter": 64
         },
         {
           "type": "manaRegen",
@@ -231,7 +231,7 @@
           "absorbed": 0,
           "damage": 8,
           "pierced": false,
-          "hpAfter": 92,
+          "hpAfter": 62,
           "shieldAfter": 0
         },
         {
@@ -340,7 +340,7 @@
           "absorbed": 12,
           "damage": 4,
           "pierced": false,
-          "hpAfter": 100,
+          "hpAfter": 60,
           "shieldAfter": 13
         },
         {
@@ -354,7 +354,7 @@
           "absorbed": 6,
           "damage": 2,
           "pierced": false,
-          "hpAfter": 98,
+          "hpAfter": 58,
           "shieldAfter": 7
         },
         {
@@ -487,7 +487,7 @@
           "absorbed": 0,
           "damage": 8,
           "pierced": false,
-          "hpAfter": 90,
+          "hpAfter": 50,
           "shieldAfter": 0
         },
         {
@@ -501,7 +501,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": true,
-          "hpAfter": 72,
+          "hpAfter": 42,
           "shieldAfter": 25
         },
         {
@@ -593,7 +593,7 @@
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 70,
+          "hpAfter": 30,
           "shieldAfter": 0
         },
         {
@@ -639,8 +639,8 @@
         },
         "p2": {
           "action": {
-            "kind": "cast",
-            "slot": "ability1"
+            "kind": "pass",
+            "timedOut": false
           }
         }
       },
@@ -652,39 +652,10 @@
           "timedOut": false
         },
         {
-          "type": "cast",
+          "type": "pass",
           "phase": "reveal",
           "player": "p2",
-          "slot": "ability1",
-          "spell": {
-            "id": "frostStrike",
-            "name": "Lovitură de gheață",
-            "form": "projectile",
-            "element": "frost",
-            "effects": [],
-            "visual": {
-              "shape": "lance",
-              "motion": "fastStraight",
-              "impact": "shockwave"
-            },
-            "seed": "frostKnight:frostStrike"
-          },
-          "manaSpent": 2,
-          "manaAfter": 8
-        },
-        {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p2",
-          "target": "p1",
-          "spellId": "frostStrike",
-          "index": 0,
-          "amount": 20,
-          "absorbed": 0,
-          "damage": 20,
-          "pierced": false,
-          "hpAfter": 52,
-          "shieldAfter": 0
+          "timedOut": false
         },
         {
           "type": "manaRegen",
@@ -698,17 +669,9 @@
           "type": "manaRegen",
           "phase": "end",
           "player": "p2",
-          "amount": 2,
+          "amount": 0,
           "penalty": 0,
           "manaAfter": 10
-        },
-        {
-          "type": "favor",
-          "phase": "end",
-          "player": "p2",
-          "change": 1,
-          "reason": "newSpell",
-          "favorAfter": 4
         }
       ]
     },
@@ -793,7 +756,7 @@
           "absorbed": 20,
           "damage": 0,
           "pierced": false,
-          "hpAfter": 70,
+          "hpAfter": 30,
           "shieldAfter": 5
         },
         {
@@ -807,7 +770,7 @@
           "absorbed": 0,
           "damage": 8,
           "pierced": false,
-          "hpAfter": 44,
+          "hpAfter": 34,
           "shieldAfter": 0
         },
         {
@@ -833,8 +796,8 @@
       "inputs": {
         "p1": {
           "action": {
-            "kind": "cast",
-            "slot": "grimoire1"
+            "kind": "pass",
+            "timedOut": false
           }
         },
         "p2": {
@@ -846,27 +809,10 @@
       },
       "events": [
         {
-          "type": "cast",
+          "type": "pass",
           "phase": "reveal",
           "player": "p1",
-          "slot": "grimoire1",
-          "spell": {
-            "id": "lance-arzatoare",
-            "name": "Lance arzătoare",
-            "form": "projectile",
-            "element": "fire",
-            "effects": [
-              "burn"
-            ],
-            "visual": {
-              "shape": "lance",
-              "motion": "fastStraight",
-              "impact": "shockwave"
-            },
-            "seed": "seed-lance-arzatoare"
-          },
-          "manaSpent": 3,
-          "manaAfter": 7
+          "timedOut": false
         },
         {
           "type": "pass",
@@ -875,49 +821,16 @@
           "timedOut": true
         },
         {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p1",
-          "target": "p2",
-          "spellId": "lance-arzatoare",
-          "index": 0,
-          "amount": 20,
-          "absorbed": 5,
-          "damage": 15,
-          "pierced": false,
-          "hpAfter": 55,
-          "shieldAfter": 0
-        },
-        {
           "type": "shieldEnded",
-          "phase": "attack",
-          "player": "p2",
-          "reason": "depleted"
-        },
-        {
-          "type": "statusApplied",
-          "phase": "attack",
-          "player": "p2",
-          "by": "p1",
-          "spellId": "lance-arzatoare",
-          "status": "burn",
-          "damagePerTurn": 6,
-          "turnsLeft": 2,
-          "refreshed": false
-        },
-        {
-          "type": "statusTick",
           "phase": "end",
           "player": "p2",
-          "status": "burn",
-          "damage": 6,
-          "hpAfter": 49
+          "reason": "expired"
         },
         {
           "type": "manaRegen",
           "phase": "end",
           "player": "p1",
-          "amount": 3,
+          "amount": 0,
           "penalty": 0,
           "manaAfter": 10
         },
@@ -936,107 +849,82 @@
       "inputs": {
         "p1": {
           "action": {
-            "kind": "pass",
-            "timedOut": false
+            "kind": "cast",
+            "slot": "ability1"
           }
         },
         "p2": {
           "action": {
-            "kind": "cast",
-            "slot": "grimoire1"
+            "kind": "pass",
+            "timedOut": false
           }
         }
       },
       "events": [
         {
-          "type": "pass",
-          "phase": "reveal",
-          "player": "p1",
-          "timedOut": false
-        },
-        {
           "type": "cast",
           "phase": "reveal",
-          "player": "p2",
-          "slot": "grimoire1",
+          "player": "p1",
+          "slot": "ability1",
           "spell": {
-            "id": "colt-de-bruma",
-            "name": "Colț de brumă",
+            "id": "fireball",
+            "name": "Minge de foc",
             "form": "projectile",
-            "element": "frost",
-            "effects": [
-              "slow"
-            ],
+            "element": "fire",
+            "effects": [],
             "visual": {
               "shape": "lance",
               "motion": "fastStraight",
               "impact": "shockwave"
             },
-            "seed": "seed-colt-de-bruma"
+            "seed": "ashMage:fireball"
           },
-          "manaSpent": 3,
-          "manaAfter": 7
+          "manaSpent": 2,
+          "manaAfter": 8
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": false
         },
         {
           "type": "hit",
           "phase": "attack",
-          "attacker": "p2",
-          "target": "p1",
-          "spellId": "colt-de-bruma",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "fireball",
           "index": 0,
           "amount": 20,
           "absorbed": 0,
           "damage": 20,
           "pierced": false,
-          "hpAfter": 24,
+          "hpAfter": 10,
           "shieldAfter": 0
-        },
-        {
-          "type": "slowApplied",
-          "phase": "attack",
-          "player": "p1",
-          "by": "p2",
-          "spellId": "colt-de-bruma",
-          "manaPenalty": 1
-        },
-        {
-          "type": "statusTick",
-          "phase": "end",
-          "player": "p2",
-          "status": "burn",
-          "damage": 6,
-          "hpAfter": 43
-        },
-        {
-          "type": "statusEnded",
-          "phase": "end",
-          "player": "p2",
-          "status": "burn",
-          "reason": "expired"
         },
         {
           "type": "manaRegen",
           "phase": "end",
           "player": "p1",
-          "amount": 0,
-          "penalty": 1,
+          "amount": 2,
+          "penalty": 0,
           "manaAfter": 10
         },
         {
           "type": "manaRegen",
           "phase": "end",
           "player": "p2",
-          "amount": 3,
+          "amount": 0,
           "penalty": 0,
           "manaAfter": 10
         },
         {
           "type": "favor",
           "phase": "end",
-          "player": "p2",
-          "change": 1,
-          "reason": "newSpell",
-          "favorAfter": 5
+          "player": "p1",
+          "change": -1,
+          "reason": "repeat",
+          "favorAfter": 3
         }
       ]
     },
@@ -1092,8 +980,8 @@
       "inputs": {
         "p1": {
           "action": {
-            "kind": "cast",
-            "slot": "ability1"
+            "kind": "pass",
+            "timedOut": false
           }
         },
         "p2": {
@@ -1105,25 +993,10 @@
       },
       "events": [
         {
-          "type": "cast",
+          "type": "pass",
           "phase": "reveal",
           "player": "p1",
-          "slot": "ability1",
-          "spell": {
-            "id": "fireball",
-            "name": "Minge de foc",
-            "form": "projectile",
-            "element": "fire",
-            "effects": [],
-            "visual": {
-              "shape": "lance",
-              "motion": "fastStraight",
-              "impact": "shockwave"
-            },
-            "seed": "ashMage:fireball"
-          },
-          "manaSpent": 2,
-          "manaAfter": 8
+          "timedOut": false
         },
         {
           "type": "pass",
@@ -1132,24 +1005,10 @@
           "timedOut": false
         },
         {
-          "type": "hit",
-          "phase": "attack",
-          "attacker": "p1",
-          "target": "p2",
-          "spellId": "fireball",
-          "index": 0,
-          "amount": 20,
-          "absorbed": 0,
-          "damage": 20,
-          "pierced": false,
-          "hpAfter": 23,
-          "shieldAfter": 0
-        },
-        {
           "type": "manaRegen",
           "phase": "end",
           "player": "p1",
-          "amount": 2,
+          "amount": 0,
           "penalty": 0,
           "manaAfter": 10
         },
@@ -1160,14 +1019,6 @@
           "amount": 0,
           "penalty": 0,
           "manaAfter": 10
-        },
-        {
-          "type": "favor",
-          "phase": "end",
-          "player": "p1",
-          "change": -1,
-          "reason": "repeat",
-          "favorAfter": 3
         }
       ]
     },

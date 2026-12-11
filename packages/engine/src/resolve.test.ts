@@ -569,15 +569,21 @@ describe("the end of the match", () => {
 
   it("after the last turn, the higher share of HP wins; an equal share is a draw", () => {
     const last = { ...start(), turn: rules.turnLimit };
-    const knightAhead = withFighter(withFighter(last, "p1", { hp: 50 }), "p2", { hp: 70 });
+    const knightAhead = withFighter(withFighter(last, "p1", { hp: mageHp / 2 }), "p2", {
+      hp: knightHp / 2 + 1,
+    });
     expect(play(knightAhead, "pass", "pass").state.result).toEqual({
       winner: "p2",
       reason: "turnLimit",
       turn: rules.turnLimit,
     });
-    const mageAhead = withFighter(withFighter(last, "p1", { hp: 60 }), "p2", { hp: 70 });
+    const mageAhead = withFighter(withFighter(last, "p1", { hp: mageHp / 2 + 1 }), "p2", {
+      hp: knightHp / 2,
+    });
     expect(play(mageAhead, "pass", "pass").state.result?.winner).toBe("p1");
-    const even = withFighter(withFighter(last, "p1", { hp: 50 }), "p2", { hp: 65 });
+    const even = withFighter(withFighter(last, "p1", { hp: mageHp / 2 }), "p2", {
+      hp: knightHp / 2,
+    });
     expect(play(even, "pass", "pass").state.result?.winner).toBeNull();
   });
 
