@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@arena/balance-sim": "workspace:*",
-    "@arena/runes": "workspace:*"
+    "@arena/runes": "workspace:*",
+    "@arena/engine": "workspace:*"
   }
 }
