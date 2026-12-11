@@ -103,6 +103,12 @@ describe("DESIGN.md › Resurse", () => {
     );
   });
 
+  it("matches the crowd's favor", () => {
+    expect(value("Favoarea publicului")).toBe(
+      `0–${catalog.rules.maxFavor}, ±${catalog.rules.favorStep} pe eveniment, −${catalog.rules.favorStep} la a ${catalog.rules.favorRepeatCast}-a aruncare a aceleiași vrăji (doar cosmetică)`,
+    );
+  });
+
   it("matches the class HP", () => {
     for (const id of CLASS_IDS) {
       expect(value(`HP ${CLASSES[id].label}`)).toBe(`${classHp(id)}`);
