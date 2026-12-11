@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 9 (12 dec 2026):** evenimentele turei, starea meciului și meciul reluabil (etapa 3, PR 3.1; vezi `docs/decisions/0007-meci-reluabil.md`).
 - **Revizia 8 (11 dec 2026):** stilul recuzitei, ales din explorările vizuale rev3: nivelul ilustrat, mărimea din luptă, primul set de zece obiecte, rotația elementului, miniatura din cardul vrăjii.
 - **Revizia 7 (11 dec 2026):** animațiile (GSAP, personaje din piese animate din cod, particule și filtre PixiJS) și Discordul ca țintă după prototip (vezi `docs/decisions/0006-animatii-discord.md`).
 - **Revizia 6 (11 dec 2026):** recuzita: obiectele descrise de jucător se văd pe ecran, din biblioteca desenată sau aduse pe loc contra credite; creditele și panoul de admin intră în prototip (vezi `docs/decisions/0005-recuzita.md`).
@@ -117,6 +118,36 @@ Arena are public. Publicul nu schimbă rezultatul luptei: răsplătește creativ
 - **Tribunele** arată ca varianta „Treptele cercului” din explorări și sunt construite ca „Zidul de umbre”: un rând de tribună e o singură siluetă repetată, deci o singură textură. Lumina vine doar din magia duelului.
 - **Reacția publicului** urmează schimbarea favoarei din tura respectivă: 0 = liniște, −1 = murmur, +1 = ovație, +2 sau atingerea lui 5 / 5 = publicul se ridică. Sub `prefers-reduced-motion` rămân doar sunetul și textul.
 - **Salutul de final,** fără violență: învingătorul salută tribunele; cel învins răspunde în picioare, cu mâna sau cu sabia la piept. Referința: `docs/design-archive/explorations/rev2-2026-12-11/`.
+
+### Evenimentele turei
+
+Motorul întoarce, pentru fiecare tură, starea nouă și lista ordonată a evenimentelor. Serverul le trimite în `turn.resolved`; clientul le animă exact în ordinea primită, fără să calculeze nimic, iar crainicul și HUD-ul le citesc. Tipurile stau în `packages/engine/src/events.ts`.
+
+| Eveniment | Fază | Ce spune |
+| --- | --- | --- |
+| `cast` | dezvăluire | vraja aleasă: jucătorul, slotul, numele, runele și aspectul; mana plătită și cea rămasă |
+| `pass` | dezvăluire | jucătorul trece; dacă a expirat timpul |
+| `shieldApplied` | apărare | scut pe cel care aruncă: valoarea după regula „rămâne cel mai mare”, dacă e de gheață, câte ture mai ține |
+| `dodgeReady` | apărare | Eschiva e pregătită pentru tura asta |
+| `pulsePending` | atac | un Puls aruncat acum: așteaptă pe cel care l-a aruncat și lovește tura următoare |
+| `dodged` | atac | Eschiva anulează loviturile primei vrăji care ajunge la jucător |
+| `hit` | atac | o lovitură directă: valoarea, cât a absorbit scutul, cât a ajuns la HP, dacă a străpuns, HP-ul și scutul rămase |
+| `statusApplied` | atac | Arsură sau Bazin aplicat ori reîmprospătat: damage pe tură, ture rămase |
+| `slowApplied` | atac | Încetinire: câtă mană pierde ținta la următoarea regenerare |
+| `shieldEnded` | atac, final | scutul dispare: spart de Explozie înainte de impact, consumat sau expirat |
+| `statusTick` | final | Arsura sau Bazinul lovește: damage-ul și HP-ul rămas |
+| `statusEnded` | apărare, final | Arsura sau Bazinul se termină: stinsă de un scut de gheață sau expirată |
+| `manaRegen` | final | mana câștigată, după Încetinire și maxim; mana rămasă |
+| `favor` | final | jucătorul, schimbarea, motivul (`improvisation`, `newSpell`, `interaction`, `repeat`) și favoarea după limitele 0–5 |
+| `matchEnded` | atac, final | învingătorul sau egal, și motivul (`knockout`, `turnLimit`) |
+
+- **Faza „dezvăluire”** e începutul rezolvării: alegerile ascunse devin publice, iar mana se plătește. Urmează cele trei faze din „Tura”.
+- **Starea meciului** stă completă în motor:
+  - pentru fiecare luptător: HP, mană, scutul (valoare, de gheață, ture rămase), Arsura și Bazinul, Încetinirea în așteptare, Pulsul în așteptare, cele 7 sloturi cu reîncărcările lor, câte aruncări are fiecare vrajă, favoarea și sursele ei;
+  - tura și rezultatul.
+
+  Serverul alege din ea ce vede fiecare client (vezi „Multiplayer”).
+- **Un meci se poate relua.** Pornirea (seed-ul, clasele, vrăjile din Grimoar) plus intrările fiecărei ture (slotul ales sau pas, improvizația nouă) dau mereu aceleași evenimente. Pe asta se sprijină testele „golden”, duelurile simulate și reconectarea.
 
 ## Catalogul de rune
 
@@ -547,10 +578,10 @@ O cameră Colyseus = un meci. Serverul rulează o mașină de stări simplă și
 | client → server | `prepare` | cele 3 vrăji alese din Grimoar |
 | client → server | `incant.preview` | text (descifrare anticipată, nu consumă) |
 | client → server | `incant.commit` | text (consumă improvizația turei) |
-| client → server | `choose` | slotul ales sau `pass` |
+| client → server | `choose` | slotul ales sau `pass`; trecerea automată, la expirarea timpului, o decide doar serverul |
 | server → client | `incant.result` | vraja (rune cu fragmentele lor, efecte tăiate, nume, straturi vizuale, cost) sau eșecul cu categoria lui, doar pentru autor |
 | server → ambii | `opponent.status` | `idle` / `channeling` / `ready` |
-| server → ambii | `turn.resolved` | lista ordonată de evenimente (scut aplicat, lovitură, damage, stare, regenerare, favoare) |
+| server → ambii | `turn.resolved` | tura și lista ordonată de evenimente (vezi „Evenimentele turei”) |
 | server → ambii | `match.finished` | rezultat, statistici, favoarea finală cu evenimentele pe surse, improvizațiile fiecăruia (doar ale lui) |
 
 ### Reguli

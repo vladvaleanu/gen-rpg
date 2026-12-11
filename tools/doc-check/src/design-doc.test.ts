@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { enumerateSpells } from "@arena/balance-sim";
+import { EVENT_PHASES, EVENT_TYPES, type Phase } from "@arena/engine";
 import {
   allowedVisuals,
   CLASS_IDS,
@@ -356,5 +357,28 @@ describe("DESIGN.md › Culori", () => {
       Object.entries(colors).map(([token, hex]) => [token, hex.toUpperCase()]),
     );
     expect(fromDoc).toEqual(fromCode);
+  });
+});
+
+describe("DESIGN.md › Evenimentele turei", () => {
+  const PHASE_BY_LABEL: Record<string, Phase> = {
+    dezvăluire: "reveal",
+    apărare: "defense",
+    atac: "attack",
+    final: "end",
+  };
+
+  it("lists every engine event once, in order, with its phases", () => {
+    const rows = tableIn(DOC, "Evenimentele turei").rows;
+    expect(rows.map(([event = ""]) => event.replaceAll("`", ""))).toEqual(EVENT_TYPES);
+    for (const [event = "", phases = ""] of rows) {
+      const type = event.replaceAll("`", "") as keyof typeof EVENT_PHASES;
+      const fromDoc = phases.split(",").map((label) => {
+        const phase = PHASE_BY_LABEL[label.trim()];
+        if (!phase) throw new Error(`unknown phase in the document: ${label}`);
+        return phase;
+      });
+      expect(fromDoc, type).toEqual([...EVENT_PHASES[type]]);
+    }
   });
 });

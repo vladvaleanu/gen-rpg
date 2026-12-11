@@ -44,7 +44,7 @@
   },
   "overrides": [
     {
-      "includes": ["packages/runes/**", "packages/engine/**"],
+      "includes": ["packages/runes/**", "packages/engine/**", "packages/protocol/**"],
       "linter": {
         "rules": {
           "style": {
@@ -54,11 +54,11 @@
                 "patterns": [
                   {
                     "group": ["node:*", "fs", "path", "http", "https", "net", "child_process"],
-                    "message": "runes and engine are pure: no I/O and no Node APIs."
+                    "message": "runes, engine and protocol are pure: no I/O and no Node APIs."
                   },
                   {
                     "group": ["@arena/server", "@arena/client", "**/apps/**"],
-                    "message": "runes and engine must not import from apps/."
+                    "message": "runes, engine and protocol must not import from apps/."
                   }
                 ]
               }
