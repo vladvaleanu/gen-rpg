@@ -58,7 +58,9 @@ describe("scanArchive", () => {
     const zones = await scanArchive(ARCHIVE);
     expect(zones.map((z) => z.id)).toEqual(ZONES.map((z) => z.id));
     const mockups = zones.find((z) => z.id === "mockups");
-    expect(mockups?.revisions[0]?.folder).toMatch(/^rev2-/);
+    const numbers = (mockups?.revisions ?? []).map((r) => Number(/^rev(\d+)-/.exec(r.folder)?.[1]));
+    expect(numbers.length).toBeGreaterThan(1);
+    expect(numbers).toEqual([...numbers].sort((a, b) => b - a));
     expect(mockups?.revisions[0]?.captures.length).toBeGreaterThan(0);
   });
 
