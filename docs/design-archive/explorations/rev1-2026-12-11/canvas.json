@@ -1,0 +1,413 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T20:22:57Z"
+ },
+ "title": "Arena de Cenușă — explorări vizuale",
+ "launch": {
+  "view": "canvas",
+  "page": "personaje"
+ },
+ "pages": [
+  {
+   "id": "personaje",
+   "name": "1. Personaje"
+  },
+  {
+   "id": "creaturi",
+   "name": "2. Creaturi"
+  },
+  {
+   "id": "efecte",
+   "name": "3. Efecte"
+  },
+  {
+   "id": "animatii",
+   "name": "4. Animații"
+  },
+  {
+   "id": "atacuri",
+   "name": "5. Atacuri"
+  },
+  {
+   "id": "obiecte",
+   "name": "6. Obiecte și rune"
+  },
+  {
+   "id": "arena",
+   "name": "7. Arena"
+  },
+  {
+   "id": "directii",
+   "name": "8. Direcții"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Personaje · A · Geometric plat",
+   "page": "personaje"
+  },
+  "Personaje-B.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Personaje · B · Linie gravată",
+   "page": "personaje"
+  },
+  "Personaje-C.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Personaje · C · Siluetă și lumină",
+   "page": "personaje"
+  },
+  "Creaturi-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Creaturi · A · Geometric plat",
+   "page": "creaturi"
+  },
+  "Creaturi-B.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Creaturi · B · Linie gravată",
+   "page": "creaturi"
+  },
+  "Creaturi-C.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Creaturi · C · Siluetă și lumină",
+   "page": "creaturi"
+  },
+  "Efecte-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Efecte · forme și impacturi · A · Geometric plat",
+   "page": "efecte"
+  },
+  "Efecte-B.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Efecte · forme și impacturi · B · Linie gravată",
+   "page": "efecte"
+  },
+  "Efecte-C.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Efecte · forme și impacturi · C · Siluetă și lumină",
+   "page": "efecte"
+  },
+  "Stari-A.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "Efecte · stări · A · Geometric plat",
+   "page": "efecte"
+  },
+  "Stari-B.dc.html": {
+   "x": 1520,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "Efecte · stări · B · Linie gravată",
+   "page": "efecte"
+  },
+  "Stari-C.dc.html": {
+   "x": 3040,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "Efecte · stări · C · Siluetă și lumină",
+   "page": "efecte"
+  },
+  "Animatii-ritm.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Animații · ritmul unei vrăji",
+   "page": "animatii"
+  },
+  "Animatii-ritual.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Animații · ritualul incantației",
+   "page": "animatii"
+  },
+  "Bucla-A.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Buclă vie · A · Minge de foc",
+   "page": "animatii"
+  },
+  "Bucla-B.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Buclă vie · B · Canalizarea și runele",
+   "page": "animatii"
+  },
+  "Bucla-C.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Buclă vie · C · Lovitură de gheață",
+   "page": "animatii"
+  },
+  "Atacuri-mag.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Atacuri · abilitățile Magului",
+   "page": "atacuri"
+  },
+  "Atacuri-cavaler.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Atacuri · abilitățile Cavalerului",
+   "page": "atacuri"
+  },
+  "Atacuri-exemple.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Atacuri · exemplele din document",
+   "page": "atacuri"
+  },
+  "Atacuri-pizza.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Atacuri · pizza în flăcări",
+   "page": "atacuri"
+  },
+  "Atacuri-directii.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Atacuri · aceeași vrajă în trei direcții",
+   "page": "atacuri"
+  },
+  "Obiecte-rune.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Obiecte · cele 14 rune",
+   "page": "obiecte"
+  },
+  "Obiecte-stari.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Obiecte · iconițele stărilor",
+   "page": "obiecte"
+  },
+  "Obiecte-grimoar.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Obiecte · grimoarul și ornamentele",
+   "page": "obiecte"
+  },
+  "Obiecte-arme.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Obiecte · toiag, sabie, manechin",
+   "page": "obiecte"
+  },
+  "Arena-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Arena · A · Cercul de piatră",
+   "page": "arena"
+  },
+  "Arena-B.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Arena · B · Ruinele",
+   "page": "arena"
+  },
+  "Arena-C.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Arena · C · Platoul de cenușă",
+   "page": "arena"
+  },
+  "Directii-comparatie.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Direcții · comparație",
+   "page": "directii"
+  },
+  "Directii-recomandare.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Direcții · recomandare",
+   "page": "directii"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Personaje-B.dc.html",
+  "Personaje-C.dc.html",
+  "Creaturi-A.dc.html",
+  "Creaturi-B.dc.html",
+  "Creaturi-C.dc.html",
+  "Efecte-A.dc.html",
+  "Efecte-B.dc.html",
+  "Efecte-C.dc.html",
+  "Stari-A.dc.html",
+  "Stari-B.dc.html",
+  "Stari-C.dc.html",
+  "Animatii-ritm.dc.html",
+  "Animatii-ritual.dc.html",
+  "Bucla-A.dc.html",
+  "Bucla-B.dc.html",
+  "Bucla-C.dc.html",
+  "Atacuri-mag.dc.html",
+  "Atacuri-cavaler.dc.html",
+  "Atacuri-exemple.dc.html",
+  "Atacuri-pizza.dc.html",
+  "Atacuri-directii.dc.html",
+  "Obiecte-rune.dc.html",
+  "Obiecte-stari.dc.html",
+  "Obiecte-grimoar.dc.html",
+  "Obiecte-arme.dc.html",
+  "Arena-A.dc.html",
+  "Arena-B.dc.html",
+  "Arena-C.dc.html",
+  "Directii-comparatie.dc.html",
+  "Directii-recomandare.dc.html"
+ ],
+ "notes": {
+  "t-personaje": {
+   "x": 0,
+   "y": -300,
+   "text": "1. Personaje",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "personaje"
+  },
+  "t-creaturi": {
+   "x": 0,
+   "y": -300,
+   "text": "2. Creaturi",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "creaturi"
+  },
+  "t-efecte": {
+   "x": 0,
+   "y": -300,
+   "text": "3. Efecte",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "efecte"
+  },
+  "t-animatii": {
+   "x": 0,
+   "y": -300,
+   "text": "4. Animații",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "animatii"
+  },
+  "t-atacuri": {
+   "x": 0,
+   "y": -300,
+   "text": "5. Atacuri",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "atacuri"
+  },
+  "t-obiecte": {
+   "x": 0,
+   "y": -300,
+   "text": "6. Obiecte și rune",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "obiecte"
+  },
+  "t-arena": {
+   "x": 0,
+   "y": -300,
+   "text": "7. Arena",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "arena"
+  },
+  "t-directii": {
+   "x": 0,
+   "y": -300,
+   "text": "8. Direcții",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "directii"
+  },
+  "citeste": {
+   "x": 4560,
+   "y": 0,
+   "w": 440,
+   "size": "m",
+   "fill": "gray",
+   "page": "personaje",
+   "text": "Cum citești canvasul: fiecare pagină arată același subiect în trei direcții, A · Geometric plat, B · Linie gravată, C · Siluetă și lumină. Mecanica, cifrele și timpii vin din DESIGN.md și sunt aceiași peste tot; se schimbă doar desenul. Comparația, recomandarea și întrebările sunt pe pagina 8, Direcții."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Arena de Cenușă — design system",
+   "namespace": "arena-de-cenusa",
+   "artifact": "https://claude.ai/artifact/MpsRM9v9ArLbkoKAtK9GPa",
+   "version": "1797019243-bda2",
+   "copiedAt": "2026-12-11T20:24:04Z"
+  }
+ ]
+}
