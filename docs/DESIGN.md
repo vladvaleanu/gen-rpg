@@ -510,7 +510,7 @@ Nouă etape, fiecare cu un criteriu clar de „gata”. Ordinea pune întâi reg
 9. **Finisare și publicare.** Sunet, `prefers-reduced-motion`, domeniu propriu pe Railway.
    - Gata când: un link trimis unui prieten pornește un meci.
 
-**Mod de lucru cu Claude Code:** o etapă pe sesiune sau două; la final, testele trec, documentul e actualizat dacă s-a decis ceva nou, iar commit-ul descrie etapa.
+**Mod de lucru cu Claude Code:** o etapă pe sesiune sau două, pe o ramură proprie; la final, testele trec, documentul e actualizat dacă s-a decis ceva nou, iar PR-ul descrie etapa și are un mediu de preview pe Railway. Vlad face merge în `main` (vezi `docs/decisions/0004-dev-flow.md`).
 
 ## După prototip
 

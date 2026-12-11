@@ -21,10 +21,10 @@ complet serverul de acasă.
 
 ## Consecințe
 
-- Proiectul există, dar nu are încă niciun serviciu: până la etapa 5 nu e nimic de rulat.
-- La etapa 5: serviciul de server, legat de GitHub, cu comanda de build și de start, cu volumul
-  pentru SQLite și cu variabilele de mediu. Tot atunci se alege între un Dockerfile și
-  detectarea automată a Railway.
+- Serviciul `server` e legat de GitHub de la decizia 0004, cu un schelet care răspunde doar
+  la `/health`. Configurația stă în `railway.json` (Railpack).
+- La etapa 5: serverul Colyseus înlocuiește scheletul și se adaugă volumul pentru SQLite și
+  variabilele de mediu. Tot atunci se decide dacă rămâne Railpack sau se trece la un Dockerfile.
 - Clientul (Vite) va fi servit de același server sau ca serviciu separat; se decide la etapa 6.
 - Railway dă HTTPS și WebSocket, deci nu mai e nevoie de reverse proxy.
 - La etapa 9 se adaugă domeniul propriu.
