@@ -1,0 +1,16 @@
+{
+  "name": "@arena/doc-check",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@arena/balance-sim": "workspace:*",
+    "@arena/runes": "workspace:*"
+  }
+}

@@ -36,8 +36,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test
-        run: pnpm test
+      # Tests, the DESIGN.md consistency checks and the coverage thresholds of runes and engine.
+      - name: Test with coverage
+        run: pnpm test:coverage
 
       - name: Balance report is up to date
         run: |

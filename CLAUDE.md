@@ -12,8 +12,9 @@ Deciziile noi de design se trec în document; cele de arhitectură, în `docs/de
 
 ```
 pnpm install      # dependențe
-pnpm dev          # pornește ce are script de dev (server, client, când există)
-pnpm test         # Vitest, toate pachetele
+pnpm dev          # pornește ce are script de dev (acum: serverul, pe portul 2567)
+pnpm test         # Vitest, toate pachetele, inclusiv verificarea docs/DESIGN.md
+pnpm test:coverage  # la fel, cu pragurile de acoperire pentru runes și engine (în CI)
 pnpm lint         # Biome: lint + verificare format
 pnpm format       # Biome: repară formatul și importurile
 pnpm typecheck    # tsc în fiecare pachet
@@ -52,10 +53,15 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 
 - Cod: GitHub `vladvaleanu/gen-rpg`, ramura `main`.
 - CI: `.github/workflows/ci.yml`, la fiecare push pe `main` și la fiecare PR: lint, typecheck,
-  teste și verificarea că `tools/balance-sim/report.md` e la zi (după o schimbare în catalog,
-  rulează `pnpm sim` și fă commit la raport).
-- Producție: Railway, proiectul `gen-rpg`, mediul `production`. Deploy automat din `main`
-  după ce serviciul de server e legat de GitHub (etapa 5). Vezi `docs/decisions/0003-railway.md`.
+  teste cu acoperire (inclusiv `tools/doc-check`, care compară `docs/DESIGN.md` cu catalogul) și
+  verificarea că `tools/balance-sim/report.md` e la zi (după o schimbare în catalog, rulează
+  `pnpm sim` și fă commit la raport).
+- Producție: Railway, proiectul `gen-rpg`, serviciul `server`, deploy automat din `main`.
+  Configurația e cod, în `.railway/railway.ts` (Railpack, Node din `.nvmrc`, health check pe
+  `/health`, „Wait for CI”); se aplică cu `railway config plan`, apoi `railway config apply`.
+  Schimbările doar în documente nu declanșează deploy. Vezi deciziile 0003 și 0004.
+- Secrete: `.env.example` arată variabilele; valorile reale stau în `.env` (fără commit) și în
+  variabilele Railway.
 
 ## Anti-slop
 
@@ -81,9 +87,13 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 ## Mod de lucru
 
 - O etapă din planul de dezvoltare (`docs/DESIGN.md`) pe rând; nu începe următoarea fără acord.
-- Înainte de commit: `pnpm test`, `pnpm lint` și `pnpm typecheck` trec.
-- Un commit pe etapă, cu mesaj care descrie etapa.
+- Nimic nu intră direct în `main`: lucrul se face pe o ramură (`etapa-3-motor`, `chore/...`), apoi un
+  PR cu șablonul din `.github/`. `main` cere CI verde; Vlad face merge (squash).
+- Fiecare PR are un mediu de preview pe Railway, cu link propriu, când PR environments sunt active.
+- Înainte de push: `pnpm test`, `pnpm lint` și `pnpm typecheck` trec.
+- O etapă = un PR, cu descrierea etapei.
 - Valorile din catalog nu se schimbă fără acordul lui Vlad. Dacă simulatorul arată
   dezechilibre, propune ajustări concrete și așteaptă confirmarea.
 - O decizie nouă de arhitectură = un fișier scurt în `docs/decisions/` (NNNN-titlu.md).
-- Testele acoperă complet `runes` și `engine`; fiecare rună are cel puțin un test.
+- Testele acoperă complet `runes` și `engine` (praguri în `vitest.config.ts`); fiecare rună are
+  cel puțin un test. O schimbare în `docs/DESIGN.md` sau în catalog se face în ambele locuri.
