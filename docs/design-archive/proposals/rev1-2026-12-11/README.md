@@ -21,10 +21,10 @@ Identitatea rămâne a noastră: arena de cenușă, noaptea, piatra, lumina doar
 | Nr. | Propunerea | Unde se vede | Stare |
 | --- | --- | --- | --- |
 | 1 | Favoarea publicului: 5 trepte pe jucător; crește la improvizații, vrăji noi în meci și interacțiuni foc–gheață, scade la repetări; răsplată întâi cosmetică | `Main`, `Rezultat-salut` | adoptată, doar cosmetică în prototip |
-| 2 | Publicul în tribune, luminat doar de magia duelului | `Main`, `Rezultat-salut` | de hotărât după explorări |
+| 2 | Publicul în tribune, luminat doar de magia duelului | `Main`, `Rezultat-salut` | adoptată, în forma din explorări rev2 |
 | 3 | Animație cut-out: personaje din piese ierarhice, cu pivoturi | `Personaj-cutout` | adoptată |
 | 4 | Crainicul arenei: replici scurte, scrise de mână, din șabloane, în jurnalul turei | `Main` | adoptată |
-| 5 | Salutul de final, fără violență | `Rezultat-salut` | de hotărât după explorări |
+| 5 | Salutul de final, fără violență | `Rezultat-salut` | adoptată, în forma din explorări rev2 |
 | 6 | Modul local pentru doi jucători, cu predarea tastaturii | `Mod-local` | adoptată |
 | 7 | Distanța în arenă (aproape / departe) | `Distanta` | experiment, de testat în terenul de joc |
 

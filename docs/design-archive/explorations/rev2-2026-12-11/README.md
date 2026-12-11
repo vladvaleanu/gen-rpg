@@ -5,8 +5,8 @@
 - **Versiunea artefactului la arhivare:** `1797023343-8c9a`
 - **Data:** 2026-12-11
 - **Issue:** #41 (milestone E)
-- **Stare:** în lucru
-- **Direcția aleasă:** —
+- **Stare:** aprobată de Vlad (PR #50, 11 dec 2026)
+- **Direcția aleasă:** tribunele cu aspectul „Treptele cercului”, construite ca „Zidul de umbre”; reacția publicului din schimbarea favoarei; salutul „Spre tribune”, cu răspunsul celui învins în picioare; Cavalerul din 10 piese (Vlad, 11 dec 2026; în `docs/DESIGN.md`, „Publicul arenei”)
 
 Fișierele de aici sunt cele ale artefactului, exportate cu `read_file`, byte cu byte: 41 de panouri
 (`*.dc.html`), `canvas.json` și copia tokenurilor design system-ului (`ds/arena-de-cenusa/tokens.json`, din

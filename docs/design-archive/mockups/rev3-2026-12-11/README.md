@@ -9,7 +9,7 @@
   `TurnLogEntry` în varianta „crainic”, `TextField`
 - **Pornește de la:** [rev2](../rev2-2026-12-11/), aprobată (PR #42)
 - **Specificațiile:** [`docs/screens/`](../../../screens/), plus `11-mod-local.md`
-- **Stare:** în lucru (publicată pentru discuție)
+- **Stare:** aprobată de Vlad (PR #48, 11 dec 2026)
 
 ## Pagini
 

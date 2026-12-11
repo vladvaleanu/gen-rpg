@@ -3,7 +3,7 @@
 - **Artefact:** [„Arena de Cenușă — design system”](https://claude.ai/artifact/MpsRM9v9ArLbkoKAtK9GPa), slug
   `a8a5cd7c-d032-4984-8e16-3cdfd33826b9`, tipul Design System
 - **Versiunea artefactului la arhivare:** `1797023203-4ce5`
-- **Stare:** în lucru (prezentată lui Vlad în PR-ul „Parte din #19”)
+- **Stare:** aprobată de Vlad (PR #49, 11 dec 2026)
 - **Pornește de la:** deciziile din 11 decembrie, în `docs/DESIGN.md` revizia 4 (PR #46): direcția vizuală,
   publicul arenei, `border-strong` `#6F5D99`, chip-urile de 6 px, butonul principal plin cu text `bg`
 - **Capturi:** `captures/`, câte una pe componentă, coperta și ilustrațiile paginii „Direcția vizuală”

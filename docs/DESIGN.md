@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 5 (11 dec 2026):** publicul arenei complet (tribunele, reacțiile, salutul de final, favoarea în protocol), regulile crainicului, modul local, Cavalerul din 10 piese.
 - **Revizia 4 (11 dec 2026):** direcția vizuală (A, geometric plat, cu lumina lui C și cerneala lui B), publicul arenei (favoarea și crainicul), animația cut-out, modul local, `border-strong` mai deschis, confirmarea finală a turei.
 - **Revizia 3 (11 dec 2026):** găzduirea trece de pe serverul de acasă pe Railway (vezi `docs/decisions/0003-railway.md`).
 - **Revizia 2 (11 dec 2026):** catalog reechilibrat (mană = putere ÷ 20), interpretare ancorată în textul jucătorului, reguli de rezolvare complete, validare, categorii de respingere, reguli de nume pentru română și reguli pentru obiectele din afara lumii.
@@ -105,9 +106,12 @@ Arena are public. Publicul nu schimbă rezultatul luptei: răsplătește creativ
 - **Crește cu 1** când arunci o improvizație, când arunci prima oară în meci o vrajă (abilitate sau vrajă din Grimoar) și când vraja ta declanșează o interacțiune între elemente (gheața stinge focul, focul sparge gheața). Aceeași vrajă poate aduce mai multe puncte în aceeași tură.
 - **Scade cu 1** când arunci a treia oară în meci aceeași vrajă. Pas nu schimbă favoarea.
 - **În prototip, răsplata e doar cosmetică:** reacția publicului după tură, ovațiile, titlul „Favoritul mulțimii” pe ecranul de rezultat la 5 / 5. Un bonus de mecanică intră doar dacă îl confirmă duelurile simulate și Vlad.
-- **E deterministă:** motorul calculează favoarea și o trimite în evenimentele turei; clientul doar o arată.
-- **Crainicul arenei** citește jurnalul turei: o replică scurtă, scrisă de mână, din șabloane pe tip de eveniment, la persoana a treia, fără exclamații („Cavalerul ridică un zid de brumă. Scutul ține 25.”). Cifrele exacte rămân lângă replică.
-- **Cum arată publicul** (tribunele) și **salutul de final** se hotărăsc după următoarea revizie a explorărilor vizuale.
+- **E deterministă:** motorul calculează favoarea și o trimite în evenimentele turei (`favor`: jucătorul, schimbarea, motivul: `improvisation`, `newSpell`, `interaction`, `repeat`); clientul doar o arată. Starea publică ține favoarea fiecărui jucător, ca să se vadă și după reconectare.
+- **Rezultatul** arată favoarea finală și, pe surse, câte evenimente au fost și cât au adus. Suma poate trece de 5, pentru că favoarea se oprește la 0 și la 5 la fiecare pas.
+- **Crainicul arenei** citește jurnalul turei: o replică scurtă, scrisă de mână, din șabloane pe tip de eveniment, la persoana a treia, fără exclamații. Îi numește pe luptători după clasă („Magul”, „Cavalerul”) și scrie numele vrăjii ca nume propriu, fără articol, ca acordul să iasă mereu corect („Cavalerul ridică Zid de brumă. Scutul ține 25.”). Cifrele exacte rămân lângă replică.
+- **Tribunele** arată ca varianta „Treptele cercului” din explorări și sunt construite ca „Zidul de umbre”: un rând de tribună e o singură siluetă repetată, deci o singură textură. Lumina vine doar din magia duelului.
+- **Reacția publicului** urmează schimbarea favoarei din tura respectivă: 0 = liniște, −1 = murmur, +1 = ovație, +2 sau atingerea lui 5 / 5 = publicul se ridică. Sub `prefers-reduced-motion` rămân doar sunetul și textul.
+- **Salutul de final,** fără violență: învingătorul salută tribunele; cel învins răspunde în picioare, cu mâna sau cu sabia la piept. Referința: `docs/design-archive/explorations/rev2-2026-12-11/`.
 
 ## Catalogul de rune
 
@@ -350,6 +354,16 @@ Fiecare ecran are o specificație în `docs/screens/` (componente, stări, date,
 - Indicator în placă de nume a adversarului: „canalizează” și „a ales”.
 - Exemple clickabile sub câmpul de text, prima dată: „Lance de foc care explodează”, „Scut de cenușă care arde atacatorul”.
 
+### Modul local
+
+Doi jucători pe același calculator, pentru terenul de joc și playtesturi.
+
+- **Întâi în terenul de joc** (etapa 3), cu `MockInterpreter`; în client vine ca PR separat, în etapa 8.
+- **Predarea turei:** după ce primul jucător alege, un ecran acoperă tot și îl cheamă pe al doilea. Space e ignorat 600 ms pe ecranul de predare, ca o apăsare grăbită să nu sară peste el.
+- **Timpul:** fiecare jucător are cele 30 s ale lui, pornite la „Sunt gata”.
+- **Grimoarul:** al doilea jucător are doar vrăjile de start.
+- **Specificația:** `docs/screens/11-mod-local.md`.
+
 ### Principii UX
 
 - **Tooltip pe orice rună și stare**, cu valoarea exactă și durata.
@@ -369,7 +383,7 @@ Aleasă din explorările vizuale (`docs/design-archive/explorations/rev1-2026-12
 - **Baza: A, geometric plat.** Plăci geometrice în trei tonuri, siluete clare, lumină doar în punctele magice: continuarea ecranului de luptă.
 - **Lumina din C, doar în momentele de magie:** conturul aprins al personajului care aruncă sau e lovit, pata de lumină care merge cu vraja.
 - **Cerneala din B, doar în Grimoar, în cercul de rune și la runele mari:** contur și hașură, ca într-un grimoar.
-- **Personajele au animație cut-out:** din piese vectoriale ierarhice, cu pivoturi (glugă și cap, trunchi, braț, armă), mutate și rotite, nu desenate cadru cu cadru. Echipamentul cosmetic de după prototip înlocuiește piese.
+- **Personajele au animație cut-out:** din piese vectoriale ierarhice, cu pivoturi (glugă și cap, trunchi, braț, armă), mutate și rotite, nu desenate cadru cu cadru. Echipamentul cosmetic de după prototip înlocuiește piese. Magul are 4 piese, Cavalerul 10 (explorările vizuale, revizia 2).
 - **Iconițele finale** (rune și stări) se desenează în direcția A, ca fișiere SVG, la etapele 6–7.
 
 ### Culori
@@ -406,7 +420,7 @@ Aleasă din explorările vizuale (`docs/design-archive/explorations/rev1-2026-12
 
 ### Ton
 
-Scurt, direct, în limbaj de joc, la persoana a doua. „Ai nevoie de 4 mană”, nu „Mană insuficientă pentru această acțiune”. Fără exclamații, fără emoji.
+Scurt, direct, în limbaj de joc, la persoana a doua. „Ai nevoie de 4 mană”, nu „Mană insuficientă pentru această acțiune”. Cuvintele tehnice ale regulilor rămân în document: interfața spune „La finalul turei primești +2 mană în loc de +3.”, nu „regenerare”. Fără exclamații, fără emoji.
 
 ## VFX procedural
 
@@ -504,8 +518,8 @@ O cameră Colyseus = un meci. Serverul rulează o mașină de stări simplă și
 | client → server | `choose` | slotul ales sau `pass` |
 | server → client | `incant.result` | vraja (rune cu fragmentele lor, efecte tăiate, nume, straturi vizuale, cost) sau eșecul cu categoria lui, doar pentru autor |
 | server → ambii | `opponent.status` | `idle` / `channeling` / `ready` |
-| server → ambii | `turn.resolved` | lista ordonată de evenimente (scut aplicat, lovitură, damage, stare, regenerare) |
-| server → ambii | `match.finished` | rezultat, statistici, improvizațiile fiecăruia (doar ale lui) |
+| server → ambii | `turn.resolved` | lista ordonată de evenimente (scut aplicat, lovitură, damage, stare, regenerare, favoare) |
+| server → ambii | `match.finished` | rezultat, statistici, favoarea finală cu evenimentele pe surse, improvizațiile fiecăruia (doar ale lui) |
 
 ### Reguli
 
