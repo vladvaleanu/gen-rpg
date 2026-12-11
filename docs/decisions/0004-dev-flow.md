@@ -24,9 +24,9 @@ merge. În plus, documentul de design, codul și mockup-urile trebuie să rămâ
   start, health check-ul, repornirea la eroare, o replică și `watchPatterns`, ca o schimbare doar
   în documente sau în client să nu republice serverul. Fișierul deține doar partea `server` a
   proiectului. Se verifică cu `railway config plan` și se aplică cu `railway config apply`.
-- **`railway.json` e doar o punte.** Railway nu mai acceptă „Config as Code” de la 1 ianuarie
-  2027. Fișierul rămâne până la trecerea serviciului pe IaC (`railway config migrate cutover`,
-  apoi `apply`), care se face după merge, și se șterge apoi.
+- **Fără `railway.json`.** Railway nu mai acceptă „Config as Code” de la 1 ianuarie 2027.
+  Serviciul `server` a trecut pe IaC după merge-ul PR-ului #1, iar `railway.json` a fost șters.
+  Serviciul duplicat `gen-rpg`, creat din interfață, a fost șters.
 - **Documentul și codul sunt verificate unul față de altul** (`tools/doc-check`). Tabelele din
   `docs/DESIGN.md` se compară cu catalogul și cu clasele: resurse, rune, lexicon, clase,
   abilități, exemple, mesaje de respingere, biblioteca vizuală. Testul pică la orice abatere.
