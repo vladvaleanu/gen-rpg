@@ -22,7 +22,7 @@ complet serverul de acasă.
 ## Consecințe
 
 - Serviciul `server` e legat de GitHub de la decizia 0004, cu un schelet care răspunde doar
-  la `/health`. Configurația stă în `railway.json` (Railpack).
+  la `/health`. Configurația stă în `.railway/railway.ts` (Railpack), vezi 0004.
 - La etapa 5: serverul Colyseus înlocuiește scheletul și se adaugă volumul pentru SQLite și
   variabilele de mediu. Tot atunci se decide dacă rămâne Railpack sau se trece la un Dockerfile.
 - Clientul (Vite) va fi servit de același server sau ca serviciu separat; se decide la etapa 6.
