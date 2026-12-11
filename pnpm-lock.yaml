@@ -245,6 +245,9 @@ importers:
 
   tools/balance-sim:
     dependencies:
+      '@arena/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
       '@arena/runes':
         specifier: workspace:*
         version: link:../../packages/runes

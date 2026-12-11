@@ -117,3 +117,88 @@ Niciunul.
 ### Capcane (informativ)
 
 - **Orbită + Ger + Străpungere** (3 mană): valoare/mană 5,2, mediana grupului 7,0 (-26%).
+
+## Dueluri
+
+Mag de Cenușă contra Cavaler de Ger, prin motor: 60 grimoare de câte 3 vrăji eșantionate pe clasă (seed `dueluri-v1`), fiecare pereche de grimoare cu fiecare pereche de strategii, fără improvizații. **Ținta:** fiecare clasă cu un scor între 45% și 55% (egalul contează pe jumătate) și meciuri de 5–7 ture în medie.
+
+**În afara țintei:** un meci durează în medie 8,9 ture (ținta 5–7). Informativ până la PR 3.7.
+
+| Strategii (Mag / Cavaler) | Meciuri | Mag câștigă | Cavalerul câștigă | Egal | Scor Mag | Ture în medie | 5–7 ture | La limita de ture |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Total** | 32400 | 43% | 42% | 15% | 50% | 8,9 | 34% | 20% |
+| agresivă / agresivă | 3600 | 27% | 45% | 28% | 41% | 5,9 | 95% | 0% |
+| agresivă / defensivă | 3600 | 29% | 57% | 14% | 36% | 8,8 | 29% | 6% |
+| agresivă / mixtă | 3600 | 23% | 49% | 28% | 37% | 7,0 | 68% | 1% |
+| defensivă / agresivă | 3600 | 59% | 31% | 10% | 64% | 8,7 | 20% | 2% |
+| defensivă / defensivă | 3600 | 54% | 43% | 3% | 55% | 11,5 | 0% | 64% |
+| defensivă / mixtă | 3600 | 59% | 35% | 6% | 62% | 11,0 | 9% | 56% |
+| mixtă / agresivă | 3600 | 40% | 36% | 25% | 52% | 7,4 | 61% | 0% |
+| mixtă / defensivă | 3600 | 50% | 44% | 6% | 53% | 10,6 | 8% | 40% |
+| mixtă / mixtă | 3600 | 48% | 39% | 13% | 54% | 9,1 | 21% | 6% |
+
+### Vrăjile aruncate (Mag de Cenușă)
+
+| Vrajă | Aruncări | Din total | Damage direct pe aruncare |
+| --- | ---: | ---: | ---: |
+| Flacără lentă | 101523 | 35% | 9,3 |
+| Scut de cenușă | 57203 | 20% | 5,8 |
+| Minge de foc | 13706 | 5% | 17,9 |
+| Puls + Foc + Arsură | 5653 | 2% | 10,0 |
+| Proiectil + Foc + Arsură + Scut | 4800 | 2% | 13,8 |
+| Proiectil + Foc + Scut + Rafală | 4090 | 1% | 20,2 |
+| Orbită + Foc + Arsură + Rafală | 3868 | 1% | 11,1 |
+| Orbită + Foc + Arsură + Scut | 3865 | 1% | 6,3 |
+| Val + Foc + Explozie | 3830 | 1% | 22,0 |
+| Proiectil + Foc + Explozie | 3611 | 1% | 25,8 |
+
+### Vrăjile aruncate (Cavaler de Ger)
+
+| Vrajă | Aruncări | Din total | Damage direct pe aruncare |
+| --- | ---: | ---: | ---: |
+| Lovitură de gheață | 104166 | 36% | 10,0 |
+| Zid de brumă | 55209 | 19% | 3,5 |
+| Lamă rece | 35931 | 12% | 15,7 |
+| Proiectil + Ger + Scut + Rafală | 8424 | 3% | 16,0 |
+| Proiectil + Ger + Scut | 6005 | 2% | 10,9 |
+| Val + Ger + Încetinire + Rafală | 5747 | 2% | 13,5 |
+| Val + Ger + Scut + Rafală | 4533 | 2% | 16,1 |
+| Orbită + Ger + Încetinire + Scut | 4096 | 1% | 3,4 |
+| Proiectil + Ger + Străpungere + Rafală | 3995 | 1% | 27,1 |
+| Orbită + Ger + Eschivă | 3844 | 1% | 2,9 |
+
+### Vrăjile din Grimoar care contează (Mag de Cenușă, informativ)
+
+Cu cele mai multe victorii când e în Grimoar:
+
+- Proiectil + Foc + Explozie + Scut: 79% victorii în 1080 de meciuri
+- Proiectil + Foc + Rafală + Eschivă: 78% victorii în 540 de meciuri
+- Puls + Foc + Explozie + Scut: 74% victorii în 1080 de meciuri
+- Orbită + Foc + Bazin + Scut: 73% victorii în 540 de meciuri
+- Puls + Foc + Bazin + Scut: 72% victorii în 540 de meciuri
+
+Cu cele mai puține:
+
+- Val + Foc + Arsură + Rafală: 9% victorii în 540 de meciuri
+- Proiectil + Foc + Eschivă: 18% victorii în 540 de meciuri
+- Puls + Foc + Eschivă: 19% victorii în 1080 de meciuri
+- Val + Foc + Explozie + Arsură: 21% victorii în 540 de meciuri
+- Orbită + Foc + Bazin + Rafală: 23% victorii în 1080 de meciuri
+
+### Vrăjile din Grimoar care contează (Cavaler de Ger, informativ)
+
+Cu cele mai multe victorii când e în Grimoar:
+
+- Val + Ger + Scut + Rafală: 64% victorii în 2160 de meciuri
+- Proiectil + Ger + Scut + Străpungere: 62% victorii în 2160 de meciuri
+- Proiectil + Ger + Rafală + Eschivă: 61% victorii în 1080 de meciuri
+- Proiectil + Ger + Scut + Rafală: 61% victorii în 3240 de meciuri
+- Proiectil + Ger + Străpungere + Rafală: 61% victorii în 2160 de meciuri
+
+Cu cele mai puține:
+
+- Orbită + Ger + Încetinire + Străpungere: 23% victorii în 1080 de meciuri
+- Orbită + Ger + Încetinire + Rafală: 27% victorii în 2700 de meciuri
+- Proiectil + Ger + Străpungere: 28% victorii în 1080 de meciuri
+- Orbită + Ger + Eschivă: 29% victorii în 3240 de meciuri
+- Proiectil + Ger + Încetinire + Străpungere: 29% victorii în 2700 de meciuri

@@ -29,7 +29,7 @@ pnpm test -u        # actualizează testele golden după o schimbare voită de r
 pnpm lint         # Biome: lint + verificare format
 pnpm format       # Biome: repară formatul și importurile
 pnpm typecheck    # tsc în fiecare pachet
-pnpm sim          # simulatorul de echilibru -> tools/balance-sim/report.md
+pnpm sim          # analiza pe vrajă și duelurile simulate -> tools/balance-sim/report.md
 pnpm sim -- --metric damagePerMana --above 1.25 --below 0.75 --out alt.md
 ```
 

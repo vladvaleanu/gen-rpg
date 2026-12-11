@@ -3,10 +3,12 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { analyzeAll } from "./analysis";
 import { DEFAULT_CONFIG, type SimConfig } from "./config";
-import { formatNumber, renderReport } from "./report";
+import { duelStats, onTarget, playDuels } from "./duels";
+import { formatNumber, renderReport, targetMisses } from "./report";
 
 /**
- * Usage: pnpm sim [-- --above 1.25 --below 0.75 --metric valuePerMana --shield 15 --out path]
+ * Usage: pnpm sim [-- --above 1.25 --below 0.75 --metric valuePerMana --shield 15 --grimoires 30
+ *   --out path]
  * Writes tools/balance-sim/report.md by default.
  */
 function readConfig(): { config: SimConfig; out: string } {
@@ -18,6 +20,7 @@ function readConfig(): { config: SimConfig; out: string } {
       below: { type: "string" },
       metric: { type: "string" },
       shield: { type: "string" },
+      grimoires: { type: "string" },
       out: { type: "string" },
     },
   });
@@ -38,6 +41,7 @@ function readConfig(): { config: SimConfig; out: string } {
       outlierAbove: number(values.above, DEFAULT_CONFIG.outlierAbove),
       trapBelow: number(values.below, DEFAULT_CONFIG.trapBelow),
       referenceShield: number(values.shield, DEFAULT_CONFIG.referenceShield),
+      duelGrimoires: Math.round(number(values.grimoires, DEFAULT_CONFIG.duelGrimoires)),
     },
     out: values.out ?? fileURLToPath(new URL("../report.md", import.meta.url)),
   };
@@ -45,7 +49,8 @@ function readConfig(): { config: SimConfig; out: string } {
 
 const { config, out } = readConfig();
 const analyses = analyzeAll(config);
-writeFileSync(out, renderReport(analyses, config));
+const duels = playDuels(config);
+writeFileSync(out, renderReport(analyses, config, duels));
 
 for (const analysis of analyses) {
   console.log(
@@ -54,5 +59,14 @@ for (const analysis of analyses) {
   for (const outlier of analysis.outliers) {
     console.log(`  outlier: ${outlier.metrics.label} (${formatNumber(outlier.ratio * 100, 0)}%)`);
   }
+}
+const stats = duelStats(duels, config);
+console.log(
+  `Duels: ${stats.matches} matches, Mage score ${formatNumber(stats.score.ashMage * 100, 0)}%, Knight score ${formatNumber(stats.score.frostKnight * 100, 0)}%, ${formatNumber(stats.averageTurns)} turns on average`,
+);
+if (!onTarget(stats, config)) {
+  // Informative until PR 3.7: a warning in CI, not a failure.
+  const prefix = process.env.GITHUB_ACTIONS === "true" ? "::warning::" : "";
+  console.log(`${prefix}Duels off target: ${targetMisses(stats, config).join("; ")}`);
 }
 console.log(`Report written to ${out}`);
