@@ -5,7 +5,7 @@
 - **Versiunea artefactului la arhivare:** `1797017576-ec0d` (fișierele paginilor sunt identice cu cele din
   versiunea `1797011168-de74`, prima citită; între cele două s-au schimbat doar fișierele tipului de canvas)
 - **Titlul canvasului atunci:** „Mockup joc atacuri AI”
-- **Stare:** înlocuită de revizia 3, aflată în lucru (sesiunea `mockups`)
+- **Stare:** înlocuită de revizia 2 a mockup-urilor, aliniată la revizia 3 a documentului de design (în lucru, sesiunea `mockups`). Reviziile se numără separat pe fiecare zonă a arhivei.
 
 ## Pagini
 
