@@ -11,7 +11,8 @@ descifrarea anticipată, `SpellCard`, indicatorii adversarului; 8.3 Animarea eve
 vin din 7.1 ([#26](https://github.com/vladvaleanu/gen-rpg/issues/26)), efectele din 7.2
 ([#27](https://github.com/vladvaleanu/gen-rpg/issues/27)), ritualul din 7.4 ([#29](https://github.com/vladvaleanu/gen-rpg/issues/29)). ·
 **Componente:** `NamePlate`, `HpBar`, `ManaPips`, `StatusChip`, `Tooltip`, `TurnTimer`, `RuneCircle`,
-`TurnLogEntry`, `AbilitySlot`, `IncantationField`, `SpellCard`, `RuneChip`, `FailureMessage`, `Button`, `Panel`
+`TurnLogEntry` (varianta „crainic”), `FavorMeter`, `CrowdReaction`, `AbilitySlot`, `IncantationField`, `SpellCard`,
+`RuneChip`, `FailureMessage`, `Button`, `Panel`
 
 ## Scop
 
@@ -32,10 +33,11 @@ Referință 1440×900. Scena PixiJS ocupă tot ecranul; HUD-ul Svelte stă deasu
 
 | Regiune | Poziție (1440×900) | Conținut |
 | --- | --- | --- |
-| Plăcuța ta | stânga-sus, 430 × ~92 px | `NamePlate`: portret, nume, clasă, `HpBar`, `ManaPips`, `StatusChip`-uri |
-| Jurnalul | sub plăcuța ta, ~360 px lățime, pliabil | `TurnLogEntry` pentru ultima tură rezolvată; pliat: un buton „Jurnal · Tura N” |
+| Plăcuța ta | stânga-sus, 430 × ~120 px | `NamePlate`: portret, nume, clasă, `HpBar`, `ManaPips`, `FavorMeter` (sub mană), `StatusChip`-uri |
+| Jurnalul | sub plăcuța ta, ~300 px lățime, pliabil | titlul `ro.announcer.title`; `TurnLogEntry` în varianta „crainic” pentru ultima tură rezolvată; pliat: ultimul rând și butonul „Jurnal” |
 | Timpul | centru-sus, ~300 px | `ro.battle.turn(n)` (Cinzel), `TurnTimer`; în canalizare devine `RuneCircle` |
-| Plăcuța adversarului | dreapta-sus, 430 × ~92 px, în oglindă | `NamePlate` cu indicatorul `canalizează` / `a ales` / `se reconectează · 0:48` |
+| Plăcuța adversarului | dreapta-sus, 430 × ~120 px, în oglindă | `NamePlate` cu `FavorMeter` și indicatorul `canalizează` / `a ales` / `se reconectează · 0:48` |
+| Reacția publicului | sub `TurnTimer`, centrat, după rezolvare | `CrowdReaction`: „Publicul se ridică pentru {vraja}” și schimbarea favoarei („+2”) |
 | Scena | tot ecranul, personajele la ~y 570 | Magul stânga, Cavalerul dreapta; cercul de canalizare, efectele, cifrele de damage |
 | Bara de jos | jos, lățime totală minus 48 px, ~248 px înălțime, `Panel` | stânga: `IncantationField` și rândul de 7 `AbilitySlot` + `Pas`; dreapta: `SpellCard` (480 px) |
 
@@ -121,7 +123,8 @@ De sus în jos:
 | Dezvăluire | deasupra adversarului, `ro.battle.reveal(name, spell)` cu `RuneChip`-urile vrăjii lui, fără fragmente |
 | Animație | evenimentele din `turn.resolved`, în ordine: apărare (scuturi, eschive), Pulsurile din tura trecută, vrăjile noi simultan, finalul turei (arsură, bazin, durate, regenerare). Ritm din `DESIGN.md`, „VFX procedural” |
 | Cifre | damage în Cinzel cu contur închis, deasupra țintei; recul 6–8 px; flash scurt în culoarea elementului |
-| Jurnal | intrările turei apar una câte una, odată cu animația |
+| Jurnal | intrările turei apar una câte una, odată cu animația; fiecare are replica crainicului (`ro.announcer.*`), dedesubt cifrele (`ro.battle.log.*`) și, când e cazul, rândul favoarei (`ro.favor.logLine`) |
+| Publicul | la finalul animației, `CrowdReaction` sub `TurnTimer` (2 s, apoi dispare) pentru fiecare jucător a cărui favoare s-a schimbat; `FavorMeter` se umple sau se golește cu o treaptă |
 | Gata | `HpBar`, `ManaPips`, stările se actualizează la finalul animației; tura următoare începe |
 
 ### Alte stări
@@ -146,6 +149,8 @@ De sus în jos:
 | Starea adversarului | `opponent.status`: `idle` / `channeling` / `ready` |
 | Vraja adversarului | `turn.resolved`: numele și runele, niciodată textul |
 | Evenimentele turei, jurnalul | `turn.resolved`: lista ordonată de evenimente |
+| Favoarea (0–5) a fiecăruia | calculată de motor și trimisă în `turn.resolved`, ca evenimente de favoare (jucător, schimbare, motiv); valoarea curentă în schema publică (propunere, vezi mai jos) |
+| Replica crainicului | șablonul `ro.announcer.*` ales după tipul evenimentului, cu clasa luptătorului (`ro.announcer.fighter`, `fighterObject`, `fighterGenitive`) și numele vrăjii; clientul nu inventează text |
 | Exemplele văzute, jurnal pliat | `localStorage` |
 | Timpul de alegere, timpul de incantație | config de server (30 s, 10 s) |
 | Ce trimite clientul | `incant.preview` (fundal), `incant.commit` (Enter), `choose` (slot sau `pass`) |
@@ -154,6 +159,10 @@ De sus în jos:
 
 - **1–7** selectează slotul (`SpellCard` îl arată). **Space** confirmă slotul selectat (`choose`). Tastele nu
   acționează cât timp focusul e în câmpul de incantație.
+- **Confirmarea e finală** (`DESIGN.md` revizia 4, „Tura”): după Space sau „Aruncă”, alegerea nu se mai schimbă
+  în tura asta; sloturile trec în „dezactivat”, butonul devine `ro.incantation.card.chosen`, iar câmpul de
+  incantație devine doar de citit. Adversarul vede doar `ro.battle.opponent.ready` („a ales”), niciodată ce ai
+  ales, până la rezolvare.
 - **Enter** în câmp = `ro.incantation.submit` (`incant.commit`). Câmpul e un singur paragraf: Shift+Enter nu
   face rând nou. **Escape** iese din câmp și dă tastele înapoi sloturilor.
 - Clic pe `ro.battle.cast(mana)` = selectează + confirmă.
@@ -186,6 +195,11 @@ De sus în jos:
 | `ro.battle.opponent.channeling` / `.ready` / `.reconnecting(time)` | canalizează / a ales / se reconectează · 0:48 |
 | `ro.battle.reveal(name, spell)` | {name} aruncă {spell} |
 | `ro.battle.log.*` | Jurnal, Arată jurnalul, Ascunde jurnalul, Tura {n}, {who}: {spell}, {who} trece tura, {n} damage, scutul oprește {n}, scut {n}, scut de gheață {n}, explozia sparge scutul de gheață, se ferește, arsură, {n} damage, bazin, {n} damage, scutul de gheață stinge arsura, −{n} mană la regenerare, pulsul lovește, {n} damage, +{n} mană |
+| `ro.announcer.title` | Crainicul arenei |
+| `ro.announcer.*` | o replică pe tip de eveniment, la persoana a treia: „Cavalerul ridică {vraja}. Scutul ține {n}.”, „{vraja} îl lovește pe Cavaler.”, „Focul sparge scutul de gheață al Cavalerului.”, „Magul adună o vrajă. Cade în tura următoare.” |
+| `ro.favor.label` / `.value(n, max)` / `.tooltip` | Favoare / {n} / 5 / Publicul răsplătește improvizațiile, vrăjile noi și interacțiunile. Nu schimbă lupta. |
+| `ro.favor.crowdRises(spell)` / `.crowdBored(spell)` / `.delta(n)` | Publicul se ridică pentru {vraja} / Publicul se plictisește de {vraja} / +1, −1 |
+| `ro.favor.logLine(delta, reason)` | Publicul: +1 favoare · vrajă nouă în meci |
 | `ro.incantation.label` / `ro.incantation.submitHint` | Grimoar / Enter incantează |
 | `ro.incantation.placeholder` | Descrie vraja: ce arunci și cum lovește. |
 | `ro.incantation.submit` | Incantează |
@@ -223,14 +237,21 @@ De sus în jos:
 - [ ] La rezolvare, vraja adversarului apare cu nume și rune; evenimentele se animă în ordinea primită.
 - [ ] Clientul nu calculează nicio valoare a turei: toate cifrele vin din `turn.resolved` sau din schema publică.
 - [ ] Jurnalul se pliază și își păstrează starea la reîncărcare.
+- [ ] Fiecare intrare din jurnal are replica crainicului din `ro.announcer`, cu cifrele dedesubt.
+- [ ] `FavorMeter` arată favoarea primită de la server pe ambele plăcuțe; `CrowdReaction` apare după rezolvare doar când favoarea s-a schimbat; clientul nu calculează favoarea.
+- [ ] După Space sau „Aruncă” alegerea nu se mai schimbă; adversarul vede doar „a ales”.
 - [ ] Exemplele apar doar până la prima incantație reușită.
 - [ ] 60 fps pe grafică integrată în timpul animației.
 
 ## Propuneri și întrebări deschise
 
+- **Favoarea în protocol** (propunere): `turn.resolved` primește evenimente `favor` (`player`, `delta`, `reason`:
+  `improvisation` / `newSpell` / `interaction` / `repeat`), iar schema publică ține `favor` pe fiecare jucător,
+  ca să se vadă corect și după reconectare.
+- **Tribunele și salutul de final** nu apar în rev3: se hotărăsc după următoarea revizie a explorărilor vizuale.
+
 - **Reîncărcările** nu sunt în lista stării publice din `DESIGN.md`. Propunere: reîncărcările fiecărui jucător
   stau în starea lui privată (sau în `turn.resolved`, ca evenimente de scădere), pentru sloturile proprii.
-- **Alegerea blocată** după confirmare (propunere). `DESIGN.md` nu spune dacă `choose` se poate trimite din nou.
 - **Pas fără tastă** (propunere), ca să nu fie apăsat din greșeală.
 - **Contorul de ture** față de limita de 12: propunere, `ro.battle.turnOfLimit` doar în tooltip, ca să nu
   încarce HUD-ul.
