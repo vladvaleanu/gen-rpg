@@ -1,0 +1,1228 @@
+{
+  "result": {
+    "winner": "p1",
+    "reason": "turnLimit",
+    "turn": 12
+  },
+  "fighters": {
+    "p1": {
+      "hp": 24,
+      "mana": 10,
+      "favor": 3,
+      "favorSources": {
+        "improvisation": {
+          "count": 1,
+          "total": 1
+        },
+        "newSpell": {
+          "count": 3,
+          "total": 3
+        },
+        "interaction": {
+          "count": 0,
+          "total": 0
+        },
+        "repeat": {
+          "count": 1,
+          "total": -1
+        }
+      }
+    },
+    "p2": {
+      "hp": 23,
+      "mana": 10,
+      "favor": 5,
+      "favorSources": {
+        "improvisation": {
+          "count": 1,
+          "total": 1
+        },
+        "newSpell": {
+          "count": 3,
+          "total": 3
+        },
+        "interaction": {
+          "count": 1,
+          "total": 1
+        },
+        "repeat": {
+          "count": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "cast",
+            "slot": "grimoire1"
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "pass",
+            "timedOut": true
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p1",
+          "slot": "grimoire1",
+          "spell": {
+            "id": "lance-arzatoare",
+            "name": "Lance arzătoare",
+            "form": "projectile",
+            "element": "fire",
+            "effects": [
+              "burn"
+            ],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "seed-lance-arzatoare"
+          },
+          "manaSpent": 3,
+          "manaAfter": 1
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": true
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "lance-arzatoare",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 0,
+          "damage": 20,
+          "pierced": false,
+          "hpAfter": 110,
+          "shieldAfter": 0
+        },
+        {
+          "type": "statusApplied",
+          "phase": "attack",
+          "player": "p2",
+          "by": "p1",
+          "spellId": "lance-arzatoare",
+          "status": "burn",
+          "damagePerTurn": 6,
+          "turnsLeft": 2,
+          "refreshed": false
+        },
+        {
+          "type": "statusTick",
+          "phase": "end",
+          "player": "p2",
+          "status": "burn",
+          "damage": 6,
+          "hpAfter": 104
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 4
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 7
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p1",
+          "change": 1,
+          "reason": "newSpell",
+          "favorAfter": 1
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "cast",
+            "slot": "ability2"
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p1",
+          "timedOut": false
+        },
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p2",
+          "slot": "ability2",
+          "spell": {
+            "id": "rimeWall",
+            "name": "Zid de brumă",
+            "form": "orbit",
+            "element": "frost",
+            "effects": [
+              "shield"
+            ],
+            "visual": {
+              "shape": "orbitalRing",
+              "motion": "spiral",
+              "impact": "shockwave"
+            },
+            "seed": "frostKnight:rimeWall"
+          },
+          "manaSpent": 3,
+          "manaAfter": 4
+        },
+        {
+          "type": "shieldApplied",
+          "phase": "defense",
+          "player": "p2",
+          "spellId": "rimeWall",
+          "value": 25,
+          "ice": true,
+          "turnsLeft": 2
+        },
+        {
+          "type": "statusEnded",
+          "phase": "defense",
+          "player": "p2",
+          "status": "burn",
+          "reason": "extinguished"
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p2",
+          "target": "p1",
+          "spellId": "rimeWall",
+          "index": 0,
+          "amount": 8,
+          "absorbed": 0,
+          "damage": 8,
+          "pierced": false,
+          "hpAfter": 92,
+          "shieldAfter": 0
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 7
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 7
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p2",
+          "change": 1,
+          "reason": "newSpell",
+          "favorAfter": 1
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p2",
+          "change": 1,
+          "reason": "interaction",
+          "favorAfter": 2
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "inputs": {
+        "p1": {
+          "improvisation": {
+            "id": "val-de-jar",
+            "name": "Val de jar",
+            "form": "wave",
+            "element": "fire",
+            "effects": [
+              "volley"
+            ],
+            "visual": {
+              "shape": "wave",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "seed-val-de-jar"
+          },
+          "action": {
+            "kind": "cast",
+            "slot": "improvisation"
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p1",
+          "slot": "improvisation",
+          "spell": {
+            "id": "val-de-jar",
+            "name": "Val de jar",
+            "form": "wave",
+            "element": "fire",
+            "effects": [
+              "volley"
+            ],
+            "visual": {
+              "shape": "wave",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "seed-val-de-jar"
+          },
+          "manaSpent": 3,
+          "manaAfter": 4
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": false
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "val-de-jar",
+          "index": 0,
+          "amount": 16,
+          "absorbed": 12,
+          "damage": 4,
+          "pierced": false,
+          "hpAfter": 100,
+          "shieldAfter": 13
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "val-de-jar",
+          "index": 1,
+          "amount": 8,
+          "absorbed": 6,
+          "damage": 2,
+          "pierced": false,
+          "hpAfter": 98,
+          "shieldAfter": 7
+        },
+        {
+          "type": "shieldEnded",
+          "phase": "end",
+          "player": "p2",
+          "reason": "expired"
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 7
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p1",
+          "change": 1,
+          "reason": "improvisation",
+          "favorAfter": 2
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "cast",
+            "slot": "ability2"
+          }
+        },
+        "p2": {
+          "improvisation": {
+            "id": "lance-inghetata",
+            "name": "Lance înghețată",
+            "form": "projectile",
+            "element": "frost",
+            "effects": [
+              "pierce"
+            ],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "seed-lance-inghetata"
+          },
+          "action": {
+            "kind": "cast",
+            "slot": "improvisation"
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p1",
+          "slot": "ability2",
+          "spell": {
+            "id": "ashShield",
+            "name": "Scut de cenușă",
+            "form": "orbit",
+            "element": "fire",
+            "effects": [
+              "shield"
+            ],
+            "visual": {
+              "shape": "orbitalRing",
+              "motion": "spiral",
+              "impact": "shockwave"
+            },
+            "seed": "ashMage:ashShield"
+          },
+          "manaSpent": 3,
+          "manaAfter": 4
+        },
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p2",
+          "slot": "improvisation",
+          "spell": {
+            "id": "lance-inghetata",
+            "name": "Lance înghețată",
+            "form": "projectile",
+            "element": "frost",
+            "effects": [
+              "pierce"
+            ],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "seed-lance-inghetata"
+          },
+          "manaSpent": 3,
+          "manaAfter": 7
+        },
+        {
+          "type": "shieldApplied",
+          "phase": "defense",
+          "player": "p1",
+          "spellId": "ashShield",
+          "value": 25,
+          "ice": false,
+          "turnsLeft": 2
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "ashShield",
+          "index": 0,
+          "amount": 8,
+          "absorbed": 0,
+          "damage": 8,
+          "pierced": false,
+          "hpAfter": 90,
+          "shieldAfter": 0
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p2",
+          "target": "p1",
+          "spellId": "lance-inghetata",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 0,
+          "damage": 20,
+          "pierced": true,
+          "hpAfter": 72,
+          "shieldAfter": 25
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 7
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p1",
+          "change": 1,
+          "reason": "newSpell",
+          "favorAfter": 3
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p2",
+          "change": 1,
+          "reason": "improvisation",
+          "favorAfter": 3
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "cast",
+            "slot": "ability1"
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "pass",
+            "timedOut": true
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p1",
+          "slot": "ability1",
+          "spell": {
+            "id": "fireball",
+            "name": "Minge de foc",
+            "form": "projectile",
+            "element": "fire",
+            "effects": [],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "ashMage:fireball"
+          },
+          "manaSpent": 2,
+          "manaAfter": 5
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": true
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "fireball",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 0,
+          "damage": 20,
+          "pierced": false,
+          "hpAfter": 70,
+          "shieldAfter": 0
+        },
+        {
+          "type": "shieldEnded",
+          "phase": "end",
+          "player": "p1",
+          "reason": "expired"
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 8
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 0,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p1",
+          "change": 1,
+          "reason": "newSpell",
+          "favorAfter": 4
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "cast",
+            "slot": "ability1"
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p1",
+          "timedOut": false
+        },
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p2",
+          "slot": "ability1",
+          "spell": {
+            "id": "frostStrike",
+            "name": "Lovitură de gheață",
+            "form": "projectile",
+            "element": "frost",
+            "effects": [],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "frostKnight:frostStrike"
+          },
+          "manaSpent": 2,
+          "manaAfter": 8
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p2",
+          "target": "p1",
+          "spellId": "frostStrike",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 0,
+          "damage": 20,
+          "pierced": false,
+          "hpAfter": 52,
+          "shieldAfter": 0
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 2,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 2,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p2",
+          "change": 1,
+          "reason": "newSpell",
+          "favorAfter": 4
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "cast",
+            "slot": "ability1"
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "cast",
+            "slot": "ability2"
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p1",
+          "slot": "ability1",
+          "spell": {
+            "id": "fireball",
+            "name": "Minge de foc",
+            "form": "projectile",
+            "element": "fire",
+            "effects": [],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "ashMage:fireball"
+          },
+          "manaSpent": 2,
+          "manaAfter": 8
+        },
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p2",
+          "slot": "ability2",
+          "spell": {
+            "id": "rimeWall",
+            "name": "Zid de brumă",
+            "form": "orbit",
+            "element": "frost",
+            "effects": [
+              "shield"
+            ],
+            "visual": {
+              "shape": "orbitalRing",
+              "motion": "spiral",
+              "impact": "shockwave"
+            },
+            "seed": "frostKnight:rimeWall"
+          },
+          "manaSpent": 3,
+          "manaAfter": 7
+        },
+        {
+          "type": "shieldApplied",
+          "phase": "defense",
+          "player": "p2",
+          "spellId": "rimeWall",
+          "value": 25,
+          "ice": true,
+          "turnsLeft": 2
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "fireball",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 20,
+          "damage": 0,
+          "pierced": false,
+          "hpAfter": 70,
+          "shieldAfter": 5
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p2",
+          "target": "p1",
+          "spellId": "rimeWall",
+          "index": 0,
+          "amount": 8,
+          "absorbed": 0,
+          "damage": 8,
+          "pierced": false,
+          "hpAfter": 44,
+          "shieldAfter": 0
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 2,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 10
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "cast",
+            "slot": "grimoire1"
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "pass",
+            "timedOut": true
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p1",
+          "slot": "grimoire1",
+          "spell": {
+            "id": "lance-arzatoare",
+            "name": "Lance arzătoare",
+            "form": "projectile",
+            "element": "fire",
+            "effects": [
+              "burn"
+            ],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "seed-lance-arzatoare"
+          },
+          "manaSpent": 3,
+          "manaAfter": 7
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": true
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "lance-arzatoare",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 5,
+          "damage": 15,
+          "pierced": false,
+          "hpAfter": 55,
+          "shieldAfter": 0
+        },
+        {
+          "type": "shieldEnded",
+          "phase": "attack",
+          "player": "p2",
+          "reason": "depleted"
+        },
+        {
+          "type": "statusApplied",
+          "phase": "attack",
+          "player": "p2",
+          "by": "p1",
+          "spellId": "lance-arzatoare",
+          "status": "burn",
+          "damagePerTurn": 6,
+          "turnsLeft": 2,
+          "refreshed": false
+        },
+        {
+          "type": "statusTick",
+          "phase": "end",
+          "player": "p2",
+          "status": "burn",
+          "damage": 6,
+          "hpAfter": 49
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 0,
+          "penalty": 0,
+          "manaAfter": 10
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "cast",
+            "slot": "grimoire1"
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p1",
+          "timedOut": false
+        },
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p2",
+          "slot": "grimoire1",
+          "spell": {
+            "id": "colt-de-bruma",
+            "name": "Colț de brumă",
+            "form": "projectile",
+            "element": "frost",
+            "effects": [
+              "slow"
+            ],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "seed-colt-de-bruma"
+          },
+          "manaSpent": 3,
+          "manaAfter": 7
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p2",
+          "target": "p1",
+          "spellId": "colt-de-bruma",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 0,
+          "damage": 20,
+          "pierced": false,
+          "hpAfter": 24,
+          "shieldAfter": 0
+        },
+        {
+          "type": "slowApplied",
+          "phase": "attack",
+          "player": "p1",
+          "by": "p2",
+          "spellId": "colt-de-bruma",
+          "manaPenalty": 1
+        },
+        {
+          "type": "statusTick",
+          "phase": "end",
+          "player": "p2",
+          "status": "burn",
+          "damage": 6,
+          "hpAfter": 43
+        },
+        {
+          "type": "statusEnded",
+          "phase": "end",
+          "player": "p2",
+          "status": "burn",
+          "reason": "expired"
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 0,
+          "penalty": 1,
+          "manaAfter": 10
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 3,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p2",
+          "change": 1,
+          "reason": "newSpell",
+          "favorAfter": 5
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p1",
+          "timedOut": false
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": false
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 0,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 0,
+          "penalty": 0,
+          "manaAfter": 10
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "cast",
+            "slot": "ability1"
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "cast",
+          "phase": "reveal",
+          "player": "p1",
+          "slot": "ability1",
+          "spell": {
+            "id": "fireball",
+            "name": "Minge de foc",
+            "form": "projectile",
+            "element": "fire",
+            "effects": [],
+            "visual": {
+              "shape": "lance",
+              "motion": "fastStraight",
+              "impact": "shockwave"
+            },
+            "seed": "ashMage:fireball"
+          },
+          "manaSpent": 2,
+          "manaAfter": 8
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": false
+        },
+        {
+          "type": "hit",
+          "phase": "attack",
+          "attacker": "p1",
+          "target": "p2",
+          "spellId": "fireball",
+          "index": 0,
+          "amount": 20,
+          "absorbed": 0,
+          "damage": 20,
+          "pierced": false,
+          "hpAfter": 23,
+          "shieldAfter": 0
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 2,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 0,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "favor",
+          "phase": "end",
+          "player": "p1",
+          "change": -1,
+          "reason": "repeat",
+          "favorAfter": 3
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "inputs": {
+        "p1": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        },
+        "p2": {
+          "action": {
+            "kind": "pass",
+            "timedOut": false
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p1",
+          "timedOut": false
+        },
+        {
+          "type": "pass",
+          "phase": "reveal",
+          "player": "p2",
+          "timedOut": false
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p1",
+          "amount": 0,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "manaRegen",
+          "phase": "end",
+          "player": "p2",
+          "amount": 0,
+          "penalty": 0,
+          "manaAfter": 10
+        },
+        {
+          "type": "matchEnded",
+          "phase": "end",
+          "winner": "p1",
+          "reason": "turnLimit"
+        }
+      ]
+    }
+  ]
+}

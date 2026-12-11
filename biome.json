@@ -13,7 +13,8 @@
       "!**/coverage",
       "!**/*.md",
       "!docs/design-archive",
-      "!apps/client/public/props"
+      "!apps/client/public/props",
+      "!**/__golden__"
     ]
   },
   "formatter": {

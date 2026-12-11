@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 12 (12 dec 2026):** jurnalul meciului (pornire + intrări) și testele golden (etapa 3, PR 3.3).
 - **Revizia 11 (12 dec 2026):** precizări din motor (PR 3.2): HP-ul se verifică după întreaga fază de atac; scutul pierde doar cât a absorbit; reîncărcarea începe după tura aruncării; limitele favoarei și a treia aruncare stau în catalog.
 - **Revizia 10 (12 dec 2026):** trei clarificări pentru motor: Eschiva anulează doar loviturile directe; la 0 HP în faza de atac meciul se oprește (rămâne doar favoarea turei); improvizația aduce favoare doar la prima aruncare.
 - **Revizia 9 (12 dec 2026):** evenimentele turei, starea meciului și meciul reluabil (etapa 3, PR 3.1; vezi `docs/decisions/0007-meci-reluabil.md`).
@@ -151,7 +152,8 @@ Motorul întoarce, pentru fiecare tură, starea nouă și lista ordonată a even
   - tura și rezultatul.
 
   Serverul alege din ea ce vede fiecare client (vezi „Multiplayer”).
-- **Un meci se poate relua.** Pornirea (seed-ul, clasele, vrăjile din Grimoar) plus intrările fiecărei ture (slotul ales sau pas, improvizația nouă) dau mereu aceleași evenimente. Pe asta se sprijină testele „golden”, duelurile simulate și reconectarea.
+- **Un meci se poate relua.** Pornirea (seed-ul, clasele, vrăjile din Grimoar) plus intrările fiecărei ture (slotul ales sau pas, improvizația nouă) dau mereu aceleași evenimente. Pornirea și intrările formează jurnalul meciului: e tot ce trebuie păstrat, iar reluat dă același meci. Pe asta se sprijină testele „golden”, duelurile simulate și reconectarea.
+- **Testele golden** joacă meciuri scriptate cap-coadă (`packages/engine/src/golden.test.ts`) și compară fiecare eveniment cu fișierele din `packages/engine/src/__golden__/`. O schimbare de reguli sau de catalog apare acolo ca diferență: după o schimbare voită, fișierele se actualizează cu `pnpm test -u`, iar diferența se verifică în PR.
 
 ## Catalogul de rune
 

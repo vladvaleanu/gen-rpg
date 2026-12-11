@@ -25,6 +25,7 @@ pnpm install      # dependențe
 pnpm dev          # pornește ce are script de dev (acum: serverul, pe portul 2567)
 pnpm test         # Vitest, toate pachetele, inclusiv verificarea docs/DESIGN.md
 pnpm test:coverage  # la fel, cu pragurile de acoperire pentru runes și engine (în CI)
+pnpm test -u        # actualizează testele golden după o schimbare voită de reguli sau de catalog
 pnpm lint         # Biome: lint + verificare format
 pnpm format       # Biome: repară formatul și importurile
 pnpm typecheck    # tsc în fiecare pachet
@@ -66,7 +67,8 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 
 - Cod: GitHub `vladvaleanu/gen-rpg`, ramura `main`.
 - CI: `.github/workflows/ci.yml`, la fiecare push pe `main` și la fiecare PR: lint, typecheck,
-  teste cu acoperire (inclusiv `tools/doc-check`, care compară `docs/DESIGN.md` cu catalogul) și
+  teste cu acoperire (inclusiv `tools/doc-check`, care compară `docs/DESIGN.md` cu catalogul, și testele
+  golden ale motorului, care cer ca `packages/engine/src/__golden__/` să fie la zi) și
   verificarea că `tools/balance-sim/report.md` e la zi (după o schimbare în catalog, rulează
   `pnpm sim` și fă commit la raport).
 - Producție: Railway, proiectul `gen-rpg`, serviciul `server`, deploy automat din `main`, la
