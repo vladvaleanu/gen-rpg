@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img"><title>Lumina din C: duelul în repaus și în momentul vrăjii, cu conturul aprins și pata de lumină</title><defs><radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF7A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A3D" stop-opacity="0"/></radialGradient></defs><rect width="640" height="260" fill="#0E0C16"/><rect y="206" width="640" height="54" fill="#15111D"/><rect y="206" width="640" height="2" fill="#3A3145"/>
+<line x1="320" y1="16" x2="320" y2="244" stroke="#3A3145" stroke-dasharray="3 6"/>
+<g transform="translate(40 42) scale(.9)">
+<ellipse cx="60" cy="164" rx="56" ry="7" fill="#0B0A10"/>
+<path d="M20 162 L38 70 L82 70 L100 162Z" fill="#1E1A28"/>
+<path d="M60 70 L82 70 L100 162 L60 162Z" fill="#15111D"/>
+<path d="M20 162 L38 70 L43 70 L26 162Z" fill="#3A3145"/>
+<path d="M36 76 Q38 26 60 16 Q82 26 84 76 Q60 66 36 76Z" fill="#1E1A28"/>
+<path d="M60 16 Q82 26 84 76 Q72 69 60 68Z" fill="#15111D"/>
+<ellipse cx="60" cy="54" rx="12" ry="14" fill="#0B0A10"/>
+<circle cx="55" cy="53" r="2" fill="#FF9A4D"/><circle cx="65" cy="53" r="2" fill="#FF9A4D"/>
+<path d="M104 162 L114 40" stroke="#3A3145" stroke-width="5" stroke-linecap="round"/>
+<polygon points="115,18 123,30 115,42 107,30" fill="#FF9A4D"/><polygon points="115,18 123,30 115,30" fill="#FFE2A8"/>
+</g><g transform="translate(176 52) scale(.82)">
+<ellipse cx="60" cy="164" rx="60" ry="7" fill="#0B0A10"/>
+<path d="M14 162 L20 104 Q32 88 46 86 L74 86 Q88 88 100 104 L106 162Z" fill="#1E1A28"/>
+<path d="M60 86 L74 86 Q88 88 100 104 L106 162 L60 162Z" fill="#15111D"/>
+<path d="M14 162 L20 104 Q24 98 28 95 L22 162Z" fill="#3A3145"/>
+<path d="M38 92 L36 46 Q60 20 84 46 L82 92 Q60 100 38 92Z" fill="#1E1A28"/>
+<path d="M60 29 Q74 33 84 46 L82 92 Q70 97 60 97Z" fill="#15111D"/>
+<rect x="44" y="56" width="32" height="4" fill="#7CC8FF"/>
+<path d="M60 62 V88" stroke="#3A3145" stroke-width="2"/>
+<path d="M112 158 L120 40" stroke="#3A3145" stroke-width="6" stroke-linecap="round"/>
+<path d="M116 152 L123 44" stroke="#7CC8FF" stroke-width="2"/>
+</g>
+<ellipse cx="420" cy="208" rx="70" ry="12" fill="url(#pool)"/>
+<ellipse cx="470" cy="210" rx="60" ry="10" fill="url(#pool)"/>
+<g transform="translate(340 42) scale(.9)">
+<ellipse cx="60" cy="164" rx="56" ry="7" fill="#0B0A10"/>
+<path d="M20 162 L38 70 L82 70 L100 162Z" fill="#1E1A28"/>
+<path d="M60 70 L82 70 L100 162 L60 162Z" fill="#15111D"/>
+<path d="M20 162 L38 70 L43 70 L26 162Z" fill="#3A3145"/>
+<path d="M36 76 Q38 26 60 16 Q82 26 84 76 Q60 66 36 76Z" fill="#1E1A28"/>
+<path d="M60 16 Q82 26 84 76 Q72 69 60 68Z" fill="#15111D"/>
+<ellipse cx="60" cy="54" rx="12" ry="14" fill="#0B0A10"/>
+<circle cx="55" cy="53" r="2" fill="#FF9A4D"/><circle cx="65" cy="53" r="2" fill="#FF9A4D"/>
+<path d="M104 162 L114 40" stroke="#3A3145" stroke-width="5" stroke-linecap="round"/>
+<polygon points="115,18 123,30 115,42 107,30" fill="#FF9A4D"/><polygon points="115,18 123,30 115,30" fill="#FFE2A8"/>
+<path d="M60 16 Q82 26 84 76 M82 70 L100 162" fill="none" stroke="#FF9A4D" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M450 110 H508" stroke="#FF7A3D" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/><circle cx="520" cy="110" r="11" fill="#FF9A4D"/><circle cx="522" cy="109" r="5" fill="#FFE2A8"/>
+<g transform="translate(540 52) scale(.82)">
+<ellipse cx="60" cy="164" rx="60" ry="7" fill="#0B0A10"/>
+<path d="M14 162 L20 104 Q32 88 46 86 L74 86 Q88 88 100 104 L106 162Z" fill="#1E1A28"/>
+<path d="M60 86 L74 86 Q88 88 100 104 L106 162 L60 162Z" fill="#15111D"/>
+<path d="M14 162 L20 104 Q24 98 28 95 L22 162Z" fill="#3A3145"/>
+<path d="M38 92 L36 46 Q60 20 84 46 L82 92 Q60 100 38 92Z" fill="#1E1A28"/>
+<path d="M60 29 Q74 33 84 46 L82 92 Q70 97 60 97Z" fill="#15111D"/>
+<rect x="44" y="56" width="32" height="4" fill="#7CC8FF"/>
+<path d="M60 62 V88" stroke="#3A3145" stroke-width="2"/>
+<path d="M112 158 L120 40" stroke="#3A3145" stroke-width="6" stroke-linecap="round"/>
+<path d="M116 152 L123 44" stroke="#7CC8FF" stroke-width="2"/>
+<path d="M36 46 Q48 30 60 27 M20 104 Q32 88 46 86 M14 162 L20 104" fill="none" stroke="#FF9A4D" stroke-width="2.5" stroke-linecap="round"/></g></svg>
