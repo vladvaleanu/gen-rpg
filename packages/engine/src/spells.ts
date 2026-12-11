@@ -1,7 +1,4 @@
 import {
-  abilityRunes,
-  CLASSES,
-  type ClassId,
   catalog,
   defaultVisuals,
   effectIdSchema,
@@ -12,6 +9,7 @@ import {
   visualLayersSchema,
 } from "@arena/runes";
 import { z } from "zod";
+import { type FighterClass, fighterKit, isBot } from "./fighters";
 
 /**
  * A spell as the engine knows it: identity, name, runes and look. Its numbers are not here:
@@ -32,17 +30,22 @@ export const matchSpellSchema = z.object({
 });
 export type MatchSpell = z.infer<typeof matchSpellSchema>;
 
-/** True when the class may cast the spell: valid runes for the class and a look the runes allow. */
-export function isSpellAllowed(classId: ClassId, spell: MatchSpell): boolean {
+/**
+ * True when the class may cast the spell: valid runes for the class and a look the runes allow.
+ * A bot casts only its fixed abilities.
+ */
+export function isSpellAllowed(classId: FighterClass, spell: MatchSpell): boolean {
+  if (isBot(classId)) return false;
   const runes = validateSpell(classId, [spell.form, spell.element, ...spell.effects]);
   return runes.ok && isAllowedVisual(spell, spell.visual);
 }
 
 /** The three base abilities of a class, as match spells. Their look is the default of their runes. */
-export function abilitySpells(classId: ClassId): [MatchSpell, MatchSpell, MatchSpell] {
-  const [first, second, third] = CLASSES[classId].baseAbilities;
+export function abilitySpells(classId: FighterClass): [MatchSpell, MatchSpell, MatchSpell] {
+  const { element, baseAbilities } = fighterKit(classId);
+  const [first, second, third] = baseAbilities;
   const toSpell = (ability: typeof first): MatchSpell => {
-    const runes = abilityRunes(classId, ability);
+    const runes = { form: ability.form, element, effects: ability.effects };
     return {
       id: ability.id,
       name: ability.name,

@@ -1,5 +1,13 @@
 import { z } from "zod";
-import { CLASS_IDS, catalog, EFFECT_IDS, ELEMENT_IDS, FORM_IDS, RUNE_IDS } from "./catalog";
+import {
+  BOT_IDS,
+  CLASS_IDS,
+  catalog,
+  EFFECT_IDS,
+  ELEMENT_IDS,
+  FORM_IDS,
+  RUNE_IDS,
+} from "./catalog";
 import { type NameOptions, validateName } from "./names";
 import { MAX_INCANTATION_LENGTH } from "./normalize";
 import { validateSpell } from "./spell";
@@ -10,6 +18,7 @@ export const formIdSchema = z.enum(FORM_IDS);
 export const elementIdSchema = z.enum(ELEMENT_IDS);
 export const effectIdSchema = z.enum(EFFECT_IDS);
 export const classIdSchema = z.enum(CLASS_IDS);
+export const botIdSchema = z.enum(BOT_IDS);
 
 /** Fixed list of rejection reasons. The interpreter picks one; the text is hand-written. */
 export const REJECTION_CATEGORIES = [

@@ -1,4 +1,11 @@
-import { type ClassId, catalog, type EffectId, type ElementId, type FormId } from "./catalog";
+import {
+  type BotId,
+  type ClassId,
+  catalog,
+  type EffectId,
+  type ElementId,
+  type FormId,
+} from "./catalog";
 
 /**
  * Class structure: element, allowed runes and base abilities (docs/DESIGN.md, "Clase").
@@ -67,4 +74,32 @@ export function abilityRunes(
   ability: BaseAbility,
 ): { form: FormId; element: ElementId; effects: readonly EffectId[] } {
   return { form: ability.form, element: CLASSES[classId].element, effects: ability.effects };
+}
+
+/**
+ * A test bot: fixed abilities, no Grimoire, no improvisation. Development only (docs/DESIGN.md,
+ * "Clase"). Its HP lives in the catalog, like the classes'.
+ */
+export interface BotDefinition {
+  readonly id: BotId;
+  readonly label: string;
+  readonly element: ElementId;
+  readonly baseAbilities: readonly [BaseAbility, BaseAbility, BaseAbility];
+}
+
+export const BOTS: Readonly<Record<BotId, BotDefinition>> = {
+  obsidianGolem: {
+    id: "obsidianGolem",
+    label: "Golem de Obsidian",
+    element: "fire",
+    baseAbilities: [
+      { id: "obsidianFist", name: "Pumn de obsidian", form: "projectile", effects: [] },
+      { id: "stoneSkin", name: "Piele de piatră", form: "orbit", effects: ["shield"] },
+      { id: "quake", name: "Cutremur de piatră", form: "pulse", effects: ["explosion"] },
+    ],
+  },
+};
+
+export function botHp(id: BotId): number {
+  return catalog.botStats[id].hp;
 }

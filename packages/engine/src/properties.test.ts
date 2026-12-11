@@ -11,6 +11,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { MatchRecord, TurnInput } from "./actions";
 import { EVENT_PHASES, EVENT_TYPES, type MatchEvent, matchEventSchema, PHASES } from "./events";
+import { isBot } from "./fighters";
 import { type Match, playTurn, replayMatch, startMatch } from "./match";
 import { checkInput } from "./resolve";
 import type { MatchSpell } from "./spells";
@@ -53,7 +54,8 @@ const SPELLS = Object.fromEntries(CLASS_IDS.map((id) => [id, validSpells(id)])) 
 
 const spellArb = (classId: ClassId) => fc.constantFrom(...SPELLS[classId]);
 
-const fighterArb = fc.constantFrom(...CLASS_IDS).chain((classId) =>
+/** A player class with up to 3 Grimoire spells, or the test bot with none. */
+const classFighterArb = fc.constantFrom(...CLASS_IDS).chain((classId) =>
   fc.record({
     classId: fc.constant(classId),
     grimoire: fc.array(spellArb(classId), { maxLength: 3 }).map((spells) =>
@@ -65,6 +67,13 @@ const fighterArb = fc.constantFrom(...CLASS_IDS).chain((classId) =>
       })),
     ),
   }),
+);
+const fighterArb = fc.oneof(
+  { weight: 4, arbitrary: classFighterArb },
+  {
+    weight: 1,
+    arbitrary: fc.constant<MatchSetup["players"]["p1"]>({ classId: "obsidianGolem", grimoire: [] }),
+  },
 );
 
 /** A player's intent for a turn, turned into a legal input against the current state. */
@@ -93,9 +102,9 @@ const matchArb = fc.record({
 
 function legalInput(state: MatchState, player: PlayerId, intent: Intent): TurnInput {
   const fighter = state.fighters[player];
-  const spells = SPELLS[fighter.classId];
+  const spells = isBot(fighter.classId) ? [] : SPELLS[fighter.classId];
   const improvisation =
-    intent.improvise === null
+    intent.improvise === null || spells.length === 0
       ? undefined
       : {
           ...(spells[intent.improvise % spells.length] as (typeof spells)[number]),
