@@ -5,8 +5,12 @@
 - **Versiunea artefactului la arhivare:** `1797024941-1fe9`
 - **Data:** 2026-12-11
 - **Issue:** #56
-- **Stare:** în lucru
-- **Direcția aleasă:** —
+- **Stare:** aprobată de Vlad (11 dec 2026)
+- **Direcția aleasă:** nivelul 2, ilustrat; mărimea din luptă rămâne (pizza în zbor, aproape 80 px lățime pe
+  ecranul de 1440); restul după recomandări: primul set de zece obiecte rămâne așa, bolovanul, oala și butucul
+  pot fi și Puls; flăcările rămân în sus cât obiectul se rotește, gheața se rotește cu el; cardul vrăjii arată
+  miniatura obiectului; obiectul adus pe loc are marcajul „nou în arenă”, iar sfera de foc e forma de rezervă
+  (Vlad, 11 dec 2026). Se trec în `docs/DESIGN.md`, „Recuzita”.
 
 Fișierele de aici sunt cele ale artefactului la versiunea de mai sus: 47 de panouri (`*.dc.html`), `canvas.json`
 și copia tokenurilor design system-ului (`ds/arena-de-cenusa/tokens.json`). Cele 6 panouri noi și `canvas.json`
