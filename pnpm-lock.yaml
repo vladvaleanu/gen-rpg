@@ -291,7 +291,14 @@ importers:
         specifier: workspace:*
         version: link:../../packages/runes
 
-  tools/spell-eval: {}
+  tools/spell-eval:
+    dependencies:
+      '@arena/interpreter':
+        specifier: workspace:*
+        version: link:../../packages/interpreter
+      '@arena/runes':
+        specifier: workspace:*
+        version: link:../../packages/runes
 
 packages:
 

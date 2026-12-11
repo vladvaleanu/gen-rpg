@@ -151,7 +151,7 @@ const catalogSchema = z
 export type Catalog = z.infer<typeof catalogSchema>;
 
 const RAW_CATALOG = {
-  lexiconVersion: 2,
+  lexiconVersion: 3,
   balanceVersion: 2,
   rules: {
     powerBudget: 100,
@@ -197,6 +197,9 @@ const RAW_CATALOG = {
           "lansează",
           "azvârle",
           "scuipă",
+          "arunc",
+          "trage",
+          "lovește",
         ],
         notToConfuseWith: "Something that stays around the caster (Orbită).",
       },
@@ -278,7 +281,7 @@ const RAW_CATALOG = {
       lexicon: {
         meaning:
           "The first hit explodes on impact for extra damage and shatters the target's ice shield before landing.",
-        triggers: ["explodează", "detonează", "erupe", "se sparge", "bubuie"],
+        triggers: ["explodează", "detonează", "erupe", "se sparge", "bubuie", "explozie"],
         notToConfuseWith: "Fire that lingers (Arsură, Bazin). Intensity words call no rune.",
       },
     },
