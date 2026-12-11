@@ -7,6 +7,8 @@ stările lor. Ecranele (`docs/screens/`) se construiesc doar din aceste componen
   cu componentele desenate în toate stările, tokenurile și regulile. Aceleași nume și valori ca aici.
 - **În cod:** `apps/client/src/theme/tokens.ts` (tokenurile), `apps/client/src/theme/contrast.ts`
   (calculul de contrast) și `apps/client/src/theme/tokens.test.ts` (perechile de contrast, în CI).
+- **Istoria:** reviziile artefactului, exportate și cu capturi, sunt în
+  [`../design-archive/design-system/`](../design-archive/design-system/).
 - **Sursa de adevăr:** [`../DESIGN.md`](../DESIGN.md) câștigă în orice conflict. Culorile din `tokens.ts`
   sunt exact cele din tabelul „Culori” al documentului.
 

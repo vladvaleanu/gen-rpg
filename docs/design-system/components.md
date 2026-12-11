@@ -350,7 +350,7 @@ O stare activă pe un personaj: iconiță, nume și ture rămase. Se recunoaște
 | --- | --- | --- | --- | --- |
 | Arsură | foc | flacără pe siluetă | Arsură 2 | 6 damage pe tură, încă 2 ture. Trece prin scut. O stinge un scut de gheață. |
 | Bazin | foc | baltă cu flăcări | Bazin 3 | 4 damage pe tură, încă 3 ture. Rămâne pe teren, trece prin scut. |
-| Încetinire | ger | mână cu cristale | Încetinire 1 | −1 mană la următoarea regenerare. |
+| Încetinire | ger | mână cu cristale | Încetinire 1 | La finalul turei primești +2 mană în loc de +3. |
 | Scut | al celui care l-a pus | scut | Scut 25 | Absoarbe 25 damage din lovituri directe, până la finalul turei următoare. Arsura și bazinul trec. |
 | Scut de gheață | ger | scut cu fațete | Scut 25 | La fel, plus: stinge arsura de pe tine; o Explozie îl sparge. |
 | Eschivă | al celui care o aruncă | siluetă punctată | Eschivă | Anulează prima vrajă directă care te lovește în tura asta. |
@@ -716,7 +716,7 @@ Rezultatul meciului: victorie, înfrângere sau egal, cifrele, improvizațiile �
 1. Container: `Panel` cu rază 16 px, centrat, lățime 720 px, padding 32 px.
 2. Titlul: „Victorie”, „Înfrângere” sau „Egal”, Cinzel 32, 700, `text`.
 3. Subtitlul: Inter 14, `text-muted` („În 6 ture.”).
-4. Cifrele: damage total și vraja cea mai puternică (nume în miezul elementului, damage în Cinzel 22).
+4. Cifrele: damage total și vraja cea mai puternică (nume în miezul elementului, damage în Cinzel 20).
 5. Improvizațiile tale: `SpellCard` `compact`, fiecare cu `Button` secundar „Păstrează în Grimoar”.
 6. Acțiunile: „Revanșă” (principal, `interface`) și „Înapoi în lobby” (secundar).
 
