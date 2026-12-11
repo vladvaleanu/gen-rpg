@@ -91,6 +91,11 @@ const catalogSchema = z
       manaRegenPerTurn: positiveInt,
       maxMana: positiveInt,
       turnLimit: positiveInt,
+      /** The crowd's favor lives in 0..maxFavor and moves by favorStep per event (cosmetic). */
+      maxFavor: positiveInt,
+      favorStep: positiveInt,
+      /** The cast of the same spell that costs favor (the third). */
+      favorRepeatCast: positiveInt,
       /** Every shield lasts until the end of the next turn: 2 turn-ends counting the current one. */
       shieldDurationTurns: positiveInt,
       /** Cooldown by mana cost, ascending: the first tier with mana <= upToMana applies. */
@@ -150,6 +155,9 @@ const RAW_CATALOG = {
     manaRegenPerTurn: 3,
     maxMana: 10,
     turnLimit: 12,
+    maxFavor: 5,
+    favorStep: 1,
+    favorRepeatCast: 3,
     shieldDurationTurns: 2,
     cooldownTiers: [
       { upToMana: 2, turns: 1 },

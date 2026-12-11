@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 11 (12 dec 2026):** precizări din motor (PR 3.2): HP-ul se verifică după întreaga fază de atac; scutul pierde doar cât a absorbit; reîncărcarea începe după tura aruncării; limitele favoarei și a treia aruncare stau în catalog.
 - **Revizia 10 (12 dec 2026):** trei clarificări pentru motor: Eschiva anulează doar loviturile directe; la 0 HP în faza de atac meciul se oprește (rămâne doar favoarea turei); improvizația aduce favoare doar la prima aruncare.
 - **Revizia 9 (12 dec 2026):** evenimentele turei, starea meciului și meciul reluabil (etapa 3, PR 3.1; vezi `docs/decisions/0007-meci-reluabil.md`).
 - **Revizia 8 (11 dec 2026):** stilul recuzitei, ales din explorările vizuale rev3: nivelul ilustrat, mărimea din luptă, primul set de zece obiecte, rotația elementului, miniatura din cardul vrăjii.
@@ -78,6 +79,7 @@ Lupta e 1v1, pe ture cu alegere simultană, fără poziții și fără noroc. Un
 | Cost vrajă | putere ÷ 20, rotunjit în sus (2–5 mană) |
 | HP Mag de Cenușă | 100 |
 | HP Cavaler de Ger | 130 |
+| Favoarea publicului | 0–5, ±1 pe eveniment, −1 la a 3-a aruncare a aceleiași vrăji (doar cosmetică) |
 | Timp de alegere | 30 s pe tură |
 | Timp de incantație (generare) | până la 10 s, separat de cele 30 s |
 
@@ -85,7 +87,7 @@ Lupta e 1v1, pe ture cu alegere simultană, fără poziții și fără noroc. Un
 
 - **Pas automat:** dacă timpul expiră fără alegere, jucătorul trece tura.
 - **Fără noroc:** nu există șansă de critic sau ratare. Toate efectele sunt deterministe.
-- **Reîncărcare:** o vrajă folosită nu mai poate fi aruncată un număr de ture (din catalog: 1 pentru cost 2, 2 pentru cost 3–5).
+- **Reîncărcare:** o vrajă folosită nu mai poate fi aruncată un număr de ture (din catalog: 1 pentru cost 2, 2 pentru cost 3–5), numărate după tura în care ai aruncat-o.
 - **Efectele nu se cumulează la infinit:** aceeași stare aplicată din nou reîmprospătează durata, nu dublează valoarea.
 - **Interacțiuni între elemente (doar două, ambele decizii):** *gheața stinge focul*: un scut de gheață primit stinge arsura de pe purtător; *focul sparge gheața*: o vrajă cu Explozie distruge scutul de gheață al țintei înainte de impact.
 - **Victorie:** adversarul ajunge la 0 HP. După tura 12, câștigă cine are procentul de HP mai mare; la procent egal, meciul e egal.
@@ -94,10 +96,10 @@ Lupta e 1v1, pe ture cu alegere simultană, fără poziții și fără noroc. Un
 
 Detaliile care fac rezolvarea deterministă. Motorul le implementează exact așa.
 
-- **Numere întregi.** Toate valorile din catalog sunt întregi. Singura împărțire (scutul luat pe jumătate de Val) se rotunjește în jos.
+- **Numere întregi.** Toate valorile din catalog sunt întregi. Singura împărțire (scutul luat pe jumătate de Val) se rotunjește în jos. Un scut pierde doar cât a absorbit.
 - **Ținta efectelor.** Scutul Orbitei, Scutul și Eschiva sunt pe tine; toate celelalte, pe adversar.
 - **Scutul.** Un singur scut pe personaj. Orbita și Scutul din aceeași vrajă se adună (10 + 15 = 25). Un scut nou păstrează valoarea mai mare dintre cel rămas și cel nou și reîmprospătează durata. Orice scut ține până la finalul turei următoare și oprește doar loviturile directe; arsura și bazinul trec prin el.
-- **Ordinea în faza de atac.** Întâi Pulsurile din tura trecută, apoi vrăjile noi, simultan. Un Puls în așteptare se vede pe personajul care l-a aruncat.
+- **Ordinea în faza de atac.** Întâi Pulsurile din tura trecută, apoi vrăjile noi, simultan. Un Puls în așteptare se vede pe personajul care l-a aruncat. Toate atacurile fazei lovesc, iar HP-ul se verifică abia la finalul ei: un Puls care te aduce la 0 nu-ți oprește vraja aruncată în aceeași tură.
 - **Lovituri.** Fiecare formă dă o lovitură directă. Rafala adaugă o a doua lovitură, separată: scutul o absoarbe separat, Străpungerea se aplică și ei, Explozia doar primei.
 - **Eschiva** anulează toate loviturile primei vrăji care te atinge în tura asta (un Puls în așteptare e primul). Anulează doar loviturile directe: Arsura, Bazinul și Încetinirea acelei vrăji trec.
 - **Efecte în timp.** Arsura și Bazinul lovesc prima dată la finalul turei în care au fost aplicate. Pot fi active amândouă; fiecare, aplicată din nou, își reîmprospătează durata.
@@ -176,7 +178,7 @@ O vrajă = exact 1 formă + exact 1 element permis clasei + 0–2 efecte diferit
 - **Exemplu:** „Lance de foc care erupe în lavă la impact” = Proiectil + Foc + Explozie + Bazin = 80p, 4 mană. Rezultat: 26 damage, apoi 4 pe tură timp de 3 ture.
 - **Aspectul urmează mecanica.** „Erupe” cheamă Explozia, „în lavă” cheamă Bazinul, iar vizual primesc impactul de tip erupție și bazinul persistent. Formulările creative aleg aspectul dintre variantele permise de rune (vezi VFX procedural), dar nu schimbă puterea și nu pot arăta o mecanică pe care vraja n-o are.
 - **Peste limită:** dacă descrierea cere mai mult de 2 efecte (sau peste 100p), sistemul scoate efectele cu cea mai mică prioritate până încape și arată „Ajustat”, cu runa scoasă și cuvintele care au cerut-o. La prioritate egală pleacă întâi efectul mai scump, apoi cel aflat mai jos în catalog. Runele nu au niveluri: bugetul doar scoate.
-- **Catalogul e date, nu cod.** Stă într-un singur fișier (`packages/runes/catalog.ts`), validat cu zod, ca să poată fi echilibrat fără să atingi motorul. Acolo stau toate cifrele de echilibru: rune, buget, formula de mană, reîncărcări, mana de start, regenerarea și maximul, HP-ul claselor, limita de ture.
+- **Catalogul e date, nu cod.** Stă într-un singur fișier (`packages/runes/catalog.ts`), validat cu zod, ca să poată fi echilibrat fără să atingi motorul. Acolo stau toate cifrele de echilibru: rune, buget, formula de mană, reîncărcări, mana de start, regenerarea și maximul, HP-ul claselor, limita de ture, limitele și pasul favoarei.
 - **Două versiuni.** Catalogul are o versiune de lexicon (ce rune există și ce înseamnă) și una de echilibru (cifrele). O schimbare de cifre nu invalidează cache-ul de interpretări (vezi Pipeline).
 - **Echilibrul se verifică automat** cu simulatorul (`tools/balance-sim`), în două trepte:
   - *Analiza pe vrajă (etapa 2):* fiecare vrajă validă, contra unui adversar fără scut și contra unuia cu scut de 15. Raportează damage instant, damage pe 3 ture, damage/mană și o valoare totală în HP echivalent pe mană (damage întârziat × 0,85, scut propriu × 0,75, Eschivă = 15, Încetinire = 10; coeficienții stau în configul simulatorului, nu în catalog). Outlier = peste 125% din mediana clasei la același cost în mană; sub 75% = „capcană”, doar informativ. Pragurile sunt configurabile.
