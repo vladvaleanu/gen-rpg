@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 10 (12 dec 2026):** trei clarificări pentru motor: Eschiva anulează doar loviturile directe; la 0 HP în faza de atac meciul se oprește (rămâne doar favoarea turei); improvizația aduce favoare doar la prima aruncare.
 - **Revizia 9 (12 dec 2026):** evenimentele turei, starea meciului și meciul reluabil (etapa 3, PR 3.1; vezi `docs/decisions/0007-meci-reluabil.md`).
 - **Revizia 8 (11 dec 2026):** stilul recuzitei, ales din explorările vizuale rev3: nivelul ilustrat, mărimea din luptă, primul set de zece obiecte, rotația elementului, miniatura din cardul vrăjii.
 - **Revizia 7 (11 dec 2026):** animațiile (GSAP, personaje din piese animate din cod, particule și filtre PixiJS) și Discordul ca țintă după prototip (vezi `docs/decisions/0006-animatii-discord.md`).
@@ -98,10 +99,11 @@ Detaliile care fac rezolvarea deterministă. Motorul le implementează exact aș
 - **Scutul.** Un singur scut pe personaj. Orbita și Scutul din aceeași vrajă se adună (10 + 15 = 25). Un scut nou păstrează valoarea mai mare dintre cel rămas și cel nou și reîmprospătează durata. Orice scut ține până la finalul turei următoare și oprește doar loviturile directe; arsura și bazinul trec prin el.
 - **Ordinea în faza de atac.** Întâi Pulsurile din tura trecută, apoi vrăjile noi, simultan. Un Puls în așteptare se vede pe personajul care l-a aruncat.
 - **Lovituri.** Fiecare formă dă o lovitură directă. Rafala adaugă o a doua lovitură, separată: scutul o absoarbe separat, Străpungerea se aplică și ei, Explozia doar primei.
-- **Eschiva** anulează toate loviturile primei vrăji care te atinge în tura asta (un Puls în așteptare e primul). Nu oprește arsura și bazinul.
+- **Eschiva** anulează toate loviturile primei vrăji care te atinge în tura asta (un Puls în așteptare e primul). Anulează doar loviturile directe: Arsura, Bazinul și Încetinirea acelei vrăji trec.
 - **Efecte în timp.** Arsura și Bazinul lovesc prima dată la finalul turei în care au fost aplicate. Pot fi active amândouă; fiecare, aplicată din nou, își reîmprospătează durata.
 - **Încetinirea** scade cel mult 1 mană pe regenerare.
 - **Fără efecte duble.** Un efect apare cel mult o dată într-o vrajă.
+- **Meciul se oprește la 0 HP.** Dacă cineva ajunge la 0 HP în faza de atac, faza finală nu mai rulează (fără arsură, bazin, regenerare); se calculează doar favoarea turei, apoi meciul se termină. Dacă ajunge la 0 HP din arsură sau bazin, meciul se termină la finalul turei. În ambele cazuri, dacă amândoi ajung la 0 HP, meciul e egal.
 - **Slotul de Improvizație.** O improvizație nouă o înlocuiește pe cea din slot și poate fi aruncată imediat; reîncărcarea vrăjii vechi nu se transferă.
 
 ### Publicul arenei
@@ -109,8 +111,8 @@ Detaliile care fac rezolvarea deterministă. Motorul le implementează exact aș
 Arena are public. Publicul nu schimbă rezultatul luptei: răsplătește creativitatea, adică exact ce face jocul unic.
 
 - **Favoarea:** fiecare jucător are o favoare între 0 și 5; meciul începe de la 0.
-- **Crește cu 1** când arunci o improvizație, când arunci prima oară în meci o vrajă (abilitate sau vrajă din Grimoar) și când vraja ta declanșează o interacțiune între elemente (gheața stinge focul, focul sparge gheața). Aceeași vrajă poate aduce mai multe puncte în aceeași tură.
-- **Scade cu 1** când arunci a treia oară în meci aceeași vrajă. Pas nu schimbă favoarea.
+- **Crește cu 1** când arunci prima oară o improvizație nouă, când arunci prima oară în meci o vrajă (abilitate sau vrajă din Grimoar) și când vraja ta declanșează o interacțiune între elemente (gheața stinge focul, focul sparge gheața). Aceeași vrajă poate aduce mai multe puncte în aceeași tură.
+- **Scade cu 1** când arunci a treia oară în meci aceeași vrajă, improvizațiile incluse. Pas nu schimbă favoarea.
 - **În prototip, răsplata e doar cosmetică:** reacția publicului după tură, ovațiile, titlul „Favoritul mulțimii” pe ecranul de rezultat la 5 / 5. Un bonus de mecanică intră doar dacă îl confirmă duelurile simulate și Vlad.
 - **E deterministă:** motorul calculează favoarea și o trimite în evenimentele turei (`favor`: jucătorul, schimbarea, motivul: `improvisation`, `newSpell`, `interaction`, `repeat`); clientul doar o arată. Starea publică ține favoarea fiecărui jucător, ca să se vadă și după reconectare.
 - **Rezultatul** arată favoarea finală și, pe surse, câte evenimente au fost și cât au adus. Suma poate trece de 5, pentru că favoarea se oprește la 0 și la 5 la fiecare pas.
@@ -130,7 +132,7 @@ Motorul întoarce, pentru fiecare tură, starea nouă și lista ordonată a even
 | `shieldApplied` | apărare | scut pe cel care aruncă: valoarea după regula „rămâne cel mai mare”, dacă e de gheață, câte ture mai ține |
 | `dodgeReady` | apărare | Eschiva e pregătită pentru tura asta |
 | `pulsePending` | atac | un Puls aruncat acum: așteaptă pe cel care l-a aruncat și lovește tura următoare |
-| `dodged` | atac | Eschiva anulează loviturile primei vrăji care ajunge la jucător |
+| `dodged` | atac | Eschiva anulează loviturile directe ale primei vrăji care ajunge la jucător; efectele ei pe țintă trec |
 | `hit` | atac | o lovitură directă: valoarea, cât a absorbit scutul, cât a ajuns la HP, dacă a străpuns, HP-ul și scutul rămase |
 | `statusApplied` | atac | Arsură sau Bazin aplicat ori reîmprospătat: damage pe tură, ture rămase |
 | `slowApplied` | atac | Încetinire: câtă mană pierde ținta la următoarea regenerare |
@@ -139,7 +141,7 @@ Motorul întoarce, pentru fiecare tură, starea nouă și lista ordonată a even
 | `statusEnded` | apărare, final | Arsura sau Bazinul se termină: stinsă de un scut de gheață sau expirată |
 | `manaRegen` | final | mana câștigată, după Încetinire și maxim; mana rămasă |
 | `favor` | final | jucătorul, schimbarea, motivul (`improvisation`, `newSpell`, `interaction`, `repeat`) și favoarea după limitele 0–5 |
-| `matchEnded` | atac, final | învingătorul sau egal, și motivul (`knockout`, `turnLimit`) |
+| `matchEnded` | final | învingătorul sau egal, și motivul (`knockout`, `turnLimit`) |
 
 - **Faza „dezvăluire”** e începutul rezolvării: alegerile ascunse devin publice, iar mana se plătește. Urmează cele trei faze din „Tura”.
 - **Starea meciului** stă completă în motor:

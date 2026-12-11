@@ -28,7 +28,8 @@ export const EVENT_PHASES = {
   statusEnded: ["defense", "end"],
   manaRegen: ["end"],
   favor: ["end"],
-  matchEnded: ["attack", "end"],
+  /** Always the last event: after a knockout in the attack phase, only the favor runs. */
+  matchEnded: ["end"],
 } as const satisfies Record<string, readonly [Phase, ...Phase[]]>;
 export type EventType = keyof typeof EVENT_PHASES;
 export const EVENT_TYPES = Object.keys(EVENT_PHASES) as EventType[];
