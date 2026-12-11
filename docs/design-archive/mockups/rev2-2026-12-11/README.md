@@ -8,7 +8,7 @@
   rază 6 px, cifra de HP lângă bară, sloturi de 56 px, `FailureMessage` deasupra câmpului de incantație)
 - **Specificațiile:** [`docs/screens/`](../../../screens/), câte un fișier pe ecran; specificația câștigă în
   fața mockup-ului
-- **Stare:** în lucru (publicată pentru discuție, așteaptă aprobarea lui Vlad)
+- **Stare:** aprobată de Vlad (PR #42, 11 dec 2026). Următoarea revizie aduce `border-strong` nou și propunerile adoptate din genul arenei.
 
 ## Pagini
 

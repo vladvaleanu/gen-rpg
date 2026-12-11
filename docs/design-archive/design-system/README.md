@@ -7,4 +7,4 @@ ei, înghețată. Regulile arhivei: [`../README.md`](../README.md).
 | Revizie | Data | Versiunea artefactului | Stare | Ce s-a schimbat |
 | --- | --- | --- | --- | --- |
 | [rev1](rev1-2026-12-11/) | 2026-12-11 | `1797019243-bda2` | înlocuită | prima variantă: fundații, tokenuri, lista de componente |
-| [rev2](rev2-2026-12-11/) | 2026-12-11 | `1797020904-7476` | în lucru | cele 18 componente cu toate stările, coperta, Mișcare, `tokens.css` și bundle, pagina Arhivă |
+| [rev2](rev2-2026-12-11/) | 2026-12-11 | `1797020904-7476` | aprobată | cele 18 componente cu toate stările, coperta, Mișcare, `tokens.css` și bundle, pagina Arhivă |

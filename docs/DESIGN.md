@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 4 (11 dec 2026):** direcția vizuală (A, geometric plat, cu lumina lui C și cerneala lui B), publicul arenei (favoarea și crainicul), animația cut-out, modul local, `border-strong` mai deschis, confirmarea finală a turei.
 - **Revizia 3 (11 dec 2026):** găzduirea trece de pe serverul de acasă pe Railway (vezi `docs/decisions/0003-railway.md`).
 - **Revizia 2 (11 dec 2026):** catalog reechilibrat (mană = putere ÷ 20), interpretare ancorată în textul jucătorului, reguli de rezolvare complete, validare, categorii de respingere, reguli de nume pentru română și reguli pentru obiectele din afara lumii.
 
@@ -40,6 +41,7 @@ Prototipul e un meci PvP 1v1 jucabil prin link de invitație, cu vrăji scrise �
 | Grimoar minimal: creezi, testezi pe manechin, salvezi | Conturi, autentificare, progres pe nivele |
 | Rezultat de meci + salvarea unei improvizații | Tutorial complet, misiuni zilnice |
 | Bot de test (Golem de Obsidian), doar pentru dezvoltare | Mod PvE pentru jucători |
+| Mod local: doi jucători pe același calculator, pentru terenul de joc și playtesturi | Turnee locale, mai mult de doi jucători |
 | Desktop, minimum 1280 px | Mobil |
 | Salvare locală per jucător (nume + grimoar) în baza de date a serverului | Sincronizare între dispozitive |
 
@@ -51,7 +53,7 @@ Lupta e 1v1, pe ture cu alegere simultană, fără poziții și fără noroc. Un
 
 ### Tura
 
-1. **Alegere (30 s).** Ambii jucători aleg simultan o acțiune: o abilitate de clasă, o vrajă din Grimoar, Improvizația (vrajă scrisă acum) sau Pas (nu faci nimic, păstrezi mana). Alegerile sunt ascunse până la rezolvare.
+1. **Alegere (30 s).** Ambii jucători aleg simultan o acțiune: o abilitate de clasă, o vrajă din Grimoar, Improvizația (vrajă scrisă acum) sau Pas (nu faci nimic, păstrezi mana). Alegerile sunt ascunse până la rezolvare. Confirmarea cu Space e finală: după ea alegerea nu se mai schimbă, iar adversarul vede doar „a ales”.
 2. **Rezolvare, în trei faze fixe:**
    1. **Apărare:** scuturile și eschivele se aplică primele. Un scut de gheață stinge arsura purtătorului.
    2. **Atac:** întâi lovesc Pulsurile aruncate în tura trecută, apoi ambele vrăji noi, simultan. Dacă ambii ajung la 0 HP, meciul e egal.
@@ -94,6 +96,18 @@ Detaliile care fac rezolvarea deterministă. Motorul le implementează exact aș
 - **Încetinirea** scade cel mult 1 mană pe regenerare.
 - **Fără efecte duble.** Un efect apare cel mult o dată într-o vrajă.
 - **Slotul de Improvizație.** O improvizație nouă o înlocuiește pe cea din slot și poate fi aruncată imediat; reîncărcarea vrăjii vechi nu se transferă.
+
+### Publicul arenei
+
+Arena are public. Publicul nu schimbă rezultatul luptei: răsplătește creativitatea, adică exact ce face jocul unic.
+
+- **Favoarea:** fiecare jucător are o favoare între 0 și 5; meciul începe de la 0.
+- **Crește cu 1** când arunci o improvizație, când arunci prima oară în meci o vrajă (abilitate sau vrajă din Grimoar) și când vraja ta declanșează o interacțiune între elemente (gheața stinge focul, focul sparge gheața). Aceeași vrajă poate aduce mai multe puncte în aceeași tură.
+- **Scade cu 1** când arunci a treia oară în meci aceeași vrajă. Pas nu schimbă favoarea.
+- **În prototip, răsplata e doar cosmetică:** reacția publicului după tură, ovațiile, titlul „Favoritul mulțimii” pe ecranul de rezultat la 5 / 5. Un bonus de mecanică intră doar dacă îl confirmă duelurile simulate și Vlad.
+- **E deterministă:** motorul calculează favoarea și o trimite în evenimentele turei; clientul doar o arată.
+- **Crainicul arenei** citește jurnalul turei: o replică scurtă, scrisă de mână, din șabloane pe tip de eveniment, la persoana a treia, fără exclamații („Cavalerul ridică un zid de brumă. Scutul ține 25.”). Cifrele exacte rămân lângă replică.
+- **Cum arată publicul** (tribunele) și **salutul de final** se hotărăsc după următoarea revizie a explorărilor vizuale.
 
 ## Catalogul de rune
 
@@ -299,6 +313,7 @@ Modelul de limbaj produce doar alegeri într-un spațiu desenat de oameni. Nimic
 - **Lista neagră de cuvinte în nume:** suprem, ultim, epic, legendar, infinit, divin, mistic, întunecat, absolut și aceeași hiperbolă în alte cuvinte (nesfârșit, nemărginit, etern, veșnic), cu toate formele lor („întunecată”, „supremul”), orice superlativ („cel mai”, „atot-”, „prea-”, „ultra-”, „super-”, „hiper-”, „mega-”) și vocabularul interzis în interfață. Se verifică pe textul normalizat.
 - **Generator de rezervă:** dacă numele propus încalcă regulile, se construiește din liste scrise de mână pe element, cu seed din hash: substantive marcate cu genul și complemente fie invariabile („de jar”, „din cenușă”), fie adjective cu formă de masculin și de feminin, ca acordul să iasă mereu corect. Generatorul nu folosește „al/a”. Minimum 20 de substantive și 20 de complemente pe element, fără clișee.
 - **Diacritice corecte:** ș și ț cu virgulă dedesubt (U+0219, U+021B), nu cu sedilă.
+- **Crainicul arenei** vorbește doar din șabloane scrise de mână, câte unul pe tip de eveniment, în `apps/client/src/copy/ro.ts`; modelul de limbaj nu scrie niciodată replici.
 - **Fără text de atmosferă generat în meci.** Descrierea scurtă a vrăjii vine din șabloane pe rune („Lovește și lasă pământul în flăcări.”), scrise de mână.
 - **Toate textele de interfață sunt scrise de mână,** scurte, la persoana a doua, în limbaj de joc. Motivul unei respingeri vine dintr-o listă de categorii, nu din textul liber al modelului.
 
@@ -347,6 +362,16 @@ Fiecare ecran are o specificație în `docs/screens/` (componente, stări, date,
 
 Stilul e dark fantasy sobru: noapte, piatră, aur stins, iar lumina vine doar din magie. Valorile de mai jos sunt cele din mockup și devin design tokens în `apps/client/src/theme/tokens.ts`. Componentele, stările lor și mișcarea sunt descrise în design system: `docs/design-system/` și artefactul „Arena de Cenușă — design system”.
 
+### Direcția vizuală
+
+Aleasă din explorările vizuale (`docs/design-archive/explorations/rev1-2026-12-11/`):
+
+- **Baza: A, geometric plat.** Plăci geometrice în trei tonuri, siluete clare, lumină doar în punctele magice: continuarea ecranului de luptă.
+- **Lumina din C, doar în momentele de magie:** conturul aprins al personajului care aruncă sau e lovit, pata de lumină care merge cu vraja.
+- **Cerneala din B, doar în Grimoar, în cercul de rune și la runele mari:** contur și hașură, ca într-un grimoar.
+- **Personajele au animație cut-out:** din piese vectoriale ierarhice, cu pivoturi (glugă și cap, trunchi, braț, armă), mutate și rotite, nu desenate cadru cu cadru. Echipamentul cosmetic de după prototip înlocuiește piese.
+- **Iconițele finale** (rune și stări) se desenează în direcția A, ca fișiere SVG, la etapele 6–7.
+
 ### Culori
 
 | Token | Valoare | Folosire |
@@ -356,7 +381,7 @@ Stilul e dark fantasy sobru: noapte, piatră, aur stins, iar lumina vine doar di
 | `panel` | `#15111D` | panouri HUD |
 | `panel-raised` | `#1E1A28` | sloturi, chip-uri |
 | `border` | `#3A3145` | contururi |
-| `border-strong` | `#4A3E66` | contururi active, câmpuri de text |
+| `border-strong` | `#6F5D99` | contururi active, câmpuri de text |
 | `text` | `#F1ECE2` | text principal |
 | `text-muted` | `#A69CB8` | text secundar |
 | `gold` | `#E2B65C` | accent de interfață, titluri de secțiune, selecție |
@@ -374,8 +399,8 @@ Stilul e dark fantasy sobru: noapte, piatră, aur stins, iar lumina vine doar di
 
 ### Reguli de compoziție
 
-- Rază de colț 10–16 px pe panouri, 6–10 px pe chip-uri și butoane.
-- Butoane de minimum 44 px înălțime. Acțiunea principală: plină (aur sau culoarea elementului); secundară: contur.
+- Rază de colț 10–16 px pe panouri; 6 px pe chip-uri (nu pastile); 10 px pe butoane, sloturi și câmpuri.
+- Butoane de minimum 44 px înălțime. Acțiunea principală: plină, cu text `bg`: aur pentru interfață, `fire-deep` pentru o vrajă de foc, `frost` pentru o vrajă de ger (`frost-deep` e prea închis); secundară: contur.
 - Un singur accent puternic pe ecran la un moment dat: vraja activă sau butonul de confirmare.
 - Aurul e pentru interfață, nu pentru magie. Culorile elementelor apar doar pe vrăji și stări.
 
@@ -525,7 +550,12 @@ Aceste idei sunt păstrate, dar nu se construiesc acum. Nicio decizie din protot
 | Credite | Din victorii, înfrângeri, misiuni zilnice; plătesc interpretările peste o cotă zilnică gratuită |
 | PvE | Golemul și alți monștri ca adversari controlați de server, cu misiuni |
 | Clase noi | Fiecare cu element, forme și efecte proprii; elemente noi (umbră, natură) |
-| Poziții în arenă | Posibil 3 rânduri (aproape, mijloc, departe), dacă zona și teleportul cer mai multă profunzime |
+| Poziții în arenă | Întâi un experiment cu două distanțe (aproape / departe) în terenul de joc din etapa 3; apoi, poate, 3 rânduri, dacă zona și teleportul cer mai multă profunzime |
+| Scara arenei | Adversari tot mai grei, controlați de server, și campioni cu vrăji-semnătură; Golemul e primul |
+| Ranguri și titluri | Câștigate din victorii („Ucenic al Cenușii” → „Campion”), doar cosmetice; pregătesc potrivirea după nivel |
+| Echipament cosmetic | Piese de personaj (glugi, coifuri, toiege) deblocate din victorii, puse în locul pieselor cut-out; puterea rămâne fixă; se vând apoi în Bazar |
+| Crearea personajului | Doar cosmetică: siluetă, culori din paletă, nume, titlu; fără atribute |
+| Provocări cu manechinul | Tutorial prin provocări („sparge scutul de gheață cu o Explozie”) |
 | Conturi | Autentificare reală, progres, sincronizare între dispozitive |
 | Mobil | HUD adaptat pentru ecran vertical; câmpul de text e provocarea principală |
 | Matchmaking | Clasament și potrivire după nivel |
@@ -556,3 +586,5 @@ Aceste idei sunt păstrate, dar nu se construiesc acum. Nicio decizie din protot
 | Straturi vizuale | formă, mișcare, impact, paletă | `VisualLayers` |
 | Seed | valoare din hash care fixează variațiile vizuale | `seed` |
 | Pas | trecerea turei fără acțiune | `pass` |
+| Favoare | aprecierea publicului, 0–5, doar cosmetică în prototip | `favor` |
+| Crainic | vocea care citește jurnalul turei, din șabloane scrise de mână | `announcer` |

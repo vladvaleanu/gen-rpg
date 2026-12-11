@@ -7,8 +7,8 @@
 - **Pornește de la:** mockup-urile rev2 (ecranul „05 · Luptă — alegere”) și design system-ul rev2, instalat
   în canvas ca `ds/arena` (copii ale fișierelor design system-ului; nu sunt arhivate aici, ci în
   `design-system/rev2-2026-12-11/`)
-- **Stare:** în lucru (propuneri de discutat cu Vlad; nimic nu e adoptat încă)
-- **Direcția aleasă:** —
+- **Stare:** aprobată (Vlad, 11 dec 2026): adoptate 1, 3, 4 și 6; 2 și 5 se hotărăsc după următoarea revizie a explorărilor vizuale; 7 rămâne experiment
+- **Direcția aleasă:** recomandările din #43, trecute în `docs/DESIGN.md` (revizia 4)
 
 ## Inspirație, nu copie
 
@@ -20,12 +20,12 @@ Identitatea rămâne a noastră: arena de cenușă, noaptea, piatra, lumina doar
 
 | Nr. | Propunerea | Unde se vede | Stare |
 | --- | --- | --- | --- |
-| 1 | Favoarea publicului: 5 trepte pe jucător; crește la improvizații, vrăji noi în meci și interacțiuni foc–gheață, scade la repetări; răsplată întâi cosmetică | `Main`, `Rezultat-salut` | propusă |
-| 2 | Publicul în tribune, luminat doar de magia duelului | `Main`, `Rezultat-salut` | propusă |
-| 3 | Animație cut-out: personaje din piese ierarhice, cu pivoturi | `Personaj-cutout` | propusă |
-| 4 | Crainicul arenei: replici scurte, scrise de mână, din șabloane, în jurnalul turei | `Main` | propusă |
-| 5 | Salutul de final, fără violență | `Rezultat-salut` | propusă |
-| 6 | Modul local pentru doi jucători, cu predarea tastaturii | `Mod-local` | propusă |
+| 1 | Favoarea publicului: 5 trepte pe jucător; crește la improvizații, vrăji noi în meci și interacțiuni foc–gheață, scade la repetări; răsplată întâi cosmetică | `Main`, `Rezultat-salut` | adoptată, doar cosmetică în prototip |
+| 2 | Publicul în tribune, luminat doar de magia duelului | `Main`, `Rezultat-salut` | de hotărât după explorări |
+| 3 | Animație cut-out: personaje din piese ierarhice, cu pivoturi | `Personaj-cutout` | adoptată |
+| 4 | Crainicul arenei: replici scurte, scrise de mână, din șabloane, în jurnalul turei | `Main` | adoptată |
+| 5 | Salutul de final, fără violență | `Rezultat-salut` | de hotărât după explorări |
+| 6 | Modul local pentru doi jucători, cu predarea tastaturii | `Mod-local` | adoptată |
 | 7 | Distanța în arenă (aproape / departe) | `Distanta` | experiment, de testat în terenul de joc |
 
 ## Pagini

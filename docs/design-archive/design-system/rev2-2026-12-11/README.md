@@ -3,7 +3,7 @@
 - **Artefact:** [„Arena de Cenușă — design system”](https://claude.ai/artifact/MpsRM9v9ArLbkoKAtK9GPa), slug
   `a8a5cd7c-d032-4984-8e16-3cdfd33826b9`, tipul Design System
 - **Versiunea artefactului la arhivare:** `1797020904-7476`
-- **Stare:** în lucru (prezentată lui Vlad în PR-ul care închide #19)
+- **Stare:** aprobată de Vlad (PR #39, 11 dec 2026). Următoarea revizie trece `border-strong` la `#6F5D99` și adaugă componentele propunerilor adoptate.
 - **Capturi:** `captures/`, câte una pe componentă și coperta, randate local cu Edge headless din aceleași fișiere,
   la 960 px lățime.
 

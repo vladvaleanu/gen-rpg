@@ -25,7 +25,7 @@ Un singur tem: noaptea. Fără temă luminoasă în prototip.
 | `panel` | `#15111D` | panou | plăcile de nume, dock-ul de jos, cardurile mari |
 | `panel-raised` | `#1E1A28` | suprafață ridicată | sloturi, chip-uri, tooltip-uri, rânduri de jurnal |
 | `border` | `#3A3145` | contur | marginea panourilor, separatoare |
-| `border-strong` | `#4A3E66` | contur activ | câmpuri de text, butoane secundare, sloturi |
+| `border-strong` | `#6F5D99` | contur activ | câmpuri de text, butoane secundare, sloturi |
 
 Panourile de peste scenă folosesc `panel` la 90% opacitate (`opacity.overlayPanel`), ca arena să se
 simtă dedesubt. Nimic altceva nu e transparent.
@@ -90,7 +90,7 @@ Pe umpleri:
 | `text` | `frost-deep` | 6,24 | text pe fond de scut de gheață |
 | `text` | `border` | 10,46 | tasta de pe slot (1–7) |
 
-**Interzise ca text:** `hp` (3,77 pe `panel`), `frost-deep` (2,53), `border` (1,51), `border-strong` (1,92).
+**Interzise ca text:** `hp` (3,77 pe `panel`), `frost-deep` (2,53), `border` (1,51), `border-strong` (3,28).
 Cifra de HP se scrie cu `text`, lângă bară, nu peste umplerea roșie (`text` pe `hp` are 4,19:1).
 
 ### Semne fără text (≥ 3:1)
@@ -104,8 +104,8 @@ Cifra de HP se scrie cu `text`, lângă bară, nu peste umplerea roșie (`text` 
 | inelul de focus `text` | `bg` / `panel` / `panel-raised` | 16,75 / 15,79 / 14,46 |
 | iconițe `fire` / `frost` / `text-muted` | `panel-raised` | 8,09 / 9,37 / 6,54 |
 
-`border-strong` are 1,92:1 pe `panel`: un control desenat doar cu el (câmpul de text, butonul secundar)
-trebuie să aibă și etichetă vizibilă și fond diferit de panou. Vezi propunerea de mai jos.
+`border-strong` (`#6F5D99`) are 3,48:1 pe `bg`, 3,28:1 pe `panel` și 3,00:1 pe `panel-raised`: conturul unui
+control se vede fără ajutor, dar nu e niciodată text.
 
 ## Tipografie
 
@@ -231,14 +231,16 @@ Pe ecran există un singur element plin și luminos în același timp:
 - **Mișcare redusă:** vezi [`motion.md`](motion.md). Nimic nu depinde de animație ca să fie înțeles.
 - **Limbă:** `lang="ro"` pe document; diacritice corecte (ș, ț cu virgulă).
 
-## Propuneri pentru DESIGN.md
+## Decizii (11 decembrie 2026)
 
-Valorile de mai sus sunt exact cele din document. Ce ar merita schimbat, cu acordul lui Vlad:
+Propunerile de mai jos au fost acceptate de Vlad și trecute în `docs/DESIGN.md` (revizia 4):
 
-1. **`border-strong` → `#6F5D99`.** Acum are 1,92:1 pe `panel` și 2,04:1 pe `bg`, sub pragul de 3:1 pentru
-   conturul unui control (WCAG 1.4.11). `#6F5D99` păstrează nuanța și dă 3,28:1 pe `panel`, 3,48:1 pe
-   `bg`, 3,00:1 pe `panel-raised`.
-2. **Chip-uri cu rază de 6 px**, nu pastile, cum le arăta mockup-ul: documentul spune 6–10 px pe
-   chip-uri. De confirmat că pastilele nu erau o alegere voită pentru stări.
-3. **Butonul de aruncare al Cavalerului** e plin `frost`, nu `frost-deep`: de trecut în „Reguli de
-   compoziție” care ton din element umple butonul principal.
+1. **`border-strong` → `#6F5D99`.** Valoarea veche, `#4A3E66`, avea 1,92:1 pe `panel` și 2,04:1 pe `bg`,
+   sub pragul de 3:1 pentru conturul unui control (WCAG 1.4.11). `#6F5D99` păstrează nuanța și dă 3,28:1 pe
+   `panel`, 3,48:1 pe `bg`, 3,00:1 pe `panel-raised`.
+2. **Chip-uri cu rază de 6 px**, inclusiv cele de stare, nu pastile.
+3. **Butonul principal plin** are text `bg`: aur pentru interfață, `fire-deep` pentru o vrajă de foc, `frost`
+   pentru o vrajă de ger.
+4. **Confirmarea turei cu Space e finală**; adversarul vede doar „a ales”.
+5. **Câmpul de nume** folosește tiparul `IncantationField` până intră în design system o componentă `TextField`.
+6. **Iconițele finale** (rune și stări) se desenează în direcția vizuală A, ca fișiere SVG, la etapele 6–7.
