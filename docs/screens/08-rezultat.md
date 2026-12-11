@@ -6,7 +6,7 @@
 **PR:** 8.4 Rezultatul ([#33](https://github.com/vladvaleanu/gen-rpg/issues/33)); o variantă minimă (titlu,
 motiv, statistici, butoane, fără „Păstrează în Grimoar”) poate intra în 6.3
 ([#24](https://github.com/vladvaleanu/gen-rpg/issues/24)), ca fluxul să fie complet ·
-**Componente:** `ResultSummary`, `SpellCard`, `RuneChip`, `Button`, `Panel`, `Tooltip`
+**Componente:** `ResultSummary`, `FavorMeter`, `SpellCard`, `RuneChip`, `Button`, `Panel`, `Tooltip`
 
 ## Scop
 
@@ -28,6 +28,7 @@ una în Grimoar, apoi revanșa sau întoarcerea în lobby.
 | Antet | sus, centrat | titlul (`ro.result.victory` / `defeat` / `draw`) în Cinzel 700, ~64 px; dedesubt motivul (`ro.result.reasons.*`) |
 | Față în față | sub antet | portretele celor doi cu nume, clasă și viața finală; câștigătorul cu contur `gold`, la egal ambele neutre |
 | Statistici | `ResultSummary`, ~560 px, stânga | `ro.result.stats.turns`, `ro.result.stats.totalDamage` (tu și adversarul), `ro.result.stats.strongestSpell` (nume + cifră), `ro.result.stats.improvisations` (număr) |
+| Favoarea publicului | sub titlu, `Panel` `raised` | `ro.result.favorTitle`, `FavorMeter` mare cu `ro.favor.value(n, 5)`; defalcarea pe surse (`ro.favor.sources.*` cu `ro.favor.sourceCount(număr, schimbare)`); la 5 / 5, chip-ul `ro.result.crowdFavorite` lângă titlu; favoarea adversarului pe un rând, `ro.result.opponentFavor` |
 | Improvizații | `Panel`, ~700 px, dreapta | `ro.result.improvisationsTitle`, `ro.result.keepRule`; câte un `SpellCard` compact pe improvizație (nume, rune, cost, fragmentele tale), fiecare cu `Button` secundar `ro.result.keep` |
 | Acțiuni | jos, centrat | `Button` principal `ro.result.rematch`, `Button` secundar `ro.result.backToLobby` |
 
@@ -61,6 +62,7 @@ La 1280 px coloanele se îngustează; lista de improvizații derulează dacă ar
 | --- | --- |
 | Rezultatul, motivul, tura | `match.finished` |
 | Statistici (ture, damage total, vraja cea mai puternică) | `match.finished` → statistici |
+| Favoarea finală și defalcarea ei | `match.finished` → favoarea fiecăruia, cu numărul de improvizații, vrăji noi, interacțiuni și repetări (propunere: motorul le numără; clientul nu le calculează) |
 | Viața finală | ultima stare publică |
 | Improvizațiile tale | `match.finished` → improvizațiile fiecăruia (doar ale lui): rune, fragmente, nume, seed |
 | Cifrele de pe carduri | `resolveStats` |
@@ -87,6 +89,10 @@ La 1280 px coloanele se îngustează; lista de improvizații derulează dacă ar
 | `ro.result.reasons.opponentForfeit(name)` | {name} a pierdut două ture la rând fără legătură. |
 | `ro.result.reasons.youForfeit` | Ai pierdut două ture la rând fără legătură. |
 | `ro.result.stats.*` | Ture · Damage total · Vraja cea mai puternică · Improvizații |
+| `ro.result.favorTitle` / `ro.result.crowdFavorite` | Favoarea publicului / Favoritul mulțimii |
+| `ro.favor.sources.*` | Improvizații aruncate · Vrăji noi în meci · Interacțiuni între elemente · Aceeași vrajă a treia oară |
+| `ro.favor.sourceCount(count, delta)` | 2 · +2 |
+| `ro.result.opponentFavor(name, n, max)` | Mara: 4 / 5 |
 | `ro.result.improvisationsTitle` | Improvizațiile tale |
 | `ro.result.keep` / `ro.result.kept` | Păstrează în Grimoar / Păstrată în Grimoar |
 | `ro.result.keepRule` | Poți păstra una. |
@@ -112,8 +118,13 @@ La 1280 px coloanele se îngustează; lista de improvizații derulează dacă ar
 - [ ] Revanșa pornește doar când amândoi au cerut-o și duce în Pregătire, în aceeași cameră.
 - [ ] „Înapoi în lobby” iese din cameră și duce în Lobby.
 - [ ] Toate cifrele vin din `match.finished` sau din catalog.
+- [ ] Favoarea finală și defalcarea ei apar pentru tine; titlul „Favoritul mulțimii” apare doar la 5 / 5 și nu schimbă rezultatul.
 
 ## Propuneri și întrebări deschise
+
+- **Defalcarea favoarei** poate da o sumă mai mare decât 5: favoarea se oprește la 5 și la 0 la fiecare pas.
+  Se arată numărul de evenimente pe sursă și schimbarea lor, iar totalul e cel primit (propunere).
+- **Salutul de final** și tribunele nu apar în rev3; se hotărăsc după explorările vizuale.
 
 - **Păstrarea în Grimoar** nu are mesaj în „Multiplayer”. Propunere: `grimoire.keep` (client → server, id-ul
   improvizației), valabil cât camera e în `finished`; serverul o salvează în SQLite și confirmă.

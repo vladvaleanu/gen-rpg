@@ -32,13 +32,10 @@ La 1280 px nimic nu se mută: formularul e centrat și are lățime fixă.
 ## Componente
 
 - `Panel` pentru formular.
+- `TextField` pentru nume: etichetă, câmp de o linie (contur `border-strong`), contorul „4 / 16”, regula sub
+  câmp și mesajul de eroare (stările normal, focus, eroare, dezactivat). `IncantationField` rămâne doar pentru
+  incantație.
 - `Button`, varianta principală (plină, aur), înălțime minimă 44 px.
-
-### Componente noi propuse pentru design system
-
-- **`TextField`**: câmp de o linie cu etichetă, regulă sub câmp și mesaj de eroare (stările normal, focus,
-  eroare, dezactivat). E nevoie de el aici și la codul camerei ([03](03-lobby.md)), dacă `RoomCode` nu are un
-  mod de introducere. `IncantationField` e specific incantației și nu se refolosește pentru nume.
 
 ## Stări
 

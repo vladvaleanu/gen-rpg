@@ -3,7 +3,7 @@
 **Canvas:** [03 · Lobby](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lobby),
 [03 · Lobby — aștepți adversarul](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss#artboard-Lobby-asteptare) ·
 **PR:** 6.3 Fluxul de ecrane ([#24](https://github.com/vladvaleanu/gen-rpg/issues/24)) ·
-**Componente:** `Panel`, `Button`, `RoomCode`, `NamePlate`, `FailureMessage`
+**Componente:** `Panel`, `Button`, `TextField`, `RoomCode`, `NamePlate`, `FailureMessage`
 
 ## Scop
 
@@ -31,8 +31,9 @@ codul primit. De aici se ajunge și în Grimoar.
 | --- | --- | --- |
 | Antet | sus, bandă de ~64 px | `ro.lobby.title`; la dreapta `NamePlate` compact cu portretul, numele și clasa ta, legătura `ro.lobby.changeClass` |
 | Creează | `Panel` stânga, ~560 px | titlul `ro.lobby.createRoom`, `ro.lobby.createHint`, `Button` principal |
-| Intră | `Panel` dreapta, ~560 px | titlul `ro.lobby.joinRoom`, câmpul de cod (`ro.lobby.codeLabel`, `ro.lobby.codeRule`), eroarea, `Button` secundar `ro.lobby.join` |
-| Grimoar | bandă jos, lățime totală | `ro.lobby.grimoire`, `ro.lobby.grimoireHint`, `Button` secundar |
+| Intră | `Panel` dreapta, ~560 px | titlul `ro.lobby.joinRoom`, `TextField` pentru cod (`ro.lobby.codeLabel`, `ro.lobby.codeHint`; JetBrains Mono, majuscule, 5 litere), eroarea, `Button` secundar `ro.lobby.join` |
+| Grimoar | bandă jos, stânga | `ro.lobby.grimoire`, `ro.lobby.grimoireHint`, `Button` secundar `ro.lobby.openGrimoire` |
+| Mod local | bandă jos, dreapta | `ro.local.entry`, `ro.local.entryHint`, `Button` secundar `ro.local.start`; duce la [11 · Mod local](11-mod-local.md) |
 
 Un singur accent pe ecran: butonul „Creează cameră”.
 
@@ -54,8 +55,8 @@ La 1280 px panourile Creează / Intră se îngustează la ~520 px; nimic nu trec
 
 ### Componente noi propuse pentru design system
 
-- **`TextField`** sau un **mod de introducere în `RoomCode`**: 5 căsuțe (sau un câmp) pentru cod, majuscule
-  automate, lipire acceptată. Aceeași nevoie ca la [01](01-intrare.md).
+- Codul se scrie într-un `TextField` (majuscule automate, doar alfabetul codurilor, lipirea unui link extrage
+  codul); `RoomCode` rămâne pentru afișarea codului în așteptare.
 - **`Portrait`**: portretul clasei în cerc, folosit în `NamePlate`, `ClassCard`, aici și în Pregătire; plus
   varianta „loc gol”.
 

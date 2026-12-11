@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>07 · Eșecuri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A10}
+a{color:#E2B65C}a:hover{color:#F3D48F}
+.root{position:relative;width:1440px;height:900px;overflow:hidden;background:#0B0A10;color:#F1ECE2;font-family:Inter,system-ui,sans-serif}
+.cz{font-family:Cinzel,serif;font-weight:700}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500}
+.mut{color:#A69CB8}
+.panel{background:#15111D;border:1px solid #3A3145;border-radius:16px;box-sizing:border-box}
+.glass{background:rgba(21,17,29,.9);border:1px solid #3A3145;border-radius:14px;box-sizing:border-box}
+.eyebrow{font-family:Cinzel,serif;font-size:13px;font-weight:700;letter-spacing:.1em;color:#E2B65C;margin:0}
+.btn{height:44px;padding:0 18px;border-radius:10px;font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-p{background:#E2B65C;color:#0B0A10;border:0}
+.btn-s{background:transparent;color:#F1ECE2;border:1px solid #6F5D99}
+.btn-fire{background:#FF7A3D;color:#0B0A10;border:0}
+.btn-frost{background:#7CC8FF;color:#0B0A10;border:0}
+.btn-q{background:transparent;color:#A69CB8;border:0;padding:0 10px}
+.btn-lg{height:52px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid currentColor;border-radius:5px;font:500 11px 'JetBrains Mono',monospace;box-sizing:border-box;opacity:.8}
+.field{box-sizing:border-box;width:100%;background:#0B0A10;border:1px solid #6F5D99;border-radius:10px;padding:12px 14px;color:#F1ECE2;font:400 16px/1.45 Inter,sans-serif;resize:none}
+.field::placeholder{color:#A69CB8}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;background:#1E1A28;border:1px solid #3A3145;color:#F1ECE2;font:500 13px Inter,sans-serif;white-space:nowrap;box-sizing:border-box}
+.chip.cut{background:transparent;border-style:dashed;color:#A69CB8;text-decoration:line-through}
+button.chip{cursor:pointer}
+.q{font-size:12px;color:#A69CB8;white-space:nowrap}
+.pts{font:500 12px 'JetBrains Mono',monospace;color:#A69CB8}
+.rh{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px}
+.st{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:6px;border:1px solid;background:#1E1A28;color:#F1ECE2;font:500 12px Inter,sans-serif;white-space:nowrap;box-sizing:border-box;cursor:default}
+.badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;white-space:nowrap;box-sizing:border-box}
+.hpbar{position:relative;flex-grow:1;height:12px;background:#0B0A10;border:1px solid #3A3145;border-radius:6px;overflow:hidden;box-sizing:border-box}
+.hpbar i{position:absolute;top:0;bottom:0;background:#C8403F}
+.pips{display:flex;gap:6px;align-items:center}
+.pip{width:9px;height:9px;margin:0 1px;transform:rotate(45deg);background:#6FA8FF;flex-shrink:0;box-sizing:border-box}
+.pip.e{background:transparent;border:1.5px solid #6FA8FF}
+.pip.s{background:#0B0A10;border:3px solid #6FA8FF}
+.slot{position:relative;width:56px;height:56px;border-radius:10px;background:#1E1A28;border:1px solid #6F5D99;color:#F1ECE2;display:flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;padding:0;flex-shrink:0}
+.slot .k{position:absolute;left:3px;top:3px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;background:#3A3145;border-radius:6px;font:500 12px 'JetBrains Mono',monospace;color:#F1ECE2}
+.slot .c{position:absolute;right:5px;bottom:3px;font:500 12px 'JetBrains Mono',monospace;color:#6FA8FF}
+.slot.sel{box-shadow:inset 0 0 0 2px #E2B65C;border-color:#E2B65C}
+.slot .dim{opacity:.45;filter:grayscale(1)}
+.slot.cd{background:#15111D;border-style:dashed}
+.slot .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 20px Cinzel,serif;color:#F1ECE2}
+.slot.empty{background:transparent;border:1px dashed #3A3145;color:#A69CB8}
+.slot:disabled{cursor:default}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:12px;color:#A69CB8}
+.row{display:flex;gap:8px}
+.bal{height:8px;background:#0B0A10;border-radius:6px;overflow:hidden}
+.bal i{display:block;height:100%;background:#E2B65C}
+.fx{transform-box:fill-box;transform-origin:center}
+.up{transform-box:fill-box;transform-origin:50% 100%}
+.spin{animation:spin 14s linear infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.breathe{animation:pulse 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #F1ECE2;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}.t th,.t td{padding:9px 10px;border-bottom:1px solid #2A2433;vertical-align:top}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div class="root" style="padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; align-items: baseline; gap: 16px"><h1 class="cz" style="margin: 0; font-size: 26px">Eșecuri</h1><p class="mut" style="margin: 0; font-size: 13px">Un singur tipar: același loc (deasupra câmpului în luptă, sub el în Grimoar), aceeași formă, în limbaj de joc. Fără roșu.</p></div><div style="display: flex; gap: 16px; flex-grow: 1; min-height: 0"><div style="width: 520px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px"><div class="panel" style="padding: 16px; background: rgba(21,17,29,.94)"><div style="display: flex; flex-direction: column; gap: 8px"><div role="status" class="panel" style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 10px; background: #1E1A28; border-color: #6F5D99"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A69CB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3l-2 6 4 3-3 4 1 5"></path></svg><div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 14px; font-weight: 500; line-height: 1.4">Focul nu știe să vindece. Încearcă un scut de cenușă.</div><div class="mut" style="font-size: 12px">Ai folosit incantația turei.</div></div></div><div style="display: flex; justify-content: space-between; align-items: baseline"><label id="inc-label" for="inc" class="cz" style="font-size: 15px; color: #E2B65C">Grimoar</label><span class="mut" style="font-size: 12px">respingere</span></div><div style="display: flex; gap: 10px; align-items: stretch"><div style="position: relative; flex-grow: 1; min-width: 0"><div class="field" role="textbox" aria-readonly="true" aria-labelledby="inc-label" style="height: 72px"><span style="text-decoration: underline dotted #A69CB8; text-underline-offset: 4px">Mă vindec</span> cu flăcări și îmi recapăt puterile</div><span class="mono" style="position: absolute; right: 12px; bottom: 8px; font-size: 12px; color: #A69CB8">47 / 200</span></div><button type="button" class="btn btn-s" style="height: 72px; flex-shrink: 0" aria-disabled="true" disabled>Incantează</button></div></div></div><div class="panel" style="padding: 16px; background: rgba(21,17,29,.94)"><div style="display: flex; flex-direction: column; gap: 8px"><div role="status" class="panel" style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 10px; background: #1E1A28; border-color: #6F5D99"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A69CB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l6 8-6 8-6-8z"></path></svg><div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 14px; font-weight: 500; line-height: 1.4">Ai nevoie de <span class="mono" style="color: #6FA8FF">4</span> mană, ai <span class="mono" style="color: #6FA8FF">3</span>.</div><div class="mut" style="font-size: 12px">Vraja rămâne în slot.</div></div></div><div style="display: flex; justify-content: space-between; align-items: baseline"><label id="inc-label" for="inc" class="cz" style="font-size: 15px; color: #E2B65C">Grimoar</label><span class="mut" style="font-size: 12px">mană insuficientă</span></div><div style="display: flex; gap: 10px; align-items: stretch"><div style="position: relative; flex-grow: 1; min-width: 0"><textarea id="inc" class="field" style="height: 72px" placeholder="Descrie vraja: ce arunci și cum lovește.">Lance de foc care explodează, îl aprinde și lasă lavă pe pământ</textarea><span class="mono" style="position: absolute; right: 12px; bottom: 8px; font-size: 12px; color: #A69CB8">63 / 200</span></div><button type="button" class="btn btn-s" style="height: 72px; flex-shrink: 0">Incantează</button></div></div></div><div class="panel" style="padding: 16px; background: rgba(21,17,29,.94)"><div style="display: flex; flex-direction: column; gap: 8px"><div role="status" class="panel" style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 10px; background: #1E1A28; border-color: #6F5D99"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A69CB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3l-2 6 4 3-3 4 1 5"></path></svg><div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 14px; font-weight: 500; line-height: 1.4">Incantația s-a risipit.</div><div class="mut" style="font-size: 12px">Poți încerca din nou tura asta.</div></div></div><div style="display: flex; justify-content: space-between; align-items: baseline"><label id="inc-label" for="inc" class="cz" style="font-size: 15px; color: #E2B65C">Grimoar</label><span class="mut" style="font-size: 12px">risipire</span></div><div style="display: flex; gap: 10px; align-items: stretch"><div style="position: relative; flex-grow: 1; min-width: 0"><textarea id="inc" class="field" style="height: 72px" placeholder="Descrie vraja: ce arunci și cum lovește.">Lance de foc care erupe în lavă</textarea><span class="mono" style="position: absolute; right: 12px; bottom: 8px; font-size: 12px; color: #A69CB8">31 / 200</span></div><button type="button" class="btn btn-s" style="height: 72px; flex-shrink: 0">Incantează</button></div></div></div></div><section class="panel" aria-labelledby="all" style="flex-grow: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px"><h2 id="all" class="cz" style="margin: 0; font-size: 15px; color: #E2B65C">Toate mesajele</h2><table class="t" style="width: 100%; font-size: 13px; line-height: 1.4"><thead><tr style="color: #A69CB8; font-size: 12px; text-align: left"><th scope="col" style="width: 20%; font-weight: 500">Situație</th><th scope="col" style="width: 32%; font-weight: 500">Mesaj · Mag de Cenușă</th><th scope="col" style="width: 32%; font-weight: 500">Mesaj · Cavaler de Ger</th><th scope="col" style="width: 16%; font-weight: 500">Consumă incantația turei</th></tr></thead><tbody><tr><th scope="row" style="text-align: left; font-weight: 600">Vindecare</th><td>Focul nu știe să vindece. Încearcă un scut de cenușă.</td><td>Gerul nu vindecă. Încearcă un zid de brumă.</td><td class="mut">Da</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Element străin</th><td>Grimoarul tău vorbește doar limba focului.</td><td>Grimoarul tău vorbește doar limba gerului.</td><td class="mut">Da</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Control</th><td>Focul nu poate ține pe nimeni pe loc.</td><td>Gerul nu oprește pe nimeni de tot. Încearcă să-l încetinești.</td><td class="mut">Da</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Invocare</th><td>În arenă nu intră alți luptători.</td><td>În arenă nu intră alți luptători.</td><td class="mut">Da</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Fără vrajă</th><td>Grimoarul nu vede o vrajă aici. Spune ce arunci și cum lovește.</td><td>Grimoarul nu vede o vrajă aici. Spune ce arunci și cum lovește.</td><td class="mut">Da</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Cuvinte refuzate</th><td>Grimoarul refuză aceste cuvinte.</td><td>Grimoarul refuză aceste cuvinte.</td><td class="mut">Da</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Mană insuficientă</th><td>Ai nevoie de 4 mană, ai 3.</td><td>Ai nevoie de 4 mană, ai 3.</td><td class="mut">Nu · vraja rămâne în slot</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Risipire (10 s, răspuns invalid)</th><td>Incantația s-a risipit.</td><td>Incantația s-a risipit.</td><td class="mut">Nu · poți încerca din nou</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Prea multe interpretări (propunere)</th><td>Grimoarul are nevoie de odihnă. Revino peste câteva minute.</td><td>Grimoarul are nevoie de odihnă. Revino peste câteva minute.</td><td class="mut">Nu</td></tr></tbody></table><div style="display: flex; align-items: center; gap: 12px; padding-top: 4px"><span class="mut" style="font-size: 12px">„Ajustat” nu e eșec: vraja se aruncă, iar runa tăiată se vede pe card.</span><span class="badge" style="border-color: #6F5D99; color: #A69CB8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A69CB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><path d="M8 7.5L20 18M8 16.5L20 6"></path></svg>Ajustat</span><span role="listitem" style="display: inline-flex; flex-direction: row; align-items: center; gap: 8px"><span class="chip cut"><span class="rh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A69CB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="17" rx="9" ry="3"></ellipse><path d="M9 13c0-2 2-3 2-6 1 2 3 3 3 6"></path></svg></span><span style="color: #A69CB8">Bazin</span><span class="pts">20p</span></span><span class="q">„lasă lavă pe pământ”</span></span></div></section></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
