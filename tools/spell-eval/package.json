@@ -7,6 +7,11 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "start": "tsx src/main.ts",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@arena/interpreter": "workspace:*",
+    "@arena/runes": "workspace:*"
   }
 }

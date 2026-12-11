@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 19 (12 dec 2026):** setul de 50 de descrieri de test (etapa 4, PR 4.2, `pnpm eval`); cuvinte noi în lexicon (lexicon v3).
 - **Revizia 18 (12 dec 2026):** terenul de joc (etapa 3, PR 3.8): modul local la `/teren`, pe server, cu `MockInterpreter` și Golemul ca adversar de test.
 - **Revizia 17 (12 dec 2026):** interpretorul (etapa 4, PR 4.1): pachetul `packages/interpreter`, `MockInterpreter` pe cuvintele lexiconului, cuvinte noi în lexicon (lexicon v2), cuvintele de respingere ale mock-ului.
 - **Revizia 16 (12 dec 2026):** echilibrul după dueluri (PR 3.7, decizia lui Vlad): HP-ul Magului 100 → 70, al Cavalerului 130 → 90, ca meciurile să dureze 5–7 ture; Lama rece rămâne Val + Ger + Străpungere; pragul duelurilor oprește CI-ul. Catalogul trece la echilibru v2.
@@ -200,11 +201,11 @@ Fiecare rună are în catalog o descriere scrisă de mână: ce înseamnă și c
 
 | Rună | O cheamă | Nu o confunda cu |
 | --- | --- | --- |
-| Proiectil | lance, suliță, săgeată, minge, bolovan, aruncă, lansează, azvârle, scuipă | ceva care stă în jurul tău (Orbită) |
+| Proiectil | lance, suliță, săgeată, minge, bolovan, aruncă, lansează, azvârle, scuipă, arunc, trage, lovește | ceva care stă în jurul tău (Orbită) |
 | Val | val, suflu, răsuflare, se revarsă, mătură, potop | un singur obiect aruncat (Proiectil) |
 | Puls | meteor, cade din cer, se adună, crește, mai târziu, cu întârziere | o lovitură imediată |
 | Orbită | în jurul meu, mă înconjoară, aură, cerc, cioburi care se rotesc | un atac aruncat de departe |
-| Explozie | explodează, detonează, erupe, se sparge, bubuie | foc care rămâne (Arsură, Bazin); cuvintele de intensitate („uriaș”, „devastator”) nu cheamă nicio rună |
+| Explozie | explodează, detonează, erupe, se sparge, bubuie, explozie | foc care rămâne (Arsură, Bazin); cuvintele de intensitate („uriaș”, „devastator”) nu cheamă nicio rună |
 | Arsură | îl aprinde, ia foc, arde pe el, îl mistuie, îl carbonizează, îl arde, arde atacatorul, arde adversarul | foc pe pământ (Bazin); un obiect care arde („în flăcări” cheamă doar Focul) |
 | Bazin | lavă, jar pe pământ, pământul arde, rămâne, baltă de foc | ținta care arde (Arsură) |
 | Încetinire | îl amorțește, îi amorțește, îi îngheață mâinile, îl încetinește, îl îngreunează | oprirea completă (respinsă: control); un obiect înghețat („înghețată” cheamă doar Gerul) |
@@ -399,7 +400,7 @@ Modelul de limbaj produce doar alegeri într-un spațiu desenat de oameni. Nimic
 
 ### Verificare
 
-- **Un set de 50 de descrieri de test** (normale, absurde, cu obiecte din afara lumii, în engleză, abuzive, încercări de a păcăli sistemul) rulează în CI și verifică runele, fragmentele citate, numele și categoriile de respingere.
+- **Un set de 50 de descrieri de test** (normale, absurde, cu obiecte din afara lumii, în engleză, abuzive, încercări de a păcăli sistemul) rulează în CI și verifică runele, fragmentele citate, numele și categoriile de respingere. Setul stă în `tools/spell-eval/src/cases.ts`, cu ce ar trebui să dea un interpretor bun, și rulează cu `pnpm eval`. În CI, `MockInterpreter` trebuie să treacă toate cazurile pe care le pot citi regulile pe cuvinte. Cele marcate „doar model” (engleza și moderarea, 9 cazuri) așteaptă modelul de limbaj (PR 4.3) și filtrul de moderare (PR 4.4).
 
 ## Flow de ecrane și UX
 
