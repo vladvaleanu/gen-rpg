@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 15 (12 dec 2026):** duelurile simulate în raportul de echilibru; egalul contează pe jumătate în scorul claselor (etapa 3, PR 3.6).
 - **Revizia 14 (12 dec 2026):** Golemul de Obsidian (element, abilități) și strategiile de joc pentru dueluri (etapa 3, PR 3.5).
 - **Revizia 13 (12 dec 2026):** testele pe proprietăți ale motorului (etapa 3, PR 3.4).
 - **Revizia 12 (12 dec 2026):** jurnalul meciului (pornire + intrări) și testele golden (etapa 3, PR 3.3).
@@ -188,7 +189,7 @@ O vrajă = exact 1 formă + exact 1 element permis clasei + 0–2 efecte diferit
 - **Două versiuni.** Catalogul are o versiune de lexicon (ce rune există și ce înseamnă) și una de echilibru (cifrele). O schimbare de cifre nu invalidează cache-ul de interpretări (vezi Pipeline).
 - **Echilibrul se verifică automat** cu simulatorul (`tools/balance-sim`), în două trepte:
   - *Analiza pe vrajă (etapa 2):* fiecare vrajă validă, contra unui adversar fără scut și contra unuia cu scut de 15. Raportează damage instant, damage pe 3 ture, damage/mană și o valoare totală în HP echivalent pe mană (damage întârziat × 0,85, scut propriu × 0,75, Eschivă = 15, Încetinire = 10; coeficienții stau în configul simulatorului, nu în catalog). Outlier = peste 125% din mediana clasei la același cost în mană; sub 75% = „capcană”, doar informativ. Pragurile sunt configurabile.
-  - *Dueluri (după etapa 3):* vrăjile jucate una contra alteia prin motor, cu strategii simple. Verifică durata de 5–7 ture și raportul de victorii pe clasă. Strategiile stau în `packages/engine/src/strategies.ts` și aleg doar dintre vrăjile care se pot arunca în tura respectivă, fără improvizații: *agresivă* (cel mai mult damage acum), *defensivă* (întâi scut, Eschivă contra unui Puls în așteptare, apoi cel mai mult damage pe mană), *mixtă* (agresivă cât timp ai procentul de HP cel puțin egal, defensivă când ești în urmă).
+  - *Dueluri (după etapa 3):* vrăjile jucate una contra alteia prin motor, cu strategii simple. Verifică durata de 5–7 ture și raportul de victorii pe clasă. Strategiile stau în `packages/engine/src/strategies.ts` și aleg doar dintre vrăjile care se pot arunca în tura respectivă, fără improvizații: *agresivă* (cel mai mult damage acum), *defensivă* (întâi scut, Eschivă contra unui Puls în așteptare, apoi cel mai mult damage pe mană), *mixtă* (agresivă cât timp ai procentul de HP cel puțin egal, defensivă când ești în urmă). `pnpm sim` joacă Magul contra Cavalerului cu 60 de grimoare eșantionate pe clasă (seed fix), fiecare pereche cu fiecare pereche de strategii, și scrie în raport, secțiunea „Dueluri”: victoriile, egalurile, scorul fiecărei clase (egalul contează pe jumătate), durata medie și vrăjile cele mai aruncate. Până la PR 3.7, o abatere de la țintă e doar un avertisment în CI.
 
 ### Lexiconul runelor
 
@@ -611,7 +612,7 @@ Nouă etape, fiecare cu un criteriu clar de „gata”. Ordinea pune întâi reg
 2. **Rune.** Catalogul cu lexiconul, schema zod, calculul bugetului și al costului în mană, validatorul cu reparațiile lui, permisiunile pe clasă, numele și generatorul de rezervă, șabloanele de descriere, analiza pe vrajă din simulator.
    - Gata când: fiecare rună are test; simulatorul analizează toate vrăjile valide, iar Vlad aprobă raportul sau ajustările propuse.
 3. **Motor de luptă.** Starea, `resolveTurn` cu cele trei faze și regulile de rezolvare, stări, reîncărcare, mană, victorie, egal, limita de 12 ture, botul Golem, duelurile simulate.
-   - Gata când: meciuri scriptate cap-coadă au teste „golden” (aceeași intrare dă exact aceleași evenimente); duelurile simulate dau meciuri de 5–7 ture, iar fiecare clasă câștigă între 45% și 55% din ele.
+   - Gata când: meciuri scriptate cap-coadă au teste „golden” (aceeași intrare dă exact aceleași evenimente); duelurile simulate dau meciuri de 5–7 ture, iar fiecare clasă câștigă între 45% și 55% din ele (egalul contează pe jumătate).
 4. **Interpretorul de vrăji.** `MockInterpreter`, `AnthropicInterpreter`, normalizare, cache, moderare, nume, setul de 50 de descrieri (`tools/spell-eval`).
    - Gata când: evaluarea trece; latența p95 e măsurată și sub 4 s.
 5. **Server.** Camera Colyseus cu mașina de stări, mesajele, timpii, reconectarea, limitele; SQLite pentru jucători, Grimoar și cache; serviciul de server pe Railway, legat de GitHub, cu volum pentru SQLite.

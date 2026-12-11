@@ -23,6 +23,14 @@ export interface SimConfig {
   readonly trapBelow: number;
   /** Rows in the top and bottom tables. */
   readonly tableSize: number;
+  /** Duels: seed of the Grimoire sample. */
+  readonly duelSeed: string;
+  /** Duels: Grimoires sampled per class; every pair plays with every pair of strategies. */
+  readonly duelGrimoires: number;
+  /** Duels: target average length, in turns (docs/DESIGN.md, "Plan de dezvoltare", etapa 3). */
+  readonly targetTurns: readonly [number, number];
+  /** Duels: target win share of each class. */
+  readonly targetWinRate: readonly [number, number];
 }
 
 export const DEFAULT_CONFIG: SimConfig = {
@@ -36,4 +44,8 @@ export const DEFAULT_CONFIG: SimConfig = {
   outlierAbove: 1.25,
   trapBelow: 0.75,
   tableSize: 10,
+  duelSeed: "dueluri-v1",
+  duelGrimoires: 60,
+  targetTurns: [5, 7],
+  targetWinRate: [0.45, 0.55],
 };
