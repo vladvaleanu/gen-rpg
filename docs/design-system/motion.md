@@ -28,6 +28,10 @@ Ritmul luptei, al incantației și al interfeței. Timpii de joc vin din [`../DE
 | Efect persistent | — | până la final de tură | bazinul rămâne pe teren, flăcările mici pe țintă |
 | O tură întreagă | `motion.presentationMs` | 2–3 s | apărare → Pulsuri → vrăji noi → final de tură |
 
+**Lumina din C** (vezi [`visual-direction.md`](visual-direction.md)): conturul aprins al celui care aruncă ține de la
+lansare până la impact, iar cel al țintei cât ține flash-ul; pata de lumină merge sub vraja în zbor și se stinge
+în `motion.impactMs`. În repaus, scena n-are nicio lumină de contur.
+
 Ordinea din scenă urmează fazele din document: scuturile și eschivele apar primele, apoi Pulsurile din
 tura trecută, apoi ambele vrăji noi simultan, apoi efectele în timp, apoi regenerarea manei.
 
@@ -50,6 +54,17 @@ tura trecută, apoi ambele vrăji noi simultan, apoi efectele în timp, apoi reg
   `FailureMessage` cu „Incantația s-a risipit.”.
 - **Respingere:** cerneala se retrage din cerc înapoi pe pagină (inversul cernelii, 600 ms, `motion.inkRetractMs`); cuvintele care
   au provocat refuzul se subliniază discret.
+
+## Publicul
+
+| Ce | Token | Valoare |
+| --- | --- | --- |
+| `CrowdReaction` apare | `motion.ui.panelMs` | 180 ms, după ce se termină animația turei |
+| `CrowdReaction` stă | `motion.presentationMs.max` | până la 3 s sau până începe alegerea |
+| Segmentul nou din `FavorMeter` | `motion.ui.panelMs` | un singur flash de contur, 180 ms |
+| Segmentul pierdut | — | contur punctat o tură, fără animație |
+
+Fără confetti, fără cifre care sar, fără tremur: publicul se aude în text, nu în mișcare.
 
 ## Interfața
 
@@ -89,6 +104,8 @@ Ce nu se animă: textul (fără glow, fără pulsații), conturul de focus (apar
 | Bara de echilibru care curge | valoarea finală, direct |
 | Numele scris literă cu literă | numele întreg |
 | Cifra de damage care urcă | apare pe loc și se stinge |
+| Pata de lumină care merge cu vraja | apare la impact, pe loc |
+| Anunțul publicului care alunecă | doar fade |
 | Urma de damage care se scurge | dispare după 400 ms, fără tranziție |
 
 - **Durata minimă a ritualului rămâne 1,2 s**: e un timp de percepție, nu o mișcare.

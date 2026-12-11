@@ -1,0 +1,57 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Arena de Cenușă</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-ui); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .gold { fill: var(--gold); }
+  .fd { fill: var(--fire-deep); }
+  .fc { fill: var(--fire-core); }
+  .fr { fill: var(--frost); }
+  .fz { fill: var(--frost-deep); }
+  .blk { rx: var(--radius-lg); }
+  .sm { rx: var(--radius-md); }
+  .ring { fill: none; stroke: var(--fire-core); stroke-width: 1.5; }
+  .ring2 { fill: none; stroke: var(--fire-core); stroke-width: 1; stroke-dasharray: 2 6; }
+  .sock { fill: var(--bg); stroke: var(--fire-core); stroke-width: 1.5; }
+  .words { position: absolute; left: var(--space-8); bottom: var(--space-8); max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 84px; line-height: 0.95; color: var(--text); }
+  .tag { margin: var(--space-3) 0 0 4px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      frost-deep 160×208 · frost 80×128 · fire-core 80×64 · gold 96 tall, bled off the top · fire-deep 96×176 bled off the right — about 40% of 960×288
+  arrangement a strip of unequal bands with bottoms on one line space-8 above the edge, space-4 gutters: frost on the left, gold in the middle, fire on the right, as the arena sets the two elements apart
+  pattern     the rune circle (a literal motif, from "Așteptarea e un ritual: cercul de rune"): one ring, one dotted inner ring and 4 diamond sockets at N E S W, in fire-core, crossing the bands
+  scales      sides in space-4 multiples; gutters space-4; corners radius-lg on bands, radius-md on the small block; sockets 16 (size-icon-sm), ring stroke 1.5
+-->
+<rect class="fz blk" x="16" y="48" width="160" height="208" rx="14"/>
+<rect class="fr blk" x="192" y="128" width="80" height="128" rx="14"/>
+<rect class="fc sm" x="192" y="48" width="80" height="64" rx="10"/>
+<rect class="gold blk" x="288" y="-16" width="96" height="272" rx="14"/>
+<rect class="fd blk" x="400" y="80" width="96" height="176" rx="14"/>
+<circle class="ring" cx="240" cy="152" r="104"/>
+<circle class="ring2" cx="240" cy="152" r="80"/>
+<rect class="sock" x="-8" y="-8" width="16" height="16" transform="translate(240 48) rotate(45)"/>
+<rect class="sock" x="-8" y="-8" width="16" height="16" transform="translate(344 152) rotate(45)"/>
+<rect class="sock" x="-8" y="-8" width="16" height="16" transform="translate(240 256) rotate(45)"/>
+<rect class="sock" x="-8" y="-8" width="16" height="16" transform="translate(136 152) rotate(45)"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Arena de Cenușă</h1>
+<p class="tag">Noapte, piatră, aur stins. Lumina vine doar din magie.</p>
+</div>
+</div>
+</body>
+</html>
