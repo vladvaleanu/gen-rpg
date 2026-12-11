@@ -12,8 +12,9 @@
   },
   "dependencies": {
     "@arena/balance-sim": "workspace:*",
-    "@arena/runes": "workspace:*",
     "@arena/engine": "workspace:*",
-    "@arena/props": "workspace:*"
+    "@arena/interpreter": "workspace:*",
+    "@arena/props": "workspace:*",
+    "@arena/runes": "workspace:*"
   }
 }

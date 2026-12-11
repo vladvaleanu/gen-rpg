@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { enumerateSpells } from "@arena/balance-sim";
 import { EVENT_PHASES, EVENT_TYPES, type Phase } from "@arena/engine";
+import { castIncantation, MockInterpreter } from "@arena/interpreter";
 import {
   allowedVisuals,
   BOTS,
@@ -326,6 +327,41 @@ describe("DESIGN.md › Interpretare ancorată în text", () => {
       const stats = resolveStats(spellFrom(runes).spell);
       expect(Number(mana), description).toBe(stats.mana);
       expect(numbersIn(result)[0], description).toBe(stats.hits[0]);
+    }
+  });
+
+  it("MockInterpreter gives every example's runes, each anchored in the text", async () => {
+    const interpreter = new MockInterpreter();
+    for (const [description = "", runes = ""] of tableIn(DOC, "Interpretare ancorată în text")
+      .rows) {
+      const text = unquote(description.replace(/\s*\((Mag|Cavaler)\)$/, ""));
+      const rejected = runes.match(/^respinsă: (.+)$/);
+      const classId: ClassId = rejected
+        ? description.includes("(Cavaler)")
+          ? "frostKnight"
+          : "ashMage"
+        : spellFrom(runes).classId;
+      const result = await castIncantation({ interpreter, classId, text, seed: "doc" });
+      if (rejected) {
+        expect(result, description).toMatchObject({
+          status: "rejected",
+          category: CATEGORY_BY_LABEL[rejected[1] ?? ""],
+        });
+        continue;
+      }
+      expect(result.status, description).toBe("ok");
+      if (result.status !== "ok") continue;
+      const { spell } = result;
+      expect(
+        { form: spell.form, element: spell.element, effects: spell.effects },
+        description,
+      ).toEqual(spellFrom(runes).spell);
+      expect(spell.adjusted, description).toBe(false);
+      // Every effect names the player's words; the form too, unless the text leaves it implicit.
+      const quoted = new Set(spell.quotes.map((quote) => quote.id));
+      for (const effect of spell.effects)
+        expect(quoted, `${description}: ${effect}`).toContain(effect);
+      for (const quote of spell.quotes) expect(text, description).toContain(quote.quote);
     }
   });
 });

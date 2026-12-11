@@ -50,7 +50,8 @@
         "packages/runes/**",
         "packages/engine/**",
         "packages/protocol/**",
-        "packages/props/**"
+        "packages/props/**",
+        "packages/interpreter/**"
       ],
       "linter": {
         "rules": {
@@ -61,11 +62,11 @@
                 "patterns": [
                   {
                     "group": ["node:*", "fs", "path", "http", "https", "net", "child_process"],
-                    "message": "runes, engine, protocol and props are pure: no I/O and no Node APIs."
+                    "message": "runes, engine, protocol, props and interpreter are pure: no I/O and no Node APIs."
                   },
                   {
                     "group": ["@arena/server", "@arena/client", "**/apps/**"],
-                    "message": "runes, engine, protocol and props must not import from apps/."
+                    "message": "runes, engine, protocol, props and interpreter must not import from apps/."
                   }
                 ]
               }

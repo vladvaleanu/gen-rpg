@@ -1,6 +1,6 @@
 # Raport de echilibru
 
-Generat de `pnpm sim` din catalogul de rune (lexicon v1, echilibru v2). Nu se editează de mână.
+Generat de `pnpm sim` din catalogul de rune (lexicon v2, echilibru v2). Nu se editează de mână.
 
 ## Ipoteze
 
