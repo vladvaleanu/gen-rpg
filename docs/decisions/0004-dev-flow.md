@@ -35,6 +35,8 @@ merge. În plus, documentul de design, codul și mockup-urile trebuie să rămâ
 - **Secretele:** `.env.example` documentează variabilele; valorile reale stau în `.env` local
   (ignorat de git) și în variabilele Railway.
 
+- **Adresa publică** e `arena-de-cenusa.up.railway.app`, declarată în `.railway/railway.ts` (`networking.serviceDomains`), ca o aplicare a configurației să n-o mai poată pierde. Până la clientul din etapa 6, serverul arată acolo galeria de design: arhiva din `docs/design-archive/`, pe zone și revizii, cu capturile și paginile lor; `watchPatterns` include arhiva, ca o revizie nouă să ajungă online.
+
 ## Rămâne de făcut manual, în Railway (o singură dată)
 
 - Pornirea PR environments în setările proiectului (CLI-ul nu are comandă pentru asta).

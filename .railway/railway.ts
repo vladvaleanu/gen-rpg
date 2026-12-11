@@ -23,6 +23,7 @@ export default defineRailway(() => {
         "pnpm-workspace.yaml",
         ".nvmrc",
         ".railway/**",
+        "docs/design-archive/**",
       ],
     },
     deploy: {
@@ -34,6 +35,8 @@ export default defineRailway(() => {
     },
     // One replica: Colyseus rooms live in memory and SQLite is a file (decision 0003).
     replicas: { iad: 1 },
+    // Public address, declared here so an apply never drops it.
+    networking: { serviceDomains: { "arena-de-cenusa.up.railway.app": {} } },
   });
 
   return project("gen-rpg", {

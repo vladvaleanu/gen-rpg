@@ -1,6 +1,6 @@
 # Design system
 
-Sistemul vizual al Arenei de Cenușă: fundațiile, mișcarea și cele 18 componente ale prototipului, cu toate
+Sistemul vizual al Arenei de Cenușă: fundațiile, direcția vizuală, mișcarea și cele 21 de componente ale prototipului, cu toate
 stările lor. Ecranele (`docs/screens/`) se construiesc doar din aceste componente.
 
 - **Artefactul:** [„Arena de Cenușă — design system”](https://claude.ai/artifact/MpsRM9v9ArLbkoKAtK9GPa),
@@ -17,6 +17,7 @@ stările lor. Ecranele (`docs/screens/`) se construiesc doar din aceste componen
 | Fișier | Ce conține |
 | --- | --- |
 | [`foundations.md`](foundations.md) | culori și roluri, perechi de contrast, elemente, tipografie, spațiere, raze, contururi, elevație, accentul unic, iconițe, accesibilitate, propuneri pentru `DESIGN.md` |
+| [`visual-direction.md`](visual-direction.md) | direcția vizuală: A ca bază, lumina din C, cerneala din B, personajele cut-out, iconițele finale |
 | [`motion.md`](motion.md) | ritmul luptei și al incantației, timpii interfeței, curbe, mișcare redusă |
 | [`components.md`](components.md) | fiecare componentă: anatomie, stări, date, tastatură, accesibilitate, text |
 
@@ -62,7 +63,7 @@ stările lor. Ecranele (`docs/screens/`) se construiesc doar din aceste componen
 
 `Button`, `Panel`, `AbilitySlot`, `RuneChip`, `SpellCard`, `HpBar`, `ManaPips`, `StatusChip`, `Tooltip`,
 `FailureMessage`, `NamePlate`, `TurnTimer`, `RuneCircle`, `TurnLogEntry`, `IncantationField`,
-`ClassCard`, `RoomCode`, `ResultSummary`. Lista cu grupul și rolul fiecăreia e la începutul lui
+`ClassCard`, `RoomCode`, `ResultSummary`, `FavorMeter`, `CrowdReaction`, `TextField`. Lista cu grupul și rolul fiecăreia e la începutul lui
 [`components.md`](components.md).
 
 ## Ton
