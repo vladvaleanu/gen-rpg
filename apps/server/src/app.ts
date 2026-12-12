@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { MockInterpreter } from "@arena/interpreter";
+import type { ApiResponse } from "./api";
 import { contentType, resolveArchiveFile, scanArchive } from "./archive";
 import { renderGallery } from "./gallery";
 import { type Env, handleRequest, healthReport } from "./http";
@@ -19,11 +20,22 @@ const JSON_TYPE = "application/json; charset=utf-8";
  * files under `/design/`, the rules playground under `/teren` and `/health`. The archive is read
  * once, at start: it only changes with a deploy.
  */
+export type ApiHandler = (
+  method: string,
+  url: string,
+  body: string,
+  authorization: string | undefined,
+) => Promise<ApiResponse | null>;
+
 export async function createApp(options: {
   archiveRoot: string;
   env: Env;
   playground?: Playground;
-}): Promise<(method: string, url: string, body?: string) => Promise<AppResponse>> {
+  /** The players' API under `/api` (needs the database). */
+  api?: ApiHandler;
+}): Promise<
+  (method: string, url: string, body?: string, authorization?: string) => Promise<AppResponse>
+> {
   const zones = await scanArchive(options.archiveRoot);
   const gallery = renderGallery(zones, { commit: healthReport(options.env).commit });
   const script = await readFile(new URL("./playground/client.js", import.meta.url), "utf8");
@@ -32,9 +44,12 @@ export async function createApp(options: {
     script,
   );
 
-  return async (method, url, requestBody = "") => {
+  return async (method, url, requestBody = "", authorization = undefined) => {
     const path = url.split("?")[0] ?? "/";
     const readOnly = method === "GET" || method === "HEAD";
+
+    const fromApi = options.api ? await options.api(method, url, requestBody, authorization) : null;
+    if (fromApi) return fromApi;
 
     const fromPlayground = await playground(method, path, requestBody);
     if (fromPlayground) return fromPlayground;

@@ -14,7 +14,8 @@
       "!**/*.md",
       "!docs/design-archive",
       "!apps/client/public/props",
-      "!**/__golden__"
+      "!**/__golden__",
+      "!apps/server/drizzle"
     ]
   },
   "formatter": {

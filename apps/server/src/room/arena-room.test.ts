@@ -2,6 +2,8 @@ import { fileURLToPath } from "node:url";
 import { MockInterpreter } from "@arena/interpreter";
 import { Client, type Room } from "@colyseus/sdk";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { type OpenDatabase, openDatabase } from "../db/database";
+import { createStore, type Store } from "../db/store";
 import { type RunningServer, startServer } from "../server";
 import { ROOM_TIMES } from "./duel";
 import { ArenaState } from "./state";
@@ -13,22 +15,47 @@ import { ArenaState } from "./state";
 
 const ARCHIVE = fileURLToPath(new URL("../../../../docs/design-archive/", import.meta.url));
 let server: RunningServer;
+let database: OpenDatabase;
+let store: Store;
 let endpoint: string;
+let http: string;
 
 beforeAll(async () => {
+  database = await openDatabase(":memory:");
+  store = createStore(database.db);
   server = await startServer({
     port: 0,
     archiveRoot: ARCHIVE,
     env: {},
     interpreter: new MockInterpreter(),
+    store,
     times: { ...ROOM_TIMES, prepareMs: 2_000, chooseMs: 150, presentationMs: 30 },
   });
   endpoint = `ws://localhost:${server.port}`;
+  http = `http://localhost:${server.port}`;
 });
 
 afterAll(async () => {
   await server.close();
+  database.close();
 });
+
+/** A new anonymous player, through the entry API. */
+async function newPlayer(name: string): Promise<string> {
+  const response = await fetch(`${http}/api/jucatori`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name }),
+  });
+  return ((await response.json()) as { token: string }).token;
+}
+
+async function grimoireIds(token: string, classId: string): Promise<string[]> {
+  const response = await fetch(`${http}/api/grimoar?clasa=${classId}`, {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  return ((await response.json()) as { spells: { id: string }[] }).spells.map((spell) => spell.id);
+}
 
 type ArenaRoom = Room<ArenaState>;
 
@@ -71,24 +98,31 @@ function next<T>(room: ArenaRoom, type: string, ms = 5_000): Promise<T> {
 }
 
 describe("the arena room", () => {
-  it("goes through every phase, from waiting to finished", async () => {
+  it("goes through every phase, from waiting to finished, and keeps the match", async () => {
+    const maraToken = await newPlayer("Mara");
+    const raduToken = await newPlayer("Radu");
     const mara = quiet(
-      await new Client(endpoint).create("arena", { name: "Mara", classId: "ashMage" }, ArenaState),
+      await new Client(endpoint).create(
+        "arena",
+        { token: maraToken, classId: "ashMage" },
+        ArenaState,
+      ),
     );
     await until(mara, (s) => s.phase === "waiting" && s.fighters.size === 1);
 
     const radu = quiet(
       await new Client(endpoint).joinById(
         mara.roomId,
-        { name: "Radu", classId: "frostKnight" },
+        { token: raduToken, classId: "frostKnight" },
         ArenaState,
       ),
     );
     await until(mara, (s) => s.phase === "preparing" && s.fighters.size === 2);
     expect(radu.state.fighters.get("p2")?.name).toBe("Radu");
 
-    mara.send("prepare", { grimoire: [] });
-    radu.send("prepare", { grimoire: [] });
+    mara.send("prepare", { spellIds: (await grimoireIds(maraToken, "ashMage")).slice(0, 3) });
+    radu.send("prepare", { spellIds: ["not-mine"] });
+    radu.send("prepare", { spellIds: [] });
     await until(mara, (s) => s.phase === "choosing" && s.turn === 1);
     expect(mara.state.fighters.get("p1")).toMatchObject({ hp: 70, mana: 4, status: "idle" });
 
@@ -110,28 +144,43 @@ describe("the arena room", () => {
     const finished = next<{ result: { reason: string } }>(radu, "match.finished", 10_000);
     await until(mara, (s) => s.phase === "finished", 10_000);
     expect((await finished).result.reason).toBe("turnLimit");
+    const kept = await store.match(mara.roomId);
+    expect(kept?.result.reason).toBe("turnLimit");
+    expect(kept?.record.setup.players.p1.grimoire).toHaveLength(3);
+    expect((await store.telemetry("incantation"))[0]).toMatchObject({
+      kind: "commit",
+      status: "ok",
+    });
 
     await mara.leave();
     await radu.leave();
   });
 
-  it("refuses bad join options and a third player", async () => {
+  it("refuses an unknown player, bad join options and a third player", async () => {
     await expect(
-      new Client(endpoint).create("arena", { name: "x", classId: "ashMage" }),
+      new Client(endpoint).create("arena", { token: "x".repeat(40), classId: "ashMage" }),
     ).rejects.toThrow();
+    await expect(new Client(endpoint).create("arena", { classId: "ashMage" })).rejects.toThrow();
     const first = quiet(
-      await new Client(endpoint).create("arena", { name: "Mara", classId: "ashMage" }, ArenaState),
+      await new Client(endpoint).create(
+        "arena",
+        { token: await newPlayer("Mara"), classId: "ashMage" },
+        ArenaState,
+      ),
     );
     const second = quiet(
       await new Client(endpoint).joinById(
         first.roomId,
-        { name: "Radu", classId: "frostKnight" },
+        { token: await newPlayer("Radu"), classId: "frostKnight" },
         ArenaState,
       ),
     );
     await until(first, (s) => s.phase === "preparing");
     await expect(
-      new Client(endpoint).joinById(first.roomId, { name: "Ana", classId: "ashMage" }),
+      new Client(endpoint).joinById(first.roomId, {
+        token: await newPlayer("Ana"),
+        classId: "ashMage",
+      }),
     ).rejects.toThrow();
     await first.leave();
     await second.leave();

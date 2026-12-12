@@ -1,4 +1,4 @@
-import { defineRailway, github, project, service } from "railway/iac";
+import { defineRailway, github, project, service, volume } from "railway/iac";
 
 /**
  * Railway infrastructure for the game server (docs/decisions/0004-dev-flow.md).
@@ -8,6 +8,10 @@ import { defineRailway, github, project, service } from "railway/iac";
 export const partial = "server";
 
 export default defineRailway(() => {
+  // SQLite lives here (decision 0011): players, Grimoire, cache, match logs, telemetry. Railway
+  // tells the server the mount path in RAILWAY_VOLUME_MOUNT_PATH.
+  const data = volume("arena-data", { region: "iad", sizeMB: 5000 });
+
   const server = service("server", {
     // Production follows main and waits for the GitHub CI checks before deploying.
     source: github("vladvaleanu/gen-rpg", { branch: "main", checkSuites: true }),
@@ -36,12 +40,13 @@ export default defineRailway(() => {
     },
     // One replica: Colyseus rooms live in memory and SQLite is a file (decision 0003).
     replicas: { iad: 1 },
+    volumeMounts: { "/data": data },
     // Public address, declared here so an apply never drops it.
     networking: { serviceDomains: { "arena-de-cenusa.up.railway.app": {} } },
   });
 
   return project("gen-rpg", {
     variables: { managed: false },
-    resources: [server],
+    resources: [server, data],
   });
 });

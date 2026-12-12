@@ -17,8 +17,10 @@ import { z } from "zod";
  * the Colyseus schema; these messages carry what is not public or happens once.
  */
 
-/** client → server: up to 3 spells from the Grimoire, before the match. Final once sent. */
-export const prepareMessageSchema = z.object({ grimoire: z.array(matchSpellSchema).max(3) });
+/** client → server: the ids of up to 3 spells from the player's Grimoire. Final once sent. */
+export const prepareMessageSchema = z.object({
+  spellIds: z.array(z.string().min(1).max(80)).max(3),
+});
 export type PrepareMessage = z.infer<typeof prepareMessageSchema>;
 
 /**

@@ -8,3 +8,9 @@ coverage/
 .DS_Store
 *.sqlite
 *.sqlite-journal
+
+# Local SQLite (decision 0011)
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

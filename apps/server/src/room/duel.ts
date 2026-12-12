@@ -1,3 +1,4 @@
+import type { MatchRecord, MatchResult } from "@arena/engine";
 import {
   checkInput,
   FAVOR_REASONS,
@@ -21,7 +22,7 @@ import type {
   TurnResolvedMessage,
 } from "@arena/protocol";
 import type { ClassId } from "@arena/runes";
-import { INCANTATION_TIMEOUT_MS, incant } from "../incantation";
+import { INCANTATION_TIMEOUT_MS, type IncantationCache, incant } from "../incantation";
 
 /**
  * One duel, as the room runs it (docs/DESIGN.md, "Multiplayer"): the state machine
@@ -74,6 +75,8 @@ export interface DuelOutput {
   broadcast<T extends keyof ServerMessages>(type: T, payload: ServerMessages[T]): void;
   /** The public state changed: the room copies it into the schema. */
   changed(): void;
+  /** The match ended: its log and result, to keep. */
+  finished?(record: MatchRecord, result: MatchResult): void;
 }
 
 export interface Seat {
@@ -120,6 +123,9 @@ export interface DuelOptions {
   readonly clock: Clock;
   readonly output: DuelOutput;
   readonly times?: RoomTimes;
+  readonly cache?: IncantationCache;
+  /** Telemetry: incantation times, cache hits. */
+  readonly track?: (kind: string, data: Record<string, unknown>) => void;
 }
 
 export class Duel {
@@ -196,12 +202,20 @@ export class Duel {
       this.setStatus(player, "channeling");
     }
 
-    const { hash, result } = await incant(
+    const { hash, result, cached, ms } = await incant(
       this.options.interpreter,
       seat.classId,
       text,
       this.times.incantationMs,
+      this.options.cache,
     );
+    this.options.track?.("incantation", {
+      kind,
+      status: result.status,
+      cached,
+      ms,
+      interpreter: this.options.interpreter.id,
+    });
     if (this.phase !== "choosing" || this.turn() !== turn) return;
 
     if (kind === "commit") {
@@ -424,6 +438,10 @@ export class Duel {
         improvisations: this.improvisations[player],
       });
     }
+    this.options.output.finished?.(
+      this.match.record,
+      state.result as NonNullable<typeof state.result>,
+    );
     this.options.output.changed();
   }
 
