@@ -75,7 +75,7 @@ jobs:
         run: pnpm --filter @arena/client exec playwright install --with-deps chromium
 
       - name: UI lab captures and accessibility
-        run: pnpm --filter @arena/client e2e -- --update-snapshots=missing
+        run: pnpm --filter @arena/client exec playwright test --update-snapshots=missing
 
       - name: Captures and report
         if: always()
