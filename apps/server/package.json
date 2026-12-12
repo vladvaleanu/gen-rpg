@@ -10,7 +10,8 @@
     "start": "tsx src/main.ts",
     "dev": "tsx watch src/main.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "headless": "tsx src/headless/main.ts"
   },
   "dependencies": {
     "@arena/client": "workspace:*",
