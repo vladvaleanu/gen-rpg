@@ -544,7 +544,7 @@ Fiecare vrajă are automat o animație spectaculoasă, compusă din trei stratur
 - **Buget de performanță:** maximum \~300 de particule active simultan; un singur filtru de blur, partajat. 60 fps pe grafică integrată.
 - **Reacția țintei:** tresare (recul 6–8 px), flash scurt în culoarea elementului, cifra de damage în Cinzel cu contur închis.
 - **Bucla de canalizare** (Incantația) folosește același sistem: cerc de rune, 4 locașuri, rotație lentă, puls pe armă.
-- **Implementare:** PixiJS, cu ritmul în timeline-uri GSAP și personajele din piese animate din cod, cu fiecare strat ca funcție pură `(params, seed, t) → desen`. Pagina de test `/vfx-lab` arată toate combinațiile, ca să fie judecate vizual una câte una.
+- **Implementare:** PixiJS, cu ritmul în funcții pure de timp (fără GSAP; vezi „Scena”, la „Direcția vizuală”) și personajele din piese animate din cod, cu fiecare strat ca funcție pură `(params, seed, t) → desen`. Pagina de test `/vfx-lab` arată toate combinațiile, ca să fie judecate vizual una câte una.
 - **Biblioteca** (`apps/client/src/vfx/`, PR 7.2): fiecare strat întoarce o listă de forme simple (cercuri, poligoane, linii, pete de lumină), definită în `vfx/display-list.ts`; scena o desenează în PixiJS. Seed-ul vizual vine din seed-ul vrăjii. Alegerile care precizează regulile de mai sus:
   - **Zborul** are, pe fiecare mișcare, o felie din cele 400–700 ms: dreaptă rapidă 400–520, arc 460–610, spirală 520–670, lentă cu accelerare 580–700, întârziată 550–700.
   - **Hit-stop-ul** de 60 ms se adaugă înaintea celor 300 ms de impact: de la contact la finalul impactului trec 360 ms.
