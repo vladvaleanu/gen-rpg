@@ -250,6 +250,17 @@ export const ro = {
     castLabel: (spell: string, mana: number) => `Aruncă · ${mana} mană, ${spell}`,
     chosen: "Ai ales. Aștepți adversarul.",
     autoPass: "Timpul s-a scurs. Ai trecut tura.",
+    /** Why the arena did not take your choice (`choice.refused`); mana uses `failures.needMana`. */
+    refused: {
+      emptySlot: "Slotul e gol. Alege altă vrajă.",
+      onCooldown: "Vraja nu e gata tura asta.",
+      notEnoughMana: "Ai nevoie de mai multă mană.",
+      notChoosing: "Nu poți alege acum. Aștepți tura următoare.",
+      alreadyChosen: "Ai ales deja tura asta.",
+      matchFinished: "Meciul s-a încheiat.",
+      improvisationNotAllowed: "Vraja asta nu intră în slotul de Improvizație.",
+      duplicateSpellId: "Vraja e deja în alt slot.",
+    },
     pulsePending: "lovește tura următoare",
     opponent: {
       channeling: "canalizează",

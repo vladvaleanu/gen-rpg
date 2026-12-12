@@ -120,11 +120,20 @@ describe("the arena room", () => {
     await until(mara, (s) => s.phase === "preparing" && s.fighters.size === 2);
     expect(radu.state.fighters.get("p2")?.name).toBe("Radu");
 
-    mara.send("prepare", { spellIds: (await grimoireIds(maraToken, "ashMage")).slice(0, 3) });
+    // Each player receives their own slots: Mara her 3 Grimoire spells, Radu none.
+    type Loadout = { turn: number; slots: { slot: string; spell: { id: string } | null }[] };
+    const maraLoadout = next<Loadout>(mara, "loadout");
+    const raduLoadout = next<Loadout>(radu, "loadout");
+    const maraSpells = (await grimoireIds(maraToken, "ashMage")).slice(0, 3);
+    mara.send("prepare", { spellIds: maraSpells });
     radu.send("prepare", { spellIds: ["not-mine"] });
     radu.send("prepare", { spellIds: [] });
     await until(mara, (s) => s.phase === "choosing" && s.turn === 1);
     expect(mara.state.fighters.get("p1")).toMatchObject({ hp: 70, mana: 4, status: "idle" });
+    const grimoireOf = (loadout: Loadout) =>
+      loadout.slots.filter((entry) => entry.slot.startsWith("grimoire")).map((e) => e.spell?.id);
+    expect(grimoireOf(await maraLoadout)).toEqual(maraSpells);
+    expect(grimoireOf(await raduLoadout)).toEqual([undefined, undefined, undefined]);
 
     // The incantation answer reaches its author only; the opponent sees the channeling.
     const result = next<{ status: string; spell: { effects: string[] } }>(mara, "incant.result");

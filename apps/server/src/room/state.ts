@@ -23,6 +23,7 @@ export const FighterState = schema(
     pool: t.number().default(0),
     slowed: t.boolean().default(false),
     pulse: t.boolean().default(false),
+    pulseDamage: t.number().default(0),
     status: t.string().default("idle"),
     prepared: t.boolean().default(false),
     deadline: t.number().default(0),
@@ -74,6 +75,7 @@ export function syncState(
     target.pool = fighter.pool;
     target.slowed = fighter.slowed;
     target.pulse = fighter.pulse;
+    target.pulseDamage = fighter.pulseDamage;
     target.status = fighter.status;
     target.prepared = fighter.prepared;
     target.deadline = fighter.deadline;

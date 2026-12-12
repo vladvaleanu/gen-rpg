@@ -64,6 +64,8 @@ function drive(room: ArenaRoom, classId: ClassId, player: "p1" | "p2", spellIds:
     turnsResolved += 1;
   });
   room.onMessage("opponent.status", () => undefined);
+  // The slots and cooldowns are for a HUD; this player always improvises or passes.
+  room.onMessage("loadout", () => undefined);
   room.onMessage("choice.refused", () => {
     // Not enough mana or a slot on cooldown: pass this turn.
     report.passes += 1;

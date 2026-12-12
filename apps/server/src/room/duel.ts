@@ -9,6 +9,7 @@ import {
   PLAYER_IDS,
   type PlayerId,
   playTurn,
+  SLOT_IDS,
   startMatch,
   type TurnInput,
 } from "@arena/engine";
@@ -17,12 +18,13 @@ import type {
   ChoiceRefusedMessage,
   ChooseMessage,
   IncantResultMessage,
+  LoadoutMessage,
   MatchFinishedMessage,
   OpponentStatus,
   OpponentStatusMessage,
   TurnResolvedMessage,
 } from "@arena/protocol";
-import type { ClassId } from "@arena/runes";
+import { type ClassId, resolveStats } from "@arena/runes";
 import { INCANTATION_TIMEOUT_MS, type IncantationCache, incant } from "../incantation";
 
 /**
@@ -70,6 +72,7 @@ export interface Clock {
 }
 
 export interface ServerMessages {
+  loadout: LoadoutMessage;
   "incant.result": IncantResultMessage;
   "opponent.status": OpponentStatusMessage;
   "choice.refused": ChoiceRefusedMessage;
@@ -111,6 +114,8 @@ export interface PublicFighter {
   readonly pool: number;
   readonly slowed: boolean;
   readonly pulse: boolean;
+  /** The direct damage of the pending Puls (0 without one): its chip says how hard it lands. */
+  readonly pulseDamage: number;
   readonly status: OpponentStatus;
   readonly prepared: boolean;
   /** When the player's choice time ends (server time, ms); 0 when it is not running. */
@@ -199,6 +204,7 @@ export class Duel {
     const commit = this.lastCommit[player];
     if (commit && this.phase === "choosing")
       this.options.output.send(player, "incant.result", commit);
+    if (this.phase === "choosing" || this.phase === "resolving") this.sendLoadout(player);
     this.options.output.changed();
   }
 
@@ -351,6 +357,9 @@ export class Duel {
         pool: fighter?.pool?.turnsLeft ?? 0,
         slowed: (fighter?.slowPenalty ?? 0) > 0,
         pulse: fighter?.pendingPulse !== null && fighter?.pendingPulse !== undefined,
+        pulseDamage: fighter?.pendingPulse
+          ? resolveStats(fighter.pendingPulse.spell).directDamage
+          : 0,
         status: this.statusOf(player),
         prepared: this.prepared[player] !== undefined,
         deadline: this.deadlineOf(player, clock),
@@ -370,6 +379,24 @@ export class Duel {
   dispose(): void {
     this.phaseTimer?.clear();
     for (const player of PLAYER_IDS) this.clocks[player]?.timer?.clear();
+  }
+
+  /**
+   * The player's own slots and cooldowns, for their HUD only: the Grimoire spells of the opponent
+   * stay hidden until cast (docs/DESIGN.md, "Multiplayer" → "Mesaje").
+   */
+  private sendLoadout(player: PlayerId): void {
+    if (!this.match) return;
+    const { turn, fighters } = this.match.state;
+    const fighter = fighters[player];
+    this.options.output.send(player, "loadout", {
+      turn,
+      slots: SLOT_IDS.map((slot) => ({
+        slot,
+        spell: fighter.slots[slot],
+        cooldown: fighter.cooldowns[slot],
+      })),
+    });
   }
 
   private turn(): number {
@@ -404,6 +431,7 @@ export class Duel {
         p2: { classId: p2.classId, grimoire: this.prepared.p2 ?? [] },
       },
     });
+    for (const player of PLAYER_IDS) this.sendLoadout(player);
     this.startChoosing();
   }
 
@@ -479,6 +507,7 @@ export class Duel {
     this.match = playTurn(this.match, { p1, p2 });
     const events = this.match.turns.at(-1)?.events ?? [];
     output.broadcast("turn.resolved", { turn, events: [...events] });
+    for (const player of PLAYER_IDS) this.sendLoadout(player);
     output.changed();
     if (this.match.state.result) {
       this.finish(this.match.state.result);
