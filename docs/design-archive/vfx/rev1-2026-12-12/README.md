@@ -7,4 +7,4 @@
   Orbită, Eschivă, Arsură, Încetinire, Străpungere, lovitura eschivată), fiecare în cinci momente, cu numărul
   de forme și tremurul ecranului.
 - **Față de revizia anterioară:** prima revizie.
-- **Stare:** în lucru, arătată lui Vlad pentru aprobare.
+- **Stare:** aprobată de Vlad (12 dec 2026).

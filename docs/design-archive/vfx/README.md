@@ -8,4 +8,4 @@ desenate de cod, din aceleași funcții pe care le folosește scena. Se refac cu
 
 | Revizie | Data | Versiunea | Stare | Ce s-a schimbat |
 | --- | --- | --- | --- | --- |
-| [rev1-2026-12-12](rev1-2026-12-12/) | 2026-12-12 | PR 7.2 | în lucru | Prima revizie: planșele focului și gerului |
+| [rev1-2026-12-12](rev1-2026-12-12/) | 2026-12-12 | PR 7.2 | aprobată | Prima revizie: planșele focului și gerului |
