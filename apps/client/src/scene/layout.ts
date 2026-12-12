@@ -34,10 +34,48 @@ export const PILLARS = [
 ] as const;
 export const PILLAR_WIDTH = 21;
 /**
- * The moon: a matte disc, high in the middle, between the two name plates of the battle screen and
- * under the turn, so the HUD never covers it (at 1440 × 900 and at 1280 × 720).
+ * The moon: a matte disc in the middle, between the fighters, rising behind the far ridge, so the
+ * HUD (the name plates and the turn above it) never covers it.
  */
-export const MOON = { x: 640, y: 178, radius: 38, halo: 100 } as const;
+export const MOON = { x: 640, y: 252, radius: 38, halo: 100 } as const;
+
+/**
+ * The band of the stage that must stay in view when a HUD covers the top and the bottom of the
+ * screen: from above the fighters' heads (with the damage number) to below their feet. The battle
+ * screen fits this band between its name plates and its dock; the rest of the backdrop runs on
+ * under them.
+ */
+export const FIGHTERS_BAND = { top: 180, bottom: 495 } as const;
+
+/** How much of the host a HUD covers, in screen pixels, at the top and at the bottom. */
+export interface Reserve {
+  readonly top: number;
+  readonly bottom: number;
+}
+
+/**
+ * The stage's scale and offset in a host of this size: the whole stage, centred, without a HUD; with
+ * one, the fighters' band between the covered strips (never larger than the whole stage would be).
+ */
+export function fitStage(
+  width: number,
+  height: number,
+  reserve: Reserve = { top: 0, bottom: 0 },
+): { scale: number; x: number; y: number } {
+  const whole = Math.min(width / STAGE.width, height / STAGE.height);
+  const x = (width - STAGE.width * whole) / 2;
+  if (reserve.top <= 0 && reserve.bottom <= 0) {
+    return { scale: whole, x, y: (height - STAGE.height * whole) / 2 };
+  }
+  const free = Math.max(1, height - reserve.top - reserve.bottom);
+  const band = FIGHTERS_BAND.bottom - FIGHTERS_BAND.top;
+  const scale = Math.min(whole, free / band);
+  return {
+    scale,
+    x: (width - STAGE.width * scale) / 2,
+    y: reserve.top + (free - band * scale) / 2 - FIGHTERS_BAND.top * scale,
+  };
+}
 
 /** The middle of each fighter's feet. Your fighter stands on the left (05-lupta.md). */
 export const FIGHTER_X: Readonly<Record<Side, number>> = { left: 320, right: 960 };

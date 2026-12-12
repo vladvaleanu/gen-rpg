@@ -39,6 +39,7 @@ import { type ChoiceRefusal, type FighterView, game } from "../lib/game.svelte";
 import { TooltipControl } from "../lib/tooltip.svelte";
 import Arena from "../scene/Arena.svelte";
 import { fightersOnStage } from "../scene/fighters";
+import { space } from "../theme/tokens";
 
 interface TurnResolved {
   readonly turn: number;
@@ -50,6 +51,16 @@ const me = $derived(game.me);
 const opponent = $derived(game.opponent);
 /** Class and side only: the scene keeps a fighter whose class and side do not change. */
 const fighters = $derived(fightersOnStage(me, opponent));
+
+// The HUD covers the top (the plates) and the bottom (the dock) of the scene: the arena frames the
+// fighters between them (scene/layout.ts, FIGHTERS_BAND). Both keep a fixed minimum height, so the
+// scene does not move when a status appears or another slot is selected.
+let topHeight = $state(0);
+let dockHeight = $state(0);
+const reserve = $derived({
+  top: topHeight > 0 ? space[6] + topHeight + space[2] : 0,
+  bottom: dockHeight > 0 ? space[6] + dockHeight : 0,
+});
 
 let now = $state(Date.now());
 /** The seconds left when your clock stopped (while you channel, the server holds the time). */
@@ -255,11 +266,11 @@ const activity = (status: string) =>
 
   <!-- The scene, behind the HUD: the arena and the two characters (PR 7.1, #26). -->
   <div class="scene" data-region="scene" aria-hidden="true">
-    <Arena {fighters} />
+    <Arena {fighters} {reserve} />
   </div>
 
   <div class="hud">
-    <div class="top">
+    <div class="top" bind:clientHeight={topHeight}>
       <div class="left">
         {#if me}<NamePlate side="you" {...plate(me, previewCost)} />{/if}
         <!-- The turn log, folded, under your plate (PR 8.3, #32). -->
@@ -284,7 +295,7 @@ const activity = (status: string) =>
 
     <!-- The bottom bar: the 7 slots, Pas and the spell card (PR 8.1, #30); the incantation
          field joins it in PR 8.2 (#31). -->
-    <div class="dock" data-region="dock" data-dock={dockState}>
+    <div class="dock" data-region="dock" data-dock={dockState} bind:clientHeight={dockHeight}>
       {#if me}
         <Panel variant="dock" state={dockState}>
           <div class="dock-layout">
@@ -397,6 +408,8 @@ const activity = (status: string) =>
     padding: var(--space-6);
   }
   .top {
+    /* Room for a row of statuses under the plates, so the scene does not move when one appears. */
+    min-height: 156px;
     display: grid;
     grid-template-columns: 430px 1fr 430px;
     align-items: start;
@@ -420,11 +433,12 @@ const activity = (status: string) =>
   }
 
   .dock {
-    min-height: 248px;
+    /* The tallest card: four rune chips on one row (hence the card's width) and two lines of text. */
+    min-height: 290px;
   }
   .dock-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 480px;
+    grid-template-columns: minmax(0, 1fr) 520px;
     gap: var(--space-5);
     align-items: stretch;
   }
@@ -473,6 +487,10 @@ const activity = (status: string) =>
     display: flex;
     min-width: 0;
   }
+  /* The card fills its column (wider than the card's own 480 px), so four rune chips stay on one row. */
+  .card :global(article) {
+    width: 100%;
+  }
   .card-empty {
     flex: 1;
     display: flex;
@@ -497,13 +515,13 @@ const activity = (status: string) =>
     color: var(--text-muted);
   }
 
-  /* At 1280 px the plates narrow to 380 px and the card to 440 px; the slots keep 56 px. */
+  /* At 1280 px the plates narrow to 380 px and the card to 500 px; the slots keep 56 px. */
   @media (max-width: 1360px) {
     .top {
       grid-template-columns: 380px 1fr 380px;
     }
     .dock-layout {
-      grid-template-columns: minmax(0, 1fr) 440px;
+      grid-template-columns: minmax(0, 1fr) 500px;
     }
   }
 

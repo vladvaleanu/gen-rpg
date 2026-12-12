@@ -11,7 +11,9 @@ import {
   damageNumberAt,
   drawingToStage,
   FIGHTER_X,
+  FIGHTERS_BAND,
   FLOOR,
+  fitStage,
   GROUND_Y,
   HORIZON_Y,
   mirror,
@@ -364,5 +366,25 @@ describe("palette", () => {
     expect(mixColor(0x000000, 0xffffff, 0.5)).toBe(0x808080);
     expect(mixColor(0xff9a4d, 0xffe2a8, 0)).toBe(0xff9a4d);
     expect(mixColor(0xff9a4d, 0xffe2a8, 1)).toBe(0xffe2a8);
+  });
+});
+
+describe("fitting the stage under a HUD", () => {
+  it("without a HUD fits the whole stage, centred", () => {
+    expect(fitStage(1440, 900)).toEqual({ scale: 1.125, x: 0, y: 45 });
+  });
+
+  it("keeps the fighters' band between the covered strips, never larger than the whole stage", () => {
+    for (const [width, height] of [
+      [1440, 900],
+      [1280, 720],
+      [1920, 1080],
+    ] as const) {
+      const reserve = { top: 188, bottom: 314 };
+      const { scale, y } = fitStage(width, height, reserve);
+      expect(scale).toBeLessThanOrEqual(Math.min(width / STAGE.width, height / STAGE.height));
+      expect(y + FIGHTERS_BAND.top * scale).toBeGreaterThanOrEqual(reserve.top - 0.001);
+      expect(y + FIGHTERS_BAND.bottom * scale).toBeLessThanOrEqual(height - reserve.bottom + 0.001);
+    }
   });
 });
