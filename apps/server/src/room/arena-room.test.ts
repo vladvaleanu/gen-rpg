@@ -29,7 +29,7 @@ beforeAll(async () => {
     env: {},
     interpreter: new MockInterpreter(),
     store,
-    times: { ...ROOM_TIMES, prepareMs: 2_000, chooseMs: 150, presentationMs: 30 },
+    times: { ...ROOM_TIMES, prepareMs: 4_000, chooseMs: 150, presentationMs: 30, reconnectMs: 600 },
   });
   endpoint = `ws://localhost:${server.port}`;
   http = `http://localhost:${server.port}`;
@@ -184,6 +184,42 @@ describe("the arena room", () => {
     ).rejects.toThrow();
     await first.leave();
     await second.leave();
+  });
+
+  it("names the room with a 5-letter code, lets a dropped player back, forfeits one who stays away", async () => {
+    const mara = quiet(
+      await new Client(endpoint).create(
+        "arena",
+        { token: await newPlayer("Mara"), classId: "ashMage" },
+        ArenaState,
+      ),
+    );
+    expect(mara.roomId).toMatch(/^[A-HJ-NP-Z]{5}$/);
+    const raduClient = new Client(endpoint);
+    const radu = quiet(
+      await raduClient.joinById(
+        mara.roomId,
+        { token: await newPlayer("Radu"), classId: "frostKnight" },
+        ArenaState,
+      ),
+    );
+    await until(mara, (s) => s.phase === "preparing");
+
+    // A drop, not a deliberate leave: the seat waits and the opponent sees the deadline.
+    const token = radu.reconnectionToken;
+    await radu.leave(false);
+    await until(mara, (s) => s.fighters.get("p2")?.connected === false);
+    expect(mara.state.fighters.get("p2")?.reconnectDeadline).toBeGreaterThan(0);
+    const back = quiet(await raduClient.reconnect(token, ArenaState));
+    await until(mara, (s) => s.fighters.get("p2")?.connected === true);
+    expect(back.state.phase).toBe("preparing");
+
+    // Away for longer than the grace: the match goes to the one who stayed.
+    const finished = next<{ result: { winner: string; reason: string } }>(mara, "match.finished");
+    await back.leave(false);
+    expect((await finished).result).toMatchObject({ winner: "p1", reason: "forfeit" });
+    await until(mara, (s) => s.phase === "finished");
+    await mara.leave();
   });
 
   it("keeps serving the app's routes on the same port", async () => {

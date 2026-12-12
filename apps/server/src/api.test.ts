@@ -136,3 +136,20 @@ describe("the Grimoire", () => {
     expect((await call("GET", "/api/altceva", undefined, token)).status).toBe(404);
   });
 });
+
+describe("the hourly interpretation limit", () => {
+  it("answers 429 once a player is over it", async () => {
+    const database = await openDatabase(":memory:");
+    opened.push(database);
+    const store = createStore(database.db);
+    const routes = createApiRoutes(store, new MockInterpreter(), { take: () => false });
+    const { token } = await store.createPlayer("Mara");
+    const response = await routes(
+      "POST",
+      "/api/grimoar",
+      JSON.stringify({ classId: "ashMage", text: "Lance de foc" }),
+      `Bearer ${token}`,
+    );
+    expect(response?.status).toBe(429);
+  });
+});

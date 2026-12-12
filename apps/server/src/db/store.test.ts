@@ -133,3 +133,16 @@ describe("a database file", () => {
     }
   });
 });
+
+describe("starter spells under concurrent requests", () => {
+  it("go in once when two requests ask for a new player's Grimoire together", async () => {
+    const store = await memoryStore();
+    const { player } = await store.createPlayer("Mara");
+    const [first, second] = await Promise.all([
+      store.grimoire(player.id, "frostKnight"),
+      store.grimoire(player.id, "frostKnight"),
+    ]);
+    expect(first).toHaveLength(3);
+    expect(second).toEqual(first);
+  });
+});

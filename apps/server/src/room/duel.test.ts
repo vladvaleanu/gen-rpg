@@ -393,3 +393,42 @@ describe("dropped connections", () => {
     expect(preparing.duel.publicState().fighters.p1?.connected).toBe(true);
   });
 });
+
+describe("the hourly interpretation limit", () => {
+  it("refuses incantations over the limit, without spending the improvisation", async () => {
+    const clock = new FakeClock();
+    const sent: Sent[] = [];
+    let allowed = false;
+    const duel = new Duel({
+      seed: "room-2",
+      interpreter: new MockInterpreter(),
+      clock,
+      output: {
+        send: (player, type, payload) => sent.push({ to: player, type, payload }),
+        broadcast: (type, payload) => sent.push({ to: "all", type, payload }),
+        changed: () => undefined,
+      },
+      allowInterpretation: () => allowed,
+    });
+    duel.join({ name: "Mara", classId: "ashMage" });
+    duel.join({ name: "Radu", classId: "frostKnight" });
+    duel.prepare("p1", []);
+    duel.prepare("p2", []);
+    await duel.incant("p1", "preview", "lance de foc");
+    expect(last(sent, "incant.result")?.payload).toEqual({
+      kind: "preview",
+      status: "refused",
+      reason: "rateLimited",
+    });
+    await duel.incant("p1", "commit", "lance de foc");
+    expect(last(sent, "incant.result")?.payload).toEqual({
+      kind: "commit",
+      status: "refused",
+      reason: "rateLimited",
+    });
+    expect(duel.publicState().fighters.p1?.status).toBe("idle");
+    allowed = true;
+    await duel.incant("p1", "commit", "lance de foc");
+    expect(last(sent, "incant.result")?.payload).toMatchObject({ kind: "commit", status: "ok" });
+  });
+});

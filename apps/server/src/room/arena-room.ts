@@ -5,6 +5,13 @@ import { type ClassId, classIdSchema } from "@arena/runes";
 import { type Client, Room } from "@colyseus/core";
 import { z } from "zod";
 import type { Player, Store } from "../db/store";
+import {
+  createRateLimiter,
+  createRoomCode,
+  MESSAGE_WINDOW_MS,
+  MESSAGES_PER_WINDOW,
+  type RateLimiter,
+} from "../limits";
 import { Duel, ROOM_TIMES, type RoomTimes } from "./duel";
 import { ArenaState, syncState } from "./state";
 
@@ -27,6 +34,8 @@ export interface ArenaRoomSettings {
   readonly interpreter: SpellInterpreter;
   readonly store: Store;
   readonly times?: RoomTimes;
+  /** The hourly interpretation limit, shared with the API. */
+  readonly interpretations?: RateLimiter;
 }
 
 interface Seated {
@@ -49,6 +58,9 @@ function asMatchSpell(spell: MatchSpell): MatchSpell {
 
 export function createArenaRoom(settings: ArenaRoomSettings) {
   const { store } = settings;
+  const times = settings.times ?? ROOM_TIMES;
+  /** The codes of the open rooms: a new room never takes one in use. */
+  const codes = new Set<string>();
   const track = (kind: string, data: Record<string, unknown>) => {
     store.track(kind, data).catch((error: unknown) => console.error("telemetry", error));
   };
@@ -59,11 +71,19 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
     duel!: Duel;
     private readonly accounts: Partial<Record<PlayerId, string>> = {};
 
+    private readonly messageLimit = createRateLimiter(MESSAGES_PER_WINDOW, MESSAGE_WINDOW_MS);
+
     override onCreate(): void {
+      // The room's id is its code: 5 letters to share (docs/DESIGN.md, "Camere private").
+      this.roomId = createRoomCode((code) => codes.has(code));
+      codes.add(this.roomId);
+      void this.setPrivate(true);
       this.duel = new Duel({
         seed: this.roomId,
         interpreter: settings.interpreter,
-        times: settings.times ?? ROOM_TIMES,
+        times,
+        allowInterpretation: (player) =>
+          settings.interpretations?.take(this.accounts[player] ?? player) ?? true,
         cache: {
           get: (key) => store.cachedChoice(key),
           put: (key, classId, interpreter, choice) =>
@@ -93,6 +113,7 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
       });
 
       this.onMessage("prepare", (client, message) => {
+        if (!this.accept(client)) return;
         const parsed = prepareMessageSchema.safeParse(message);
         const seated = client.userData;
         if (!parsed.success || !seated) return;
@@ -100,12 +121,14 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
       });
       for (const kind of ["preview", "commit"] as const) {
         this.onMessage(`incant.${kind}`, (client, message) => {
+          if (!this.accept(client)) return;
           const parsed = incantMessageSchema.safeParse(message);
           const player = this.playerOf(client);
           if (parsed.success && player) void this.duel.incant(player, kind, parsed.data.text);
         });
       }
       this.onMessage("choose", (client, message) => {
+        if (!this.accept(client)) return;
         const parsed = chooseMessageSchema.safeParse(message);
         const player = this.playerOf(client);
         if (parsed.success && player) this.duel.choose(player, parsed.data);
@@ -129,13 +152,36 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
       if (this.duel.phase !== "waiting") void this.lock();
     }
 
+    /** A dropped connection: the seat waits (docs/DESIGN.md, "Reconectare"); turns pass meanwhile. */
+    override onDrop(client: ArenaClient): void {
+      const player = this.playerOf(client);
+      if (!player) return;
+      this.duel.disconnected(player);
+      // Not back in time: the promise rejects and Colyseus calls onLeave.
+      Promise.resolve(this.allowReconnection(client, times.reconnectMs / 1000)).catch(
+        () => undefined,
+      );
+    }
+
+    override onReconnect(client: ArenaClient): void {
+      const player = this.playerOf(client);
+      if (player) this.duel.reconnected(player);
+    }
+
+    /** Gone for good: before the match the seat frees up; during it, the player forfeits. */
     override onLeave(client: ArenaClient): void {
       const player = this.playerOf(client);
-      if (player) this.duel.leave(player);
+      if (player) this.duel.abandon(player);
     }
 
     override onDispose(): void {
+      codes.delete(this.roomId);
       this.duel.dispose();
+    }
+
+    /** Too many messages from one client in a short time: the extra ones are ignored. */
+    private accept(client: ArenaClient): boolean {
+      return this.messageLimit.take(client.sessionId);
     }
 
     /** A thrown error in a message or a timer must not take the server down. */
