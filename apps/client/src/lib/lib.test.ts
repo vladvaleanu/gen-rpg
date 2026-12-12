@@ -14,6 +14,7 @@ import {
 } from "../theme/tokens";
 import { type FlowState, nextStep, redirectFor, screenOfPhase } from "./flow";
 import { nameProblem } from "./player-name";
+import { readyAt, settleAt, settleMs } from "./ritual";
 import { extractRoomCode, filterRoomCode, ROOM_CODE_LETTERS, spokenRoomCode } from "./room-code";
 import { roomFailure } from "./room-errors";
 import { hashOf, inviteLink, ROUTES, routeFrom } from "./routes";
@@ -70,6 +71,14 @@ describe("the flow between screens", () => {
       { to: { route: "clasa" }, invite: "KVRTM" },
     );
     expect(redirectFor(state({ at: { route: "lobby", param: "KVRTM" } }))).toBeNull();
+    // The Grimoire keeps a player's spells for a class: both come first.
+    expect(redirectFor(state({ at: { route: "grimoar" }, hasPlayer: false }))).toEqual({
+      to: { route: "intrare" },
+    });
+    expect(redirectFor(state({ at: { route: "grimoar" }, hasClass: false }))).toEqual({
+      to: { route: "clasa" },
+    });
+    expect(redirectFor(state({ at: { route: "grimoar" } }))).toBeNull();
   });
 
   it("keeps the room's screens for a room, and the result for a finished match", () => {
@@ -92,7 +101,6 @@ describe("the flow between screens", () => {
       to: { route: "lobby" },
     });
     expect(redirectFor(state({ at: { route: "ui-lab" }, phase: "choosing" }))).toBeNull();
-    expect(redirectFor(state({ at: { route: "grimoar" }, hasPlayer: false }))).toBeNull();
   });
 
   it("names the screen of each phase and the step after the entry or the class", () => {
@@ -194,5 +202,19 @@ describe("the theme", () => {
       },
     } as unknown as HTMLElement);
     expect(Object.keys(set)).toHaveLength(Object.keys(variables).length);
+  });
+});
+
+describe("the ritual's clock", () => {
+  it("lets the ink run first, then settles the runes, never ending under the minimum", () => {
+    // An answer from the cache, at once: the ink still runs, then every rune settles.
+    const from = settleAt(0);
+    expect(from).toBe(motion.inkMs);
+    expect(readyAt(from, 3, 13)).toBe(motion.inkMs + 4 * motion.runePlacementStaggerMs);
+    expect(readyAt(from, 0, 0)).toBeGreaterThanOrEqual(motion.ritual.min);
+    // A slow answer: the runes settle after it, one by one, and the name writes itself.
+    expect(readyAt(settleAt(3000), 4, 13)).toBe(3000 + 5 * motion.runePlacementStaggerMs);
+    expect(settleMs(1, 40)).toBe(40 * motion.ui.nameLetterMs);
+    expect(settleMs(0, 0)).toBe(motion.ui.balanceFillMs);
   });
 });

@@ -1,4 +1,4 @@
-import type { ClassId } from "@arena/runes";
+import type { ClassId, FinalSpell, RejectionCategory } from "@arena/runes";
 import { SERVER_URL } from "./server";
 
 /**
@@ -22,13 +22,23 @@ export interface GrimoireSpell {
   readonly starter: boolean;
 }
 
+/** What reading an incantation gave: the spell (and whether it is already kept) or why not. */
+export type Reading =
+  | { readonly status: "ok"; readonly spell: FinalSpell; readonly alreadySaved: string | null }
+  | { readonly status: "rejected"; readonly category: RejectionCategory; readonly quote?: string }
+  | { readonly status: "dissipated" }
+  | { readonly status: "rateLimited" };
+
 /** An answer the server refused, with its HTTP status (400 bad name, 401 unknown token, …). */
 export class ApiError extends Error {
   readonly status: number;
+  /** For 422, 429 and 503 on a reading: the reading the server gave. */
+  readonly reading: Reading | null;
 
-  constructor(status: number) {
+  constructor(status: number, reading: Reading | null = null) {
     super(`api ${status}`);
     this.status = status;
+    this.reading = reading;
   }
 }
 
@@ -41,7 +51,12 @@ async function call<T>(path: string, init: RequestInit & { token?: string } = {}
       ...(token ? { authorization: `Bearer ${token}` } : {}),
     },
   });
-  if (!response.ok) throw new ApiError(response.status);
+  if (!response.ok) {
+    const reading = [422, 429, 503].includes(response.status)
+      ? ((await response.json().catch(() => null)) as Reading | null)
+      : null;
+    throw new ApiError(response.status, reading);
+  }
   return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
 }
 
@@ -56,6 +71,26 @@ export const api = {
     call<{ spells: GrimoireSpell[] }>(`/api/grimoar?clasa=${classId}`, { token }).then(
       (r) => r.spells,
     ),
+  /** Reads an incantation without keeping it. Rejections and limits come back as readings. */
+  read: async (token: string, classId: ClassId, text: string): Promise<Reading> => {
+    try {
+      return await call<Reading>("/api/grimoar/descifrare", {
+        method: "POST",
+        token,
+        body: JSON.stringify({ classId, text }),
+      });
+    } catch (error) {
+      if (error instanceof ApiError && error.reading) return error.reading;
+      throw error;
+    }
+  },
+  /** Keeps the spell these words give (read again from the cache). */
+  save: (token: string, classId: ClassId, text: string) =>
+    call<{ spell: GrimoireSpell; card: FinalSpell }>("/api/grimoar", {
+      method: "POST",
+      token,
+      body: JSON.stringify({ classId, text }),
+    }),
   removeSpell: (token: string, id: string) =>
     call<void>(`/api/grimoar/${encodeURIComponent(id)}`, { method: "DELETE", token }),
 };

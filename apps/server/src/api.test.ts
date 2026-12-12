@@ -153,3 +153,38 @@ describe("the hourly interpretation limit", () => {
     expect(response?.status).toBe(429);
   });
 });
+
+describe("reading an incantation in the Grimoire", () => {
+  it("reads without keeping, then keeps; the same spell twice is refused as already kept", async () => {
+    const { call, newPlayer } = await api();
+    const { token } = await newPlayer();
+    const text = "Lance de foc care explodează";
+    const read = await call("POST", "/api/grimoar/descifrare", { classId: "ashMage", text }, token);
+    expect(read).toMatchObject({
+      status: 200,
+      body: { status: "ok", spell: { effects: ["explosion"] }, alreadySaved: null },
+    });
+    expect(
+      (await call("GET", "/api/grimoar?clasa=ashMage", undefined, token)).body.spells,
+    ).toHaveLength(3);
+    const kept = await call("POST", "/api/grimoar", { classId: "ashMage", text }, token);
+    expect(kept.status).toBe(201);
+    const again = await call(
+      "POST",
+      "/api/grimoar/descifrare",
+      { classId: "ashMage", text },
+      token,
+    );
+    expect(again.body.alreadySaved).toBe(kept.body.spell.id);
+    expect((await call("POST", "/api/grimoar", { classId: "ashMage", text }, token)).status).toBe(
+      409,
+    );
+    const rejected = await call(
+      "POST",
+      "/api/grimoar/descifrare",
+      { classId: "ashMage", text: "Mă vindec" },
+      token,
+    );
+    expect(rejected).toMatchObject({ status: 422, body: { category: "healing" } });
+  });
+});
