@@ -147,6 +147,8 @@ export class Duel {
   private readonly prepared: Partial<Record<PlayerId, MatchSpell[]>> = {};
   private match: Match | null = null;
   private phaseTimer: Timer | null = null;
+  /** When the preparation ends (server time, ms). */
+  private prepareEndsAt = 0;
   private clocks: Partial<Record<PlayerId, PlayerClock>> = {};
   private choices: Partial<Record<PlayerId, TurnInput>> = {};
   private committed: Partial<Record<PlayerId, MatchSpell>> = {};
@@ -351,12 +353,18 @@ export class Duel {
         pulse: fighter?.pendingPulse !== null && fighter?.pendingPulse !== undefined,
         status: this.statusOf(player),
         prepared: this.prepared[player] !== undefined,
-        deadline: clock && clock.remaining === null && clock.timer ? clock.endsAt : 0,
+        deadline: this.deadlineOf(player, clock),
         connected: this.connected[player],
         reconnectDeadline: this.reconnectBy[player],
       };
     }
     return { phase: this.phase, turn: this.turn(), fighters };
+  }
+
+  /** The end of the player's running clock: the 30 s of preparation, or of the choice. */
+  private deadlineOf(player: PlayerId, clock: PlayerClock | undefined): number {
+    if (this.phase === "preparing") return this.prepared[player] ? 0 : this.prepareEndsAt;
+    return clock && clock.remaining === null && clock.timer ? clock.endsAt : 0;
   }
 
   dispose(): void {
@@ -380,6 +388,7 @@ export class Duel {
 
   private startPreparing(): void {
     this.phase = "preparing";
+    this.prepareEndsAt = this.options.clock.now() + this.times.prepareMs;
     // When the time is up, whoever has not confirmed enters with no Grimoire spells.
     this.phaseTimer = this.options.clock.setTimeout(() => this.startMatch(), this.times.prepareMs);
   }

@@ -126,6 +126,16 @@ export const ro = {
     },
   },
 
+  /** The quiet menu on the home page: everything built so far. */
+  home: {
+    menuLabel: "Meniu",
+    play: "Joacă",
+    grimoire: "Grimoar",
+    uiLab: "Componente",
+    playground: "Terenul de joc",
+    gallery: "Galeria de design",
+  },
+
   /** 02 · Alegerea clasei (labels and taglines come from CLASSES) */
   classSelect: {
     title: "Alege-ți clasa",
@@ -179,6 +189,7 @@ export const ro = {
     subtitle: "Alege 3 vrăji din Grimoar pentru meciul ăsta.",
     picked: (n: number, max: number) => `${n} din ${max}`,
     pickMore: (n: number) => `Mai alege ${spells(n)}.`,
+    barTitle: "Bara meciului",
     abilitiesLabel: "Abilitățile clasei",
     grimoireLabel: "Din Grimoar",
     improvisationLabel: "Improvizație",

@@ -75,6 +75,10 @@ export const incantResultMessageSchema = z.discriminatedUnion("status", [
 ]);
 export type IncantResultMessage = z.infer<typeof incantResultMessageSchema>;
 
+/** server → client, on joining: which fighter the client plays ("p1" or "p2"). */
+export const seatMessageSchema = z.object({ player: z.enum(["p1", "p2"]) });
+export type SeatMessage = z.infer<typeof seatMessageSchema>;
+
 /** What the opponent sees of a player during the choice. */
 export const OPPONENT_STATUSES = ["idle", "channeling", "ready"] as const;
 export type OpponentStatus = (typeof OPPONENT_STATUSES)[number];
@@ -134,6 +138,7 @@ export const CLIENT_MESSAGES = {
   choose: chooseMessageSchema,
 } as const;
 export const SERVER_MESSAGES = {
+  seat: seatMessageSchema,
   "incant.result": incantResultMessageSchema,
   "opponent.status": opponentStatusMessageSchema,
   "choice.refused": choiceRefusedMessageSchema,

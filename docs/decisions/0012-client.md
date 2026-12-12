@@ -26,8 +26,12 @@ server.
 - **Dezvoltarea:** `pnpm dev` pornește serverul (2567) și Vite (5173). Local, serverul lasă originile
   `localhost` să-i apeleze API-ul și matchmaking-ul. Pe Railway, unde clientul are aceeași origine ca
   serverul, nu există CORS.
-- **Verificarea tipurilor:** `svelte-check` cere TypeScript 6 (sau 7.1, încă în test), deci clientul are
-  TypeScript 6. Restul monorepo-ului rămâne pe 7.0.
+- **Verificarea tipurilor:** `svelte-check` cere TypeScript 6 (sau 7.1, încă în test). El și TypeScript 6
+  stau în pachetul `tools/svelte-check`, care verifică `apps/client`.
+  - De ce nu direct în client: acolo, TypeScript 6 făcea ca `@colyseus/schema` (care are TypeScript ca
+    peer) să se rezolve în a doua variantă. Atunci serverul ajungea cu două copii ale `@colyseus/core`, iar
+    camerele nu mai primeau conexiuni.
+  - Clientul rămâne, ca restul monorepo-ului, pe TypeScript 7.0.
 - **Biome verifică și fișierele `.svelte`.** Regulile care nu văd șablonul (importuri și variabile
   nefolosite) sunt oprite pentru ele.
 

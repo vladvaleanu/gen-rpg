@@ -134,6 +134,15 @@ describe("waiting and preparing", () => {
     expect(duel.phase).toBe("choosing");
   });
 
+  it("shows the preparation deadline to whoever has not confirmed yet", () => {
+    const { duel, clock } = seated();
+    const deadline = clock.now() + ROOM_TIMES.prepareMs;
+    expect(duel.publicState().fighters.p1?.deadline).toBe(deadline);
+    duel.prepare("p1", []);
+    expect(duel.publicState().fighters.p1?.deadline).toBe(0);
+    expect(duel.publicState().fighters.p2?.deadline).toBe(deadline);
+  });
+
   it("starts the match when the preparation time runs out", () => {
     const { duel, clock } = seated();
     duel.prepare("p1", [lavaLance]);
