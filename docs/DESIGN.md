@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 28 (12 dec 2026):** scena (etapa 7, PR 7.1): PixiJS 8, încadrarea, culorile din tokenuri, luna la mijloc, stâlpii fără foc, ritmul fără GSAP.
 - **Revizia 27 (12 dec 2026):** biblioteca VFX (etapa 7, PR 7.2): lista de forme ca ieșire a straturilor, feliile de zbor pe mișcare, hit-stop-ul, Rafala, Pulsul, Eschiva, scuturile, lumina, bugetul.
 - **Revizia 26 (12 dec 2026):** Grimoarul (etapa 6, PR 6.4): descifrarea fără păstrare, refuzul vrăjii deja păstrate; un jucător care revine vede pagina de bun venit cu meniul (decizia lui Vlad).
 - **Revizia 25 (12 dec 2026):** ecranele clientului (etapa 6, PR 6.3): intrare, clasă, lobby, pregătire, cadrul luptei, rezultat; meniul de pe pagina principală; mesajul `seat` și `sessionId` în starea publică; serverul publică sfârșitul pregătirii.
@@ -466,6 +467,13 @@ Aleasă din explorările vizuale (`docs/design-archive/explorations/rev1-2026-12
 - **Cerneala din B, doar în Grimoar, în cercul de rune și la runele mari:** contur și hașură, ca într-un grimoar.
 - **Personajele au animație cut-out:** din piese vectoriale ierarhice, cu pivoturi (glugă și cap, trunchi, braț, armă), mutate și rotite, nu desenate cadru cu cadru. Echipamentul cosmetic de după prototip înlocuiește piese. Magul are 4 piese, Cavalerul 10 (explorările vizuale, revizia 2).
 - **Iconițele finale** (rune și stări) se desenează în direcția A, ca fișiere SVG, la etapele 6–7.
+- **Scena** (`apps/client/src/scene/`, PR 7.1):
+  - **PixiJS 8**, încărcat doar când arena apare pe ecran.
+  - **Încadrarea:** scena are 1280 × 720 și încape întreagă în ecran; fundalul continuă dincolo de margini.
+  - **Culorile** vin doar din tokenuri, deci personajele sunt mai închise decât în explorări și se deosebesc prin siluetă și accente.
+  - **Luna** stă sus, la mijloc, între plăcuțele cu nume, ca interfața să n-o acopere.
+  - **Stâlpii nu ard:** lumina vine doar din magie.
+  - **Ritmul** e scris în funcții pure de timp, pe curbele din design system, fără GSAP.
 
 ### Culori
 

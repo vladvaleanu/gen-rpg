@@ -33,8 +33,11 @@ export const PILLARS = [
   { x: 1152, top: 351, bottom: 478 },
 ] as const;
 export const PILLAR_WIDTH = 21;
-/** The moon: a matte disc, top right. */
-export const MOON = { x: 995, y: 111, radius: 41, halo: 107 } as const;
+/**
+ * The moon: a matte disc, high in the middle, between the two name plates of the battle screen and
+ * under the turn, so the HUD never covers it (at 1440 × 900 and at 1280 × 720).
+ */
+export const MOON = { x: 640, y: 178, radius: 38, halo: 100 } as const;
 
 /** The middle of each fighter's feet. Your fighter stands on the left (05-lupta.md). */
 export const FIGHTER_X: Readonly<Record<Side, number>> = { left: 320, right: 960 };
