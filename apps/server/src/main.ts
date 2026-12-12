@@ -6,6 +6,7 @@ import { portFrom } from "./http";
 import { startServer } from "./server";
 
 const archiveRoot = fileURLToPath(new URL("../../../docs/design-archive/", import.meta.url));
+const clientRoot = fileURLToPath(new URL("../../client/dist", import.meta.url));
 
 const path = databasePath(process.env);
 const database = await openDatabase(path);
@@ -15,6 +16,7 @@ console.log(`database at ${path}`);
 const server = await startServer({
   port: portFrom(process.env),
   archiveRoot,
+  clientRoot,
   env: process.env,
   interpreter: new MockInterpreter(),
   store: createStore(database.db),

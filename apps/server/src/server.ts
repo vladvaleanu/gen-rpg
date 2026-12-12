@@ -38,6 +38,17 @@ export interface StartOptions extends ArenaRoomSettings {
   readonly port: number;
   readonly archiveRoot: string;
   readonly env: Env;
+  /** The built client, served at `/` (docs/decisions/0012). */
+  readonly clientRoot?: string;
+}
+
+/**
+ * In development the client runs on Vite (port 5173) and calls this server on 2567: localhost
+ * origins may call the API and the matchmaking. On Railway the client has the same origin.
+ */
+export function devCorsOrigin(env: Env, origin: string | undefined): string | null {
+  if (env.RAILWAY_ENVIRONMENT_NAME !== undefined || !origin) return null;
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ? origin : null;
 }
 
 export interface RunningServer {
@@ -53,10 +64,23 @@ export async function startServer(options: StartOptions): Promise<RunningServer>
     archiveRoot: options.archiveRoot,
     env: options.env,
     api: createApiRoutes(options.store, options.interpreter, interpretations),
+    ...(options.clientRoot ? { clientRoot: options.clientRoot } : {}),
   });
 
   const server = createServer((request, response) => {
     const method = request.method ?? "GET";
+    const origin = devCorsOrigin(options.env, request.headers.origin);
+    if (origin) {
+      response.setHeader("access-control-allow-origin", origin);
+      response.setHeader("access-control-allow-headers", "content-type, authorization");
+      response.setHeader("access-control-allow-methods", "GET, POST, DELETE, OPTIONS");
+      response.setHeader("vary", "origin");
+      if (method === "OPTIONS" && request.url?.startsWith("/api/")) {
+        response.writeHead(204);
+        response.end();
+        return;
+      }
+    }
     game.handle(request, response, () => {
       readBody(request)
         .then((body) => {

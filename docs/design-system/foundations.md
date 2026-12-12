@@ -109,7 +109,7 @@ control se vede fără ajutor, dar nu e niciodată text.
 
 ## Tipografie
 
-Trei familii, încărcate de pe Google Fonts cu `display=swap`; fallback-urile sunt în `fonts.*.stack`.
+Trei familii, servite de serverul nostru împreună cu clientul (pachetele `@fontsource`, `font-display: swap`), nu de pe Google Fonts: nicio cerere nu iese din arenă (decizia 0012). Fallback-urile sunt în `fonts.*.stack`.
 
 | Familie | Greutăți | Pentru |
 | --- | --- | --- |

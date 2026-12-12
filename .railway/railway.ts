@@ -18,6 +18,8 @@ export default defineRailway(() => {
     build: {
       builder: "RAILPACK",
       buildEnvironment: "V3",
+      // The client is built into apps/client/dist; the server serves it at "/" (decision 0012).
+      buildCommand: "pnpm --filter @arena/client build",
       // Changes only to docs, tools or the client do not redeploy the server.
       watchPatterns: [
         "apps/server/**",

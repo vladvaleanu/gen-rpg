@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 24 (12 dec 2026):** clientul (etapa 6, PR 6.1): Vite + Svelte 5, servit de server la `/`; galeria de design se mută la `/design`; fonturile servite de noi.
 - **Revizia 23 (12 dec 2026):** meciul fără interfață (etapa 5, PR 5.4): doi clienți joacă un meci complet, cu improvizații, în CI și contra oricărui server (`pnpm headless`).
 - **Revizia 22 (12 dec 2026):** reconectarea, abandonul, codurile de cameră și limitele pe mesaje (etapa 5, PR 5.3); motivul de final `forfeit`.
 - **Revizia 21 (12 dec 2026):** persistența (etapa 5, PR 5.2): SQLite prin `node:sqlite` și Drizzle, jucători anonimi cu token, vrăjile de start, API-ul pentru Grimoar, cache-ul de interpretări, jurnalele meciurilor, telemetria, volumul Railway.
@@ -548,7 +549,7 @@ arena/
     interpreter/   interfața SpellInterpreter, MockInterpreter, pașii 4–7 ai pipeline-ului
   apps/
     server/        Colyseus: camere, interpretor de vrăji, cache, moderare, SQLite
-    client/        Vite + Svelte 5 (HUD, ecrane) + PixiJS (scenă, VFX)
+    client/        Vite + Svelte 5 (HUD, ecrane) + PixiJS (scenă, VFX); construit în dist/, servit de server la /
     admin/         panoul de admin: jucători, credite, obiectele noi din recuzită
   tools/
     balance-sim/   analizează fiecare vrajă, joacă dueluri simulate, raportează dezechilibrele
