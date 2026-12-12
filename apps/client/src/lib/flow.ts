@@ -37,6 +37,8 @@ export function screenOfPhase(phase: string): Route {
 }
 
 const IN_ROOM: readonly Route[] = ["pregatire", "lupta", "rezultat"];
+/** Screens outside a room that need a player and a class: the lobby and the Grimoire. */
+const NEEDS_CLASS: readonly Route[] = ["lobby", "grimoar"];
 
 /** The redirect the flow asks for, or null when the player may stay. */
 export function redirectFor(state: FlowState): Redirect | null {
@@ -53,10 +55,10 @@ export function redirectFor(state: FlowState): Redirect | null {
   if (IN_ROOM.includes(at.route)) return { to: { route: "lobby" } };
   const invite = at.route === "lobby" ? at.param : undefined;
   const keep = invite === undefined ? {} : { invite };
-  if ((at.route === "clasa" || at.route === "lobby") && !hasPlayer) {
+  if ((at.route === "clasa" || NEEDS_CLASS.includes(at.route)) && !hasPlayer) {
     return { to: { route: "intrare" }, ...keep };
   }
-  if (at.route === "lobby" && !hasClass) return { to: { route: "clasa" }, ...keep };
+  if (NEEDS_CLASS.includes(at.route) && !hasClass) return { to: { route: "clasa" }, ...keep };
   return null;
 }
 

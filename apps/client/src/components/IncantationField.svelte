@@ -19,6 +19,8 @@ interface Failure {
 
 interface Props {
   value?: string;
+  /** The field's label: „Grimoar” in the battle dock, the step „Incantația” in the Grimoire. */
+  label?: string;
   /** 200 characters, from @arena/runes. */
   max?: number;
   /** 72 px in the battle dock, 150 px in the Grimoire. */
@@ -44,6 +46,7 @@ interface Props {
 
 let {
   value = $bindable(""),
+  label = ro.incantation.label,
   max = MAX_INCANTATION_LENGTH,
   size = "dock",
   element,
@@ -134,7 +137,7 @@ function focusOut(event: FocusEvent) {
   {#if failure && size === "dock"}<FailureMessage {...failure} />{/if}
 
   <div class="head">
-    <label for={fieldId} class="label">{ro.incantation.label}</label>
+    <label for={fieldId} class="label">{label}</label>
     <span class="hint">{ro.incantation.submitHint}</span>
   </div>
 

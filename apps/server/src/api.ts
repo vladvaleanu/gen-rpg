@@ -88,7 +88,10 @@ export function createApiRoutes(
       return json(200, { spells: await store.grimoire(player.id, classId.data) });
     }
 
-    if (path === "/api/grimoar" && method === "POST") {
+    // "Descifrează" reads an incantation without keeping it; "Păstrează" keeps it. The second
+    // reading of the same words comes from the cache, so it costs no interpretation.
+    const reading = path === "/api/grimoar/descifrare" || path === "/api/grimoar";
+    if (reading && method === "POST") {
       const request = parseBody(saveSpellSchema, body);
       if (!request) return json(400, { error: "invalid_request" });
       const { hash, result, limited } = await incant(
@@ -106,7 +109,19 @@ export function createApiRoutes(
       if (result.status === "dissipated") return json(503, { status: "dissipated" });
       if (result.status === "rejected") return json(422, result);
       const { spell } = result;
-      await store.grimoire(player.id, request.classId);
+      const grimoire = await store.grimoire(player.id, request.classId);
+      // "E deja în Grimoar": the same mechanics under the same name.
+      const same = grimoire.find(
+        (kept) =>
+          kept.name === spell.name &&
+          kept.form === spell.form &&
+          kept.element === spell.element &&
+          kept.effects.join(",") === spell.effects.join(","),
+      );
+      if (path === "/api/grimoar/descifrare") {
+        return json(200, { status: "ok", spell, alreadySaved: same?.id ?? null });
+      }
+      if (same) return json(409, { error: "already_saved", spell: same });
       const saved = await store.saveSpell(
         player.id,
         request.classId,

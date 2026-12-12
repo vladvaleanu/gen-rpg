@@ -28,6 +28,8 @@ interface Props {
   placed?: number;
   nameLetters?: number;
   headingLevel?: 2 | 3 | 4;
+  /** The full card's „Aruncă” button: only where the spell can be cast (not in the Grimoire). */
+  castable?: boolean;
   oncast?: () => void;
 }
 
@@ -42,6 +44,7 @@ let {
   placed,
   nameLetters,
   headingLevel = 3,
+  castable = true,
   oncast,
 }: Props = $props();
 
@@ -176,7 +179,7 @@ function rove(event: KeyboardEvent) {
       </p>
       {#if full && cardState === "chosen"}
         <span class="mark plain"><Icon name="check" size={16} />{ro.incantation.card.chosen}</span>
-      {:else if full}
+      {:else if full && castable}
         <Button
           variant="primary"
           tone={spell.element}
@@ -188,7 +191,7 @@ function rove(event: KeyboardEvent) {
         />
       {/if}
     </div>
-    {#if full && reason !== undefined}<p id={reasonId} class="reason">{reason}</p>{/if}
+    {#if full && castable && reason !== undefined}<p id={reasonId} class="reason">{reason}</p>{/if}
   {/if}
 
   {#if full}<p class="sr" aria-live="polite">{announcement}</p>{/if}

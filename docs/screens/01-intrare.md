@@ -14,8 +14,7 @@ un jucător anonim, iar clientul păstrează un token (`DESIGN.md`, „Flow de e
 - **Intră:** la prima vizită, sau când tokenul din `localStorage` lipsește ori e respins de server.
   Un link de invitație (`/c/<COD>`) deschis fără token ajunge aici întâi; codul se păstrează pentru după.
 - **Iese:** spre [02 · Clasă](02-clasa.md), după ce serverul acceptă numele.
-- **Sărit:** un jucător cu token valid merge direct în [03 · Lobby](03-lobby.md) (sau în Clasă, dacă nu are
-  clasă salvată). În Lobby vede `ro.entry.welcomeBack` și legătura `ro.entry.notYou`, care îl aduce aici.
+- **Jucător care revine** (decizia lui Vlad, 12 dec 2026): cu un token valid, ecranul arată `ro.entry.welcomeBack(name)`, butonul `ro.entry.submit` (spre Lobby, sau spre Clasă dacă nu are clasă salvată), legătura `ro.entry.notYou` și meniul paginii principale. Nu mai sare direct în Lobby, ca meniul să rămână la îndemână.
 
 ## Regiuni
 
@@ -80,7 +79,7 @@ Crearea jucătorului nu e un mesaj de cameră din „Multiplayer”; e un apel s
 | `ro.entry.errors.tooLong` | Numele are cel mult 16 caractere. |
 | `ro.entry.errors.characters` | Folosește litere, cifre, spațiu, - sau _. |
 | `ro.entry.errors.refused` | Alege alt nume. |
-| `ro.entry.welcomeBack(name)` | Bine ai revenit, {name}. (în Lobby) |
+| `ro.entry.welcomeBack(name)` | Bine ai revenit, {name}. (pe ecranul de intrare, pentru un jucător care revine) |
 | `ro.entry.notYou` | Alt nume (în Lobby) |
 | `ro.common.serverUnreachable` | Arena nu răspunde. Încearcă din nou peste câteva clipe. |
 
