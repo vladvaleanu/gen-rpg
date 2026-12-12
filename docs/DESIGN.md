@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 20 (12 dec 2026):** camera Colyseus (etapa 5, PR 5.1): mașina de stări, timpii camerei, mesajul `choice.refused`, starea publică; Colyseus pe același port cu restul serverului.
 - **Revizia 19 (12 dec 2026):** setul de 50 de descrieri de test (etapa 4, PR 4.2, `pnpm eval`); cuvinte noi în lexicon (lexicon v3).
 - **Revizia 18 (12 dec 2026):** terenul de joc (etapa 3, PR 3.8): modul local la `/teren`, pe server, cu `MockInterpreter` și Golemul ca adversar de test.
 - **Revizia 17 (12 dec 2026):** interpretorul (etapa 4, PR 4.1): pachetul `packages/interpreter`, `MockInterpreter` pe cuvintele lexiconului, cuvinte noi în lexicon (lexicon v2), cuvintele de respingere ale mock-ului.
@@ -590,6 +591,13 @@ O cameră Colyseus = un meci. Serverul rulează o mașină de stări simplă și
 
 `waiting` → `preparing` (alegerea celor 3 vrăji) → `choosing` → `resolving` → `choosing` … → `finished`
 
+- **`waiting`:** camera așteaptă al doilea jucător; cine pleacă acum își eliberează locul.
+- **`preparing`, 30 s:** fiecare trimite cel mult 3 vrăji din Grimoar, pe care clasa lui le poate arunca. Meciul începe când au confirmat amândoi sau când expiră timpul; cine n-a confirmat intră doar cu abilitățile.
+- **`choosing`:** fiecare jucător are cele 30 s ale lui. Ceasul lui se oprește cât îi canalizează incantația confirmată (cel mult 10 s) și pornește iar după. La expirare, serverul joacă Pas automat. O improvizație confirmată rămâne în slot chiar dacă nu e aruncată.
+- **`resolving`:** motorul rezolvă tura, serverul trimite `turn.resolved`, apoi lasă 3 s pentru animație înainte de tura următoare.
+- **`finished`:** fiecare jucător primește `match.finished`, cu improvizațiile lui.
+- **Implementarea:** `Duel` (`apps/server/src/room/duel.ts`) ține mașina de stări și ceasurile, fără Colyseus. Camera Colyseus (`arena-room.ts`) verifică mesajele cu zod și copiază starea publică în schemă. Vezi `docs/decisions/0010-colyseus.md`.
+
 ### Mesaje
 
 | Direcție | Mesaj | Conținut |
@@ -598,14 +606,15 @@ O cameră Colyseus = un meci. Serverul rulează o mașină de stări simplă și
 | client → server | `incant.preview` | text (descifrare anticipată, nu consumă) |
 | client → server | `incant.commit` | text (consumă improvizația turei) |
 | client → server | `choose` | slotul ales sau `pass`; trecerea automată, la expirarea timpului, o decide doar serverul |
-| server → client | `incant.result` | vraja (rune cu fragmentele lor, efecte tăiate, nume, straturi vizuale, cost) sau eșecul cu categoria lui, doar pentru autor |
-| server → ambii | `opponent.status` | `idle` / `channeling` / `ready` |
+| server → client | `incant.result` | vraja (rune cu fragmentele lor, efecte tăiate, nume, straturi vizuale, cost) sau eșecul cu categoria lui (respinsă, risipită, refuzată: în afara alegerii, peste 3 descifrări, improvizația turei deja folosită, o incantație încă se canalizează), doar pentru autor |
+| server → ambii | `opponent.status` | jucătorul și starea lui: `idle` / `channeling` / `ready` |
+| server → client | `choice.refused` | de ce alegerea nu se poate juca (slot gol, reîncărcare, mană, în afara alegerii, deja ales), doar pentru autor |
 | server → ambii | `turn.resolved` | tura și lista ordonată de evenimente (vezi „Evenimentele turei”) |
 | server → ambii | `match.finished` | rezultat, statistici, favoarea finală cu evenimentele pe surse, improvizațiile fiecăruia (doar ale lui) |
 
 ### Reguli
 
-- **Starea publică** (HP, mană, stări, tura, timpul) e sincronizată prin schema Colyseus. **Starea privată** (vraja aleasă, textul, improvizația) nu intră niciodată în schema publică.
+- **Starea publică** (faza, tura și, pentru fiecare luptător, HP, mană, favoare, scut, stări, starea `idle` / `channeling` / `ready`, sfârșitul timpului de alegere) e sincronizată prin schema Colyseus. **Starea privată** (vraja aleasă, textul, improvizația) nu intră niciodată în schema publică.
 - **Timpul e al serverului.** Clientul afișează doar ce primește.
 - **Reconectare:** `allowReconnection(60 s)`. După reconectare clientul primește starea completă și reia animația de la tura curentă.
 - **Limite anti-abuz:** maximum 3 `incant.preview` pe tură și 1 `incant.commit`; maximum 30 de interpretări pe jucător pe oră.

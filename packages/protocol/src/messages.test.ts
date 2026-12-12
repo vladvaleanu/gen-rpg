@@ -2,8 +2,13 @@ import { abilitySpells, FAVOR_REASONS } from "@arena/engine";
 import { describe, expect, it } from "vitest";
 import {
   CLIENT_MESSAGES,
+  choiceRefusedMessageSchema,
   chooseMessageSchema,
+  incantMessageSchema,
+  incantResultMessageSchema,
   matchFinishedMessageSchema,
+  opponentStatusMessageSchema,
+  prepareMessageSchema,
   SERVER_MESSAGES,
   turnResolvedMessageSchema,
 } from "./messages";
@@ -77,7 +82,61 @@ describe("match.finished", () => {
 
 describe("message names", () => {
   it("match the design document's table", () => {
-    expect(Object.keys(CLIENT_MESSAGES)).toEqual(["choose"]);
-    expect(Object.keys(SERVER_MESSAGES)).toEqual(["turn.resolved", "match.finished"]);
+    expect(Object.keys(CLIENT_MESSAGES)).toEqual([
+      "prepare",
+      "incant.preview",
+      "incant.commit",
+      "choose",
+    ]);
+    expect(Object.keys(SERVER_MESSAGES)).toEqual([
+      "incant.result",
+      "opponent.status",
+      "choice.refused",
+      "turn.resolved",
+      "match.finished",
+    ]);
+  });
+});
+
+describe("room and incantation messages", () => {
+  it("validate what the client sends", () => {
+    expect(prepareMessageSchema.safeParse({ grimoire: [fireball] }).success).toBe(true);
+    expect(
+      prepareMessageSchema.safeParse({ grimoire: [fireball, fireball, fireball, fireball] })
+        .success,
+    ).toBe(false);
+    expect(incantMessageSchema.parse({ text: "  lance de foc  " })).toEqual({
+      text: "lance de foc",
+    });
+    expect(incantMessageSchema.safeParse({ text: "   " }).success).toBe(false);
+  });
+
+  it("validate what the server sends", () => {
+    expect(
+      incantResultMessageSchema.safeParse({ kind: "commit", status: "dissipated" }).success,
+    ).toBe(true);
+    expect(
+      incantResultMessageSchema.safeParse({
+        kind: "preview",
+        status: "refused",
+        reason: "previewLimit",
+      }).success,
+    ).toBe(true);
+    expect(
+      incantResultMessageSchema.safeParse({
+        kind: "commit",
+        status: "rejected",
+        category: "healing",
+        quote: "vindec",
+      }).success,
+    ).toBe(true);
+    expect(
+      incantResultMessageSchema.safeParse({ kind: "commit", status: "ok", spell: null }).success,
+    ).toBe(false);
+    expect(
+      opponentStatusMessageSchema.safeParse({ player: "p2", status: "channeling" }).success,
+    ).toBe(true);
+    expect(choiceRefusedMessageSchema.safeParse({ reason: "onCooldown" }).success).toBe(true);
+    expect(choiceRefusedMessageSchema.safeParse({ reason: "because" }).success).toBe(false);
   });
 });

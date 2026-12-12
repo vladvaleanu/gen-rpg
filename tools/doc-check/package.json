@@ -15,6 +15,7 @@
     "@arena/engine": "workspace:*",
     "@arena/interpreter": "workspace:*",
     "@arena/props": "workspace:*",
+    "@arena/protocol": "workspace:*",
     "@arena/runes": "workspace:*"
   }
 }

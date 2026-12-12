@@ -1,19 +1,38 @@
 import {
   FAVOR_REASONS,
   type FavorReason,
+  INPUT_PROBLEMS,
   matchEventSchema,
   matchResultSchema,
   matchSpellSchema,
   slotIdSchema,
 } from "@arena/engine";
+import { type FinalSpell, MAX_INCANTATION_LENGTH, rejectionCategorySchema } from "@arena/runes";
 import { z } from "zod";
 
 /**
  * Messages between the client and the server (docs/DESIGN.md, "Multiplayer", "Mesaje").
  * The turn events and the match state belong to the engine; these messages carry them.
- * The incantation and room messages (`prepare`, `incant.*`, `opponent.status`) come with
- * the interpreter (stage 4) and the room (stage 5).
+ * The public state of the room (phase, turn, HP, mana, favor, who is channeling) is synced by
+ * the Colyseus schema; these messages carry what is not public or happens once.
  */
+
+/** client → server: up to 3 spells from the Grimoire, before the match. Final once sent. */
+export const prepareMessageSchema = z.object({ grimoire: z.array(matchSpellSchema).max(3) });
+export type PrepareMessage = z.infer<typeof prepareMessageSchema>;
+
+/**
+ * client → server: an incantation. `incant.preview` reads it early and costs nothing (at most
+ * 3 a turn); `incant.commit` uses the turn's improvisation. The text is cut like the pipeline's.
+ */
+export const incantMessageSchema = z.object({
+  text: z
+    .string()
+    .trim()
+    .min(1)
+    .max(MAX_INCANTATION_LENGTH * 2),
+});
+export type IncantMessage = z.infer<typeof incantMessageSchema>;
 
 /** client → server: the slot chosen for this turn, or pass. Final once sent. */
 export const chooseMessageSchema = z.discriminatedUnion("kind", [
@@ -21,6 +40,49 @@ export const chooseMessageSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("pass") }),
 ]);
 export type ChooseMessage = z.infer<typeof chooseMessageSchema>;
+
+const incantKind = z.enum(["preview", "commit"]);
+
+/** Why the room did not read an incantation. */
+export const INCANT_REFUSALS = ["notChoosing", "previewLimit", "alreadyCommitted", "busy"] as const;
+
+/**
+ * server → author only: the spell, or why there is none. A committed spell goes into the
+ * improvisation slot; the text never reaches the opponent.
+ */
+export const incantResultMessageSchema = z.discriminatedUnion("status", [
+  z.object({
+    kind: incantKind,
+    status: z.literal("ok"),
+    spell: z.custom<FinalSpell>((value) => typeof value === "object" && value !== null),
+  }),
+  z.object({
+    kind: incantKind,
+    status: z.literal("rejected"),
+    category: rejectionCategorySchema,
+    quote: z.string().optional(),
+  }),
+  z.object({ kind: incantKind, status: z.literal("dissipated") }),
+  z.object({ kind: incantKind, status: z.literal("refused"), reason: z.enum(INCANT_REFUSALS) }),
+]);
+export type IncantResultMessage = z.infer<typeof incantResultMessageSchema>;
+
+/** What the opponent sees of a player during the choice. */
+export const OPPONENT_STATUSES = ["idle", "channeling", "ready"] as const;
+export type OpponentStatus = (typeof OPPONENT_STATUSES)[number];
+
+/** server → both: a player's status changed (the opponent never sees the text or the choice). */
+export const opponentStatusMessageSchema = z.object({
+  player: z.enum(["p1", "p2"]),
+  status: z.enum(OPPONENT_STATUSES),
+});
+export type OpponentStatusMessage = z.infer<typeof opponentStatusMessageSchema>;
+
+/** server → author only: a choice that cannot be played, and why. */
+export const choiceRefusedMessageSchema = z.object({
+  reason: z.enum([...INPUT_PROBLEMS, "notChoosing", "alreadyChosen"]),
+});
+export type ChoiceRefusedMessage = z.infer<typeof choiceRefusedMessageSchema>;
 
 /** server → both: the ordered events of a resolved turn. */
 export const turnResolvedMessageSchema = z.object({
@@ -57,8 +119,16 @@ export const matchFinishedMessageSchema = z.object({
 export type MatchFinishedMessage = z.infer<typeof matchFinishedMessageSchema>;
 
 /** Message names as sent over the wire. */
-export const CLIENT_MESSAGES = { choose: chooseMessageSchema } as const;
+export const CLIENT_MESSAGES = {
+  prepare: prepareMessageSchema,
+  "incant.preview": incantMessageSchema,
+  "incant.commit": incantMessageSchema,
+  choose: chooseMessageSchema,
+} as const;
 export const SERVER_MESSAGES = {
+  "incant.result": incantResultMessageSchema,
+  "opponent.status": opponentStatusMessageSchema,
+  "choice.refused": choiceRefusedMessageSchema,
   "turn.resolved": turnResolvedMessageSchema,
   "match.finished": matchFinishedMessageSchema,
 } as const;

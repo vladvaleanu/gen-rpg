@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { enumerateSpells } from "@arena/balance-sim";
 import { EVENT_PHASES, EVENT_TYPES, type Phase } from "@arena/engine";
 import { castIncantation, MockInterpreter } from "@arena/interpreter";
+import { CLIENT_MESSAGES, SERVER_MESSAGES } from "@arena/protocol";
 import {
   allowedVisuals,
   BOTS,
@@ -455,5 +456,15 @@ describe("DESIGN.md › Evenimentele turei", () => {
       });
       expect(fromDoc, type).toEqual([...EVENT_PHASES[type]]);
     }
+  });
+});
+
+describe("DESIGN.md › Mesaje", () => {
+  it("lists exactly the protocol's messages, in each direction", () => {
+    const rows = tableIn(DOC, "Mesaje").rows;
+    const names = (direction: (text: string) => boolean) =>
+      rows.filter(([dir = ""]) => direction(dir)).map(([, name = ""]) => name.replaceAll("`", ""));
+    expect(names((dir) => dir.startsWith("client"))).toEqual(Object.keys(CLIENT_MESSAGES));
+    expect(names((dir) => dir.startsWith("server"))).toEqual(Object.keys(SERVER_MESSAGES));
   });
 });
