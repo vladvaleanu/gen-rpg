@@ -12,18 +12,120 @@ import {
   sizes,
   space,
 } from "../theme/tokens";
+import { type FlowState, nextStep, redirectFor, screenOfPhase } from "./flow";
+import { nameProblem } from "./player-name";
 import { extractRoomCode, filterRoomCode, ROOM_CODE_LETTERS, spokenRoomCode } from "./room-code";
-import { ROUTES, routeFrom } from "./routes";
+import { roomFailure } from "./room-errors";
+import { hashOf, inviteLink, ROUTES, routeFrom } from "./routes";
 import { serverUrl } from "./server-url";
 
 describe("routeFrom", () => {
   it("reads the screen from the hash and falls back to the entry", () => {
-    expect(routeFrom("#/lobby")).toBe("lobby");
-    expect(routeFrom("#grimoar")).toBe("grimoar");
-    expect(routeFrom("#/lupta/ABCDE")).toBe("lupta");
-    expect(routeFrom("")).toBe("intrare");
-    expect(routeFrom("#/altceva")).toBe("intrare");
+    expect(routeFrom("#/lobby")).toEqual({ route: "lobby" });
+    expect(routeFrom("#grimoar")).toEqual({ route: "grimoar" });
+    expect(routeFrom("")).toEqual({ route: "intrare" });
+    expect(routeFrom("#/altceva")).toEqual({ route: "intrare" });
     expect(ROUTES).toContain("ui-lab");
+  });
+
+  it("keeps the argument after the screen's name, such as an invitation's code", () => {
+    expect(routeFrom("#/lobby/KVRTM")).toEqual({ route: "lobby", param: "KVRTM" });
+    expect(routeFrom("#/lupta/ABCDE")).toEqual({ route: "lupta", param: "ABCDE" });
+    expect(routeFrom("#/lobby/")).toEqual({ route: "lobby" });
+    expect(routeFrom("#/lobby/a%20b")).toEqual({ route: "lobby", param: "a b" });
+    expect(routeFrom("#/lobby/%E0%A4%A")).toEqual({ route: "lobby", param: "%E0%A4%A" });
+    expect(routeFrom("#/altceva/KVRTM")).toEqual({ route: "intrare" });
+  });
+
+  it("writes the hash back, and the invitation link from the page's address", () => {
+    expect(hashOf("lobby")).toBe("#/lobby");
+    expect(hashOf("lobby", "KVRTM")).toBe("#/lobby/KVRTM");
+    expect(routeFrom(hashOf("lobby", "KVRTM"))).toEqual({ route: "lobby", param: "KVRTM" });
+    const location = { origin: "https://arena-de-cenusa.up.railway.app", pathname: "/" };
+    const link = inviteLink(location, "KVRTM");
+    expect(link).toBe("https://arena-de-cenusa.up.railway.app/#/lobby/KVRTM");
+    expect(extractRoomCode(link)).toBe("KVRTM");
+  });
+});
+
+describe("the flow between screens", () => {
+  const state = (overrides: Partial<FlowState>): FlowState => ({
+    at: { route: "intrare" },
+    hasPlayer: true,
+    hasClass: true,
+    phase: null,
+    finished: false,
+    ...overrides,
+  });
+
+  it("sends a stranger to the entry and keeps the invitation's code", () => {
+    expect(redirectFor(state({ at: { route: "intrare" }, hasPlayer: false }))).toBeNull();
+    expect(redirectFor(state({ at: { route: "clasa" }, hasPlayer: false }))).toEqual({
+      to: { route: "intrare" },
+    });
+    expect(
+      redirectFor(state({ at: { route: "lobby", param: "KVRTM" }, hasPlayer: false })),
+    ).toEqual({ to: { route: "intrare" }, invite: "KVRTM" });
+    expect(redirectFor(state({ at: { route: "lobby", param: "KVRTM" }, hasClass: false }))).toEqual(
+      { to: { route: "clasa" }, invite: "KVRTM" },
+    );
+    expect(redirectFor(state({ at: { route: "lobby", param: "KVRTM" } }))).toBeNull();
+  });
+
+  it("keeps the room's screens for a room, and the result for a finished match", () => {
+    for (const route of ["pregatire", "lupta", "rezultat"] as const) {
+      expect(redirectFor(state({ at: { route } }))).toEqual({ to: { route: "lobby" } });
+    }
+    expect(redirectFor(state({ at: { route: "lobby" }, phase: "preparing" }))).toEqual({
+      to: { route: "pregatire" },
+    });
+    expect(redirectFor(state({ at: { route: "pregatire" }, phase: "choosing" }))).toEqual({
+      to: { route: "lupta" },
+    });
+    expect(redirectFor(state({ at: { route: "lupta" }, phase: "resolving" }))).toBeNull();
+    expect(redirectFor(state({ at: { route: "lupta" }, phase: "finished" }))).toBeNull();
+    expect(
+      redirectFor(state({ at: { route: "lupta" }, phase: "finished", finished: true })),
+    ).toEqual({ to: { route: "rezultat" } });
+    expect(redirectFor(state({ at: { route: "rezultat" }, finished: true }))).toBeNull();
+    expect(redirectFor(state({ at: { route: "grimoar" }, phase: "waiting" }))).toEqual({
+      to: { route: "lobby" },
+    });
+    expect(redirectFor(state({ at: { route: "ui-lab" }, phase: "choosing" }))).toBeNull();
+    expect(redirectFor(state({ at: { route: "grimoar" }, hasPlayer: false }))).toBeNull();
+  });
+
+  it("names the screen of each phase and the step after the entry or the class", () => {
+    expect(
+      ["waiting", "preparing", "choosing", "resolving", "finished"].map(screenOfPhase),
+    ).toEqual(["lobby", "pregatire", "lupta", "lupta", "rezultat"]);
+    expect(nextStep(false, "KVRTM")).toEqual({ route: "clasa" });
+    expect(nextStep(true, null)).toEqual({ route: "lobby" });
+    expect(nextStep(true, "KVRTM")).toEqual({ route: "lobby", param: "KVRTM" });
+  });
+});
+
+describe("the player's name", () => {
+  it("takes 3–16 characters after trimming: letters, digits, space, - and _", () => {
+    expect(nameProblem("  Mara ")).toBeNull();
+    expect(nameProblem("Ștefan-Țepeș_2")).toBeNull();
+    expect(nameProblem("Ma")).toBe("tooShort");
+    expect(nameProblem("   ")).toBe("tooShort");
+    expect(nameProblem("a".repeat(17))).toBe("tooLong");
+    expect(nameProblem(`  ${"a".repeat(16)}  `)).toBeNull();
+    expect(nameProblem("Mara!")).toBe("characters");
+  });
+});
+
+describe("room failures", () => {
+  it("reads the matchmaker's answer into the lobby's hand-written cases", () => {
+    expect(roomFailure(new Error('room "KVRTM" not found'))).toBe("notFound");
+    expect(roomFailure(new Error('room "KVRTM" is locked'))).toBe("full");
+    expect(roomFailure(new Error("room_full"))).toBe("full");
+    expect(roomFailure(new Error('room "KVRTM" has been disposed.'))).toBe("closed");
+    expect(roomFailure(new Error("unknown_player"))).toBe("unknownPlayer");
+    expect(roomFailure(new TypeError("Failed to fetch"))).toBe("unreachable");
+    expect(roomFailure("offline")).toBe("unreachable");
   });
 });
 

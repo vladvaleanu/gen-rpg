@@ -1,0 +1,15 @@
+{
+  "name": "@arena/svelte-check",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Type-checks apps/client with svelte-check. It needs TypeScript 6 (or 7.1); keeping it here leaves the client on the monorepo's TypeScript 7, so its peers resolve like the server's (decision 0012).",
+  "type": "module",
+  "scripts": {
+    "typecheck": "svelte-check --workspace ../../apps/client --tsconfig ../../apps/client/tsconfig.json --threshold error"
+  },
+  "devDependencies": {
+    "svelte": "5.60.2",
+    "svelte-check": "4.7.9",
+    "typescript": "6.0.3"
+  }
+}

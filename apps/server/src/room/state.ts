@@ -28,6 +28,8 @@ export const FighterState = schema(
     deadline: t.number().default(0),
     connected: t.boolean().default(true),
     reconnectDeadline: t.number().default(0),
+    /** The Colyseus session playing this fighter: a client finds its own seat by it. */
+    sessionId: t.string().default(""),
   },
   "FighterState",
 );
@@ -45,7 +47,11 @@ export const ArenaState = schema(
 export type ArenaState = SchemaType<typeof ArenaState>;
 
 /** Copies the duel's public state into the schema; Colyseus sends only what changed. */
-export function syncState(state: ArenaState, view: PublicDuel): void {
+export function syncState(
+  state: ArenaState,
+  view: PublicDuel,
+  sessions: Readonly<Partial<Record<string, string>>> = {},
+): void {
   state.phase = view.phase;
   state.turn = view.turn;
   for (const [player, fighter] of Object.entries(view.fighters)) {
@@ -73,6 +79,7 @@ export function syncState(state: ArenaState, view: PublicDuel): void {
     target.deadline = fighter.deadline;
     target.connected = fighter.connected;
     target.reconnectDeadline = fighter.reconnectDeadline;
+    target.sessionId = sessions[player] ?? "";
   }
   for (const player of [...state.fighters.keys()]) {
     if (!(player in view.fighters)) state.fighters.delete(player);

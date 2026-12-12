@@ -70,6 +70,7 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
     override state = new ArenaState();
     duel!: Duel;
     private readonly accounts: Partial<Record<PlayerId, string>> = {};
+    private readonly sessions: Partial<Record<PlayerId, string>> = {};
 
     private readonly messageLimit = createRateLimiter(MESSAGES_PER_WINDOW, MESSAGE_WINDOW_MS);
 
@@ -97,7 +98,7 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
         output: {
           send: (player, type, payload) => this.clientOf(player)?.send(type, payload),
           broadcast: (type, payload) => this.broadcast(type, payload),
-          changed: () => syncState(this.state, this.duel.publicState()),
+          changed: () => syncState(this.state, this.duel.publicState(), this.sessions),
           finished: (record, result) => {
             store
               .saveMatch({
@@ -148,7 +149,10 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
       const player = this.duel.join({ name: auth.account.name, classId: auth.classId });
       if (!player) throw new Error("room_full");
       this.accounts[player] = auth.account.id;
+      this.sessions[player] = client.sessionId;
+      syncState(this.state, this.duel.publicState(), this.sessions);
       client.userData = { player, account: auth.account, classId: auth.classId };
+      client.send("seat", { player });
       if (this.duel.phase !== "waiting") void this.lock();
     }
 

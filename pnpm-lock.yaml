@@ -193,6 +193,9 @@ importers:
       '@arena/runes':
         specifier: workspace:*
         version: link:../../packages/runes
+      '@colyseus/sdk':
+        specifier: 0.18.10
+        version: 0.18.10(@colyseus/core@0.18.30)(typescript@7.0.2)(zod@4.6.7)
       '@fontsource/cinzel':
         specifier: 5.3.1
         version: 5.3.1
@@ -215,12 +218,6 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: 7.3.3
         version: 7.3.3(svelte@5.60.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
-      svelte-check:
-        specifier: 4.7.9
-        version: 4.7.9(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
       vite:
         specifier: 8.4.2
         version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
@@ -355,6 +352,18 @@ importers:
       '@arena/runes':
         specifier: workspace:*
         version: link:../../packages/runes
+
+  tools/svelte-check:
+    devDependencies:
+      svelte:
+        specifier: 5.60.2
+        version: 5.60.2
+      svelte-check:
+        specifier: 4.7.9
+        version: 4.7.9(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3)
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
 
 packages:
 

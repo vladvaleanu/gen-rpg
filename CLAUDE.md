@@ -34,6 +34,7 @@ pnpm sim          # analiza pe vrajă și duelurile simulate -> tools/balance-si
 pnpm sim -- --metric damagePerMana --above 1.25 --below 0.75 --out alt.md
 pnpm eval         # cele 50 de descrieri de test prin interpretor (implicit MockInterpreter)
 pnpm headless -- --url https://arena-de-cenusa.up.railway.app   # un meci întreg, doi clienți fără interfață
+pnpm --filter @arena/client e2e   # Playwright: /ui-lab (capturi, axe) și fluxul cu două browsere
 pnpm --filter @arena/server db:generate   # migrațiile SQL din apps/server/src/db/schema.ts
 ```
 
@@ -49,6 +50,7 @@ apps/server         Colyseus, interpretorul de vrăji, cache, moderare, SQLite
 apps/client         Vite + Svelte 5 + PixiJS
 tools/balance-sim   analiza pe vrajă și duelurile simulate
 tools/spell-eval    cele 50 de descrieri de test prin interpretor
+tools/svelte-check  verificarea tipurilor clientului (svelte-check cu TypeScript 6; decizia 0012)
 ```
 
 ## Reguli de arhitectură

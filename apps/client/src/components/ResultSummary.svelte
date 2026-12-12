@@ -38,6 +38,8 @@ interface Props {
   opponentName: string;
   /** The opponent left: no rematch; keeping still works. */
   opponentLeft?: boolean;
+  /** The server offers a rematch; without it the button shows, disabled. */
+  rematchAvailable?: boolean;
   onkeep?: (index: number) => void;
   onrematch?: () => void;
   onlobby?: () => void;
@@ -59,6 +61,7 @@ let {
   rematch = "none",
   opponentName,
   opponentLeft = false,
+  rematchAvailable = true,
   onkeep,
   onrematch,
   onlobby,
@@ -177,7 +180,7 @@ $effect(() => {
           large
           label={rematch === "offered" ? ro.result.acceptRematch : ro.result.rematch}
           pending={rematch === "asked"}
-          disabled={opponentLeft}
+          disabled={opponentLeft || !rematchAvailable}
           describedby={opponentLeft ? reasonId : undefined}
           onclick={onrematch}
         />

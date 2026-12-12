@@ -89,6 +89,7 @@ describe("message names", () => {
       "choose",
     ]);
     expect(Object.keys(SERVER_MESSAGES)).toEqual([
+      "seat",
       "incant.result",
       "opponent.status",
       "choice.refused",
