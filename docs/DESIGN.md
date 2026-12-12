@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 27 (12 dec 2026):** biblioteca VFX (etapa 7, PR 7.2): lista de forme ca ieșire a straturilor, feliile de zbor pe mișcare, hit-stop-ul, Rafala, Pulsul, Eschiva, scuturile, lumina, bugetul.
 - **Revizia 26 (12 dec 2026):** Grimoarul (etapa 6, PR 6.4): descifrarea fără păstrare, refuzul vrăjii deja păstrate; un jucător care revine vede pagina de bun venit cu meniul (decizia lui Vlad).
 - **Revizia 25 (12 dec 2026):** ecranele clientului (etapa 6, PR 6.3): intrare, clasă, lobby, pregătire, cadrul luptei, rezultat; meniul de pe pagina principală; mesajul `seat` și `sessionId` în starea publică; serverul publică sfârșitul pregătirii.
 - **Revizia 24 (12 dec 2026):** clientul (etapa 6, PR 6.1): Vite + Svelte 5, servit de server la `/`; galeria de design se mută la `/design`; fonturile servite de noi.
@@ -536,6 +537,15 @@ Fiecare vrajă are automat o animație spectaculoasă, compusă din trei stratur
 - **Reacția țintei:** tresare (recul 6–8 px), flash scurt în culoarea elementului, cifra de damage în Cinzel cu contur închis.
 - **Bucla de canalizare** (Incantația) folosește același sistem: cerc de rune, 4 locașuri, rotație lentă, puls pe armă.
 - **Implementare:** PixiJS, cu ritmul în timeline-uri GSAP și personajele din piese animate din cod, cu fiecare strat ca funcție pură `(params, seed, t) → desen`. Pagina de test `/vfx-lab` arată toate combinațiile, ca să fie judecate vizual una câte una.
+- **Biblioteca** (`apps/client/src/vfx/`, PR 7.2): fiecare strat întoarce o listă de forme simple (cercuri, poligoane, linii, pete de lumină), definită în `vfx/display-list.ts`; scena o desenează în PixiJS. Seed-ul vizual vine din seed-ul vrăjii. Alegerile care precizează regulile de mai sus:
+  - **Zborul** are, pe fiecare mișcare, o felie din cele 400–700 ms: dreaptă rapidă 400–520, arc 460–610, spirală 520–670, lentă cu accelerare 580–700, întârziată 550–700.
+  - **Hit-stop-ul** de 60 ms se adaugă înaintea celor 300 ms de impact: de la contact la finalul impactului trec 360 ms.
+  - **Rafala:** a doua lovitură pleacă la 140–200 ms după prima, la 0,65 din mărime, fără hit-stop, cu tremur de 2 px și flash mai slab.
+  - **Pulsul** se ridică deasupra celui care îl aruncă, așteaptă acolo până la tura următoare, apoi cade pe țintă.
+  - **Eschiva:** la aruncare, o destrămare scurtă arată că eschiva e pregătită; eschiva propriu-zisă se vede pe țintă, la evenimentul `dodged`, iar lovitura trece prin locul gol, fără impact.
+  - **Scuturile:** un scut care ține primește lovitura pe suprafața lui; Explozia sparge scutul de gheață chiar înainte de contact; Străpungerea lasă o dâră de ieșire în spatele țintei și o spărtură în scut.
+  - **Lumina:** pata de pe sol are tonul închis al elementului, petele de lumină tonul principal, iar umplerile aditive doar tonul de miez.
+  - **Bugetul:** 300 de forme pe cadru; peste el cad întâi piesele cele mai puțin importante. O singură vrajă ajunge la circa 75.
 
 ## Arhitectură și stack
 

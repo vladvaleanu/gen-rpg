@@ -54,6 +54,8 @@ trimit la ea), **înlocuită** (o revizie mai nouă a luat-o locul).
 
 ## Revizii existente
 
+- [`vfx/rev1-2026-12-12/`](vfx/rev1-2026-12-12/): planșele bibliotecii VFX (PR 7.2), focul și gerul (în lucru).
+  Indexul zonei: [`vfx/`](vfx/).
 - [`mockups/rev1-2026-12-11/`](mockups/rev1-2026-12-11/): mockup-urile originale (Luptă, Atelier, Piață),
   înainte de revizia 3 a documentului de design.
 - [`mockups/rev2-2026-12-11/`](mockups/rev2-2026-12-11/): cele 10 ecrane ale prototipului la revizia 3 a
