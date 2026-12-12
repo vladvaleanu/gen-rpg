@@ -237,9 +237,13 @@ export const borders = {
   focusOffset: 2,
 } as const;
 
-/** HUD panels over the scene let the arena show through slightly. */
+/**
+ * HUD panels over the scene let the arena show through slightly: the name plates and the log at
+ * 90%, the bottom dock at 94% (docs/design-system/components.md, "Panel").
+ */
 export const opacity = {
   overlayPanel: 0.9,
+  dockPanel: 0.94,
   disabled: 0.45,
 } as const;
 
