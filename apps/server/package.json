@@ -15,8 +15,15 @@
     "@arena/client": "workspace:*",
     "@arena/engine": "workspace:*",
     "@arena/interpreter": "workspace:*",
+    "@arena/protocol": "workspace:*",
     "@arena/runes": "workspace:*",
+    "@colyseus/core": "0.18.30",
+    "@colyseus/schema": "5.0.53",
+    "@colyseus/ws-transport": "0.18.5",
     "tsx": "^4.23.15",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "0.18.10"
   }
 }

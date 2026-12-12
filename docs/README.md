@@ -21,6 +21,7 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 | Mesajele de respingere | `packages/runes/src/messages.ts`, oglindite în `DESIGN.md` | `tools/doc-check` |
 | Decizii de arhitectură | [`decisions/`](decisions/) | — |
 | Animații și ținta Discord | [decizia 0006](decisions/0006-animatii-discord.md) | — |
+| Camera de joc: stările, timpii, mesajele, starea publică | [`DESIGN.md`](DESIGN.md), „Multiplayer”; [decizia 0010](decisions/0010-colyseus.md); `apps/server/src/room/` | teste cu clienți reali |
 | Terenul de joc: modul local fără grafică, la `/teren` | [`DESIGN.md`](DESIGN.md), „Modul local”; [`screens/11-mod-local.md`](screens/11-mod-local.md); [decizia 0009](decisions/0009-teren-de-joc.md); `apps/server/src/playground/` | teste pe server |
 | Interpretorul de vrăji: interfața, mock-ul, pipeline-ul | [`DESIGN.md`](DESIGN.md), „Pipeline” și „Lexiconul runelor”; [decizia 0008](decisions/0008-interpretor.md); `packages/interpreter` | `doc-check` (exemplele prin mock) |
 | Evenimentele turei, starea meciului, meciul reluabil | [`DESIGN.md`](DESIGN.md), „Evenimentele turei”; [decizia 0007](decisions/0007-meci-reluabil.md); `packages/engine/src/events.ts` | `doc-check` |

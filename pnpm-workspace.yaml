@@ -4,5 +4,7 @@ packages:
   - tools/*
 
 # esbuild (via tsx) works from its platform package; its postinstall is not needed.
+# msgpackr-extract only speeds up Colyseus messages; msgpackr falls back to plain JavaScript.
 allowBuilds:
   esbuild: false
+  msgpackr-extract: false
