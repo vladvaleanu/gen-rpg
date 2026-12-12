@@ -57,7 +57,7 @@ trimit la ea), **înlocuită** (o revizie mai nouă a luat-o locul).
 - [`vfx/rev1-2026-12-12/`](vfx/rev1-2026-12-12/): planșele bibliotecii VFX (PR 7.2), focul și gerul (aprobată).
   Indexul zonei: [`vfx/`](vfx/).
 - [`scene/rev1-2026-12-12/`](scene/rev1-2026-12-12/): scena PixiJS (PR 7.1): arena, personajele, lumina, ecranul de
-  luptă (în lucru). Indexul zonei: [`scene/`](scene/).
+  luptă (aprobată). Indexul zonei: [`scene/`](scene/).
 - [`mockups/rev1-2026-12-11/`](mockups/rev1-2026-12-11/): mockup-urile originale (Luptă, Atelier, Piață),
   înainte de revizia 3 a documentului de design.
 - [`mockups/rev2-2026-12-11/`](mockups/rev2-2026-12-11/): cele 10 ecrane ale prototipului la revizia 3 a

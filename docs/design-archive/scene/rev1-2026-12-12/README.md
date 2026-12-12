@@ -10,4 +10,4 @@
 - **Ce s-a schimbat după primele capturi:** în 01–08 luna stă în dreapta sus și intră sub plăcuța
   adversarului; a fost mutată sus, la mijloc (09–10).
 - **Față de revizia anterioară:** prima revizie.
-- **Stare:** în lucru, arătată lui Vlad pentru aprobare.
+- **Stare:** aprobată de Vlad (12 dec 2026).

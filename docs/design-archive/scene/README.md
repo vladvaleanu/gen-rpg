@@ -6,4 +6,4 @@ făcute din joc, cu Playwright. Regulile arhivei sunt în [`../README.md`](../RE
 
 | Revizie | Data | Versiunea | Stare | Ce s-a schimbat |
 | --- | --- | --- | --- | --- |
-| [rev1-2026-12-12](rev1-2026-12-12/) | 2026-12-12 | PR 7.1 | în lucru | Prima revizie: repaus, aruncare, lovitură (foc și ger), laboratorul, ecranul de luptă |
+| [rev1-2026-12-12](rev1-2026-12-12/) | 2026-12-12 | PR 7.1 | aprobată | Prima revizie: repaus, aruncare, lovitură (foc și ger), laboratorul, ecranul de luptă |
