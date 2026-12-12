@@ -10,16 +10,19 @@
 import { onMount } from "svelte";
 import type { ArenaScene } from "./arena-scene";
 import type { FighterSpec } from "./fighters";
+import type { Reserve } from "./layout";
 
 interface Props {
   /** The fighters on stage: class and side. */
   fighters: readonly FighterSpec[];
   /** Overrides the system's reduced motion; null follows it. */
   reducedMotion?: boolean | null;
+  /** The strips a HUD covers at the top and the bottom, in px: the fighters stay between them. */
+  reserve?: Reserve;
   onready?: (scene: ArenaScene) => void;
 }
 
-let { fighters, reducedMotion = null, onready }: Props = $props();
+let { fighters, reducedMotion = null, reserve = { top: 0, bottom: 0 }, onready }: Props = $props();
 
 let host: HTMLDivElement | undefined = $state();
 let scene: ArenaScene | null = $state.raw(null);
@@ -55,6 +58,10 @@ $effect(() => {
 
 $effect(() => {
   scene?.setReducedMotion(reducedMotion);
+});
+
+$effect(() => {
+  scene?.setReserve(reserve);
 });
 </script>
 

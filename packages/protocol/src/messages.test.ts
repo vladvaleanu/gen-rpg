@@ -1,4 +1,4 @@
-import { abilitySpells, FAVOR_REASONS } from "@arena/engine";
+import { abilitySpells, FAVOR_REASONS, SLOT_IDS } from "@arena/engine";
 import { describe, expect, it } from "vitest";
 import {
   CLIENT_MESSAGES,
@@ -6,6 +6,7 @@ import {
   chooseMessageSchema,
   incantMessageSchema,
   incantResultMessageSchema,
+  loadoutMessageSchema,
   matchFinishedMessageSchema,
   opponentStatusMessageSchema,
   prepareMessageSchema,
@@ -50,6 +51,33 @@ describe("turn.resolved", () => {
   });
 });
 
+describe("loadout", () => {
+  const slots = SLOT_IDS.map((slot, index) => ({
+    slot,
+    spell: index === 0 ? fireball : null,
+    cooldown: index === 0 ? 1 : 0,
+  }));
+
+  it("carries the 7 slots in key order, with their spells and cooldowns", () => {
+    const message = { turn: 2, slots };
+    expect(loadoutMessageSchema.parse(message)).toEqual(message);
+  });
+
+  it("refuses a short list, another order, a negative cooldown or turn 0", () => {
+    expect(loadoutMessageSchema.safeParse({ turn: 2, slots: slots.slice(1) }).success).toBe(false);
+    expect(loadoutMessageSchema.safeParse({ turn: 2, slots: [...slots].reverse() }).success).toBe(
+      false,
+    );
+    expect(
+      loadoutMessageSchema.safeParse({
+        turn: 2,
+        slots: slots.map((entry) => ({ ...entry, cooldown: -1 })),
+      }).success,
+    ).toBe(false);
+    expect(loadoutMessageSchema.safeParse({ turn: 0, slots }).success).toBe(false);
+  });
+});
+
 describe("match.finished", () => {
   it("carries the result, the favor by source and the recipient's improvisations", () => {
     const sources = Object.fromEntries(
@@ -90,6 +118,7 @@ describe("message names", () => {
     ]);
     expect(Object.keys(SERVER_MESSAGES)).toEqual([
       "seat",
+      "loadout",
       "incant.result",
       "opponent.status",
       "choice.refused",

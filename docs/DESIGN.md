@@ -648,6 +648,7 @@ O cameră Colyseus = un meci. Serverul rulează o mașină de stări simplă și
 | client → server | `incant.commit` | text (consumă improvizația turei) |
 | client → server | `choose` | slotul ales sau `pass`; trecerea automată, la expirarea timpului, o decide doar serverul |
 | server → client | `seat` | la intrare: luptătorul pe care îl joacă clientul (`p1` sau `p2`) |
+| server → client | `loadout` | cele 7 sloturi ale jucătorului, în ordinea tastelor: vraja din fiecare (nume, rune, aspect, fără cifre) și turele de reîncărcare rămase; la începutul meciului, după fiecare `turn.resolved` și la reconectare, doar pentru el (vrăjile din Grimoar ale adversarului rămân ascunse până le aruncă) |
 | server → client | `incant.result` | vraja (rune cu fragmentele lor, efecte tăiate, nume, straturi vizuale, cost) sau eșecul cu categoria lui (respinsă, risipită, refuzată: în afara alegerii, peste 3 descifrări, improvizația turei deja folosită, o incantație încă se canalizează), doar pentru autor |
 | server → ambii | `opponent.status` | jucătorul și starea lui: `idle` / `channeling` / `ready` |
 | server → client | `choice.refused` | de ce alegerea nu se poate juca (slot gol, reîncărcare, mană, în afara alegerii, deja ales), doar pentru autor |
@@ -656,7 +657,7 @@ O cameră Colyseus = un meci. Serverul rulează o mașină de stări simplă și
 
 ### Reguli
 
-- **Starea publică** (faza, tura și, pentru fiecare luptător, HP, mană, favoare, scut, stări, starea `idle` / `channeling` / `ready`, sfârșitul timpului de alegere) e sincronizată prin schema Colyseus. **Starea privată** (vraja aleasă, textul, improvizația) nu intră niciodată în schema publică.
+- **Starea publică** (faza, tura și, pentru fiecare luptător, HP, mană, favoare, scut, stări, starea `idle` / `channeling` / `ready`, sfârșitul timpului de alegere) e sincronizată prin schema Colyseus. **Starea privată** (vraja aleasă, textul, improvizația, sloturile și reîncărcările) nu intră niciodată în schema publică; sloturile și reîncărcările ajung doar la jucătorul lor, prin `loadout`.
 - **Timpul e al serverului.** Clientul afișează doar ce primește.
 - **Reconectare:** `allowReconnection(60 s)`. Cât lipsește, jucătorul apare deconectat în starea publică, cu termenul până la care își păstrează locul, iar turele lui trec cu Pas. După reconectare primește starea completă; serverul îi retrimite incantația confirmată în tura curentă, iar clientul reia animația de la tura curentă.
 - **Abandon:** cine nu revine în 60 s, iese din meci sau pierde două ture la rând fără legătură, pierde meciul, oricare ar fi HP-ul. Motivul de final e `forfeit`. Înainte de meci, cine pleacă doar își eliberează locul.

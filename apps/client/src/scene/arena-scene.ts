@@ -11,7 +11,7 @@ import {
 } from "pixi.js";
 import { ro } from "../copy/ro";
 import { fonts, typeScale } from "../theme/tokens";
-import { type Frame, type Point, STAGE } from "../vfx/display-list";
+import type { Frame, Point } from "../vfx/display-list";
 import { type Act, actEnd, damageNumberLook, type FighterLook, lookAt, TIMING } from "./animation";
 import { drawBackdrop } from "./backdrop";
 import { drawShapes, ShapeLayers } from "./draw-shapes";
@@ -20,9 +20,11 @@ import {
   damageNumberAt,
   drawingToStage,
   type FighterSpec,
+  fitStage,
   GROUND_LIGHT,
   GROUND_Y,
   opposite,
+  type Reserve,
   type Side,
 } from "./layout";
 import { elementTone, tone } from "./palette";
@@ -125,6 +127,8 @@ export class ArenaScene {
   private pageVisible = true;
   private onScreen = true;
   private scale = 1;
+  private offset: Point = { x: 0, y: 0 };
+  private reserve: Reserve = { top: 0, bottom: 0 };
   private destroyed = false;
 
   private frameCount = 0;
@@ -405,7 +409,14 @@ export class ArenaScene {
     if (!run && this.app.ticker.started) this.app.ticker.stop();
   }
 
-  /** Fits the whole stage in the host, centred. */
+  /** The strips of the host a HUD covers: the fighters are framed between them (layout.ts). */
+  setReserve(reserve: Reserve): void {
+    if (reserve.top === this.reserve.top && reserve.bottom === this.reserve.bottom) return;
+    this.reserve = reserve;
+    this.fit();
+  }
+
+  /** Fits the stage in the host: whole and centred, or the fighters between the HUD's strips. */
   private fit(): void {
     const width = this.host.clientWidth;
     const height = this.host.clientHeight;
@@ -413,7 +424,9 @@ export class ArenaScene {
     if (this.app.renderer.width !== width || this.app.renderer.height !== height) {
       this.app.renderer.resize(width, height);
     }
-    this.scale = Math.min(width / STAGE.width, height / STAGE.height);
+    const fitted = fitStage(width, height, this.reserve);
+    this.scale = fitted.scale;
+    this.offset = { x: fitted.x, y: fitted.y };
     this.world.scale.set(this.scale);
     this.place({ x: 0, y: 0 });
     // A resize while paused still shows the right picture.
@@ -421,11 +434,9 @@ export class ArenaScene {
   }
 
   private place(shake: Point): void {
-    const width = this.app.renderer.width;
-    const height = this.app.renderer.height;
     this.world.position.set(
-      (width - STAGE.width * this.scale) / 2 + shake.x * this.scale,
-      (height - STAGE.height * this.scale) / 2 + shake.y * this.scale,
+      this.offset.x + shake.x * this.scale,
+      this.offset.y + shake.y * this.scale,
     );
   }
 

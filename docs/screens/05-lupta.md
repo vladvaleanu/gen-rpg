@@ -141,11 +141,11 @@ De sus în jos:
 | HP, mană, stări, tura, timpul | schema publică Colyseus („Multiplayer” → „Reguli”: starea publică) |
 | HP maxim | `classHp(classId)` |
 | Mană maximă | `catalog.rules.maxMana` |
-| Puls în așteptare | schema publică (se vede pe cel care l-a aruncat) |
-| Sloturile 1–3 | `CLASSES[classId].baseAbilities`, cifre din `resolveStats(abilityRunes(...))` |
-| Sloturile 4–6 | vrăjile trimise cu `prepare`, cifre din `resolveStats` |
+| Puls în așteptare | schema publică, `pulse` și `pulseDamage` (se vede pe cel care l-a aruncat) |
+| Sloturile 1–3 | `CLASSES[classId].baseAbilities`, primite în `loadout`; cifre din `resolveStats(abilityRunes(...))` |
+| Sloturile 4–6 | vrăjile trimise cu `prepare`, primite înapoi în `loadout`; cifre din `resolveStats` |
 | Slotul 7 | ultimul `incant.result` reușit (doar pentru autor): rune cu fragmente, efecte tăiate, nume, straturi vizuale, cost |
-| Reîncărcările | starea privată a jucătorului (vezi propuneri) |
+| Reîncărcările | `loadout`, doar pentru jucătorul lor: la începutul meciului, după fiecare `turn.resolved`, la reconectare |
 | Starea adversarului | `opponent.status`: `idle` / `channeling` / `ready` |
 | Vraja adversarului | `turn.resolved`: numele și runele, niciodată textul |
 | Evenimentele turei, jurnalul | `turn.resolved`: lista ordonată de evenimente |
@@ -159,6 +159,9 @@ De sus în jos:
 
 - **1–7** selectează slotul (`SpellCard` îl arată). **Space** confirmă slotul selectat (`choose`). Tastele nu
   acționează cât timp focusul e în câmpul de incantație.
+- Pe un buton focalizat, Space păstrează sensul butonului (PR 8.1): pe un slot neselectat îl selectează
+  (`AbilitySlot`), pe „Pas” și pe „Aruncă” le apasă; pe slotul deja selectat și oriunde în afara butoanelor
+  confirmă tura.
 - **Confirmarea e finală** (`DESIGN.md` revizia 4, „Tura”): după Space sau „Aruncă”, alegerea nu se mai schimbă
   în tura asta; sloturile trec în „dezactivat”, butonul devine `ro.incantation.card.chosen`, iar câmpul de
   incantație devine doar de citit. Adversarul vede doar `ro.battle.opponent.ready` („a ales”), niciodată ce ai
@@ -191,6 +194,7 @@ De sus în jos:
 | `ro.battle.cast(mana)` | Aruncă · {mana} mană |
 | `ro.battle.chosen` | Ai ales. Aștepți adversarul. |
 | `ro.battle.autoPass` | Timpul s-a scurs. Ai trecut tura. |
+| `ro.battle.refused.*` | motivul unui `choice.refused`, în `FailureMessage`: Slotul e gol. Alege altă vrajă., Vraja nu e gata tura asta., Ai nevoie de mai multă mană., Nu poți alege acum. Aștepți tura următoare., Ai ales deja tura asta., Meciul s-a încheiat., Vraja asta nu intră în slotul de Improvizație., Vraja e deja în alt slot. Când clientul știe cifrele: `ro.battle.slots.onCooldown(n)`, `ro.failures.needMana(need, have)` |
 | `ro.battle.pulsePending` | lovește tura următoare |
 | `ro.battle.opponent.channeling` / `.ready` / `.reconnecting(time)` | canalizează / a ales / se reconectează · 0:48 |
 | `ro.battle.reveal(name, spell)` | {name} aruncă {spell} |
@@ -250,8 +254,8 @@ De sus în jos:
   ca să se vadă corect și după reconectare.
 - **Tribunele și salutul de final** nu apar în rev3: se hotărăsc după următoarea revizie a explorărilor vizuale.
 
-- **Reîncărcările** nu sunt în lista stării publice din `DESIGN.md`. Propunere: reîncărcările fiecărui jucător
-  stau în starea lui privată (sau în `turn.resolved`, ca evenimente de scădere), pentru sloturile proprii.
+- **Reîncărcările** (hotărât în PR 8.1): nu intră în starea publică. Serverul îi trimite fiecărui jucător doar
+  sloturile lui, cu vrăjile și reîncărcările, în mesajul privat `loadout` (`DESIGN.md`, „Multiplayer” → „Mesaje”).
 - **Pas fără tastă** (propunere), ca să nu fie apăsat din greșeală.
 - **Contorul de ture** față de limita de 12: propunere, `ro.battle.turnOfLimit` doar în tooltip, ca să nu
   încarce HUD-ul.

@@ -93,9 +93,10 @@ const below = $derived(placement === "bottom" || (placement === "auto" && !fitsA
   }
   .head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--space-2);
+    gap: 0 var(--space-2);
   }
   .title {
     font: var(--type-label);

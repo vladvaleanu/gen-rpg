@@ -5,6 +5,7 @@ import {
   matchEventSchema,
   matchResultSchema,
   matchSpellSchema,
+  SLOT_IDS,
   slotIdSchema,
 } from "@arena/engine";
 import { type FinalSpell, MAX_INCANTATION_LENGTH, rejectionCategorySchema } from "@arena/runes";
@@ -79,6 +80,31 @@ export type IncantResultMessage = z.infer<typeof incantResultMessageSchema>;
 export const seatMessageSchema = z.object({ player: z.enum(["p1", "p2"]) });
 export type SeatMessage = z.infer<typeof seatMessageSchema>;
 
+/** One of the player's slots: its spell (null when empty) and the turns before it can be cast again. */
+export const loadoutSlotSchema = z.object({
+  slot: slotIdSchema,
+  spell: matchSpellSchema.nullable(),
+  cooldown: z.number().int().nonnegative(),
+});
+export type LoadoutSlot = z.infer<typeof loadoutSlotSchema>;
+
+/**
+ * server → owner only: the player's 7 slots, in key order (1–7), with their spells and cooldowns,
+ * for the turn about to be chosen. Sent when the match starts, after each `turn.resolved` and on
+ * reconnection. Runes and names only: the HUD reads the numbers from the catalog. The opponent's
+ * Grimoire spells stay hidden until cast (they show in `turn.resolved`).
+ */
+export const loadoutMessageSchema = z.object({
+  turn: z.number().int().positive(),
+  slots: z
+    .array(loadoutSlotSchema)
+    .length(SLOT_IDS.length)
+    .refine((slots) => slots.every((entry, index) => entry.slot === SLOT_IDS[index]), {
+      message: "slots must follow the key order",
+    }),
+});
+export type LoadoutMessage = z.infer<typeof loadoutMessageSchema>;
+
 /** What the opponent sees of a player during the choice. */
 export const OPPONENT_STATUSES = ["idle", "channeling", "ready"] as const;
 export type OpponentStatus = (typeof OPPONENT_STATUSES)[number];
@@ -139,6 +165,7 @@ export const CLIENT_MESSAGES = {
 } as const;
 export const SERVER_MESSAGES = {
   seat: seatMessageSchema,
+  loadout: loadoutMessageSchema,
   "incant.result": incantResultMessageSchema,
   "opponent.status": opponentStatusMessageSchema,
   "choice.refused": choiceRefusedMessageSchema,

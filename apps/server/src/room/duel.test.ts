@@ -1,6 +1,6 @@
-import { abilitySpells, type MatchSpell } from "@arena/engine";
+import { abilitySpells, type MatchSpell, SLOT_IDS } from "@arena/engine";
 import { MockInterpreter, type SpellInterpreter } from "@arena/interpreter";
-import { defaultVisuals } from "@arena/runes";
+import { defaultVisuals, resolveStats } from "@arena/runes";
 import { describe, expect, it } from "vitest";
 import {
   type Clock,
@@ -290,6 +290,84 @@ describe("incantations", () => {
       status: "refused",
       reason: "notChoosing",
     });
+  });
+});
+
+describe("the player's slots (loadout)", () => {
+  const loadouts = (sent: Sent[]) => sent.filter((m) => m.type === "loadout");
+  const payloadOf = (message: Sent | undefined) => message?.payload as ServerMessages["loadout"];
+
+  it("sends each player only their own slots when the match starts", () => {
+    const { duel, sent } = seated();
+    duel.prepare("p1", [lavaLance]);
+    expect(loadouts(sent)).toEqual([]);
+    duel.prepare("p2", []);
+    const [mine, theirs, ...rest] = loadouts(sent);
+    expect(rest).toEqual([]);
+    expect(mine?.to).toBe("p1");
+    expect(theirs?.to).toBe("p2");
+    const p1 = payloadOf(mine);
+    expect(p1.turn).toBe(1);
+    expect(p1.slots.map((entry) => entry.slot)).toEqual(SLOT_IDS);
+    expect(p1.slots.map((entry) => entry.spell?.id ?? null)).toEqual([
+      ...abilitySpells("ashMage").map((spell) => spell.id),
+      "g-lava",
+      null,
+      null,
+      null,
+    ]);
+    expect(p1.slots.every((entry) => entry.cooldown === 0)).toBe(true);
+    // The opponent's Grimoire stays hidden: only its owner receives it.
+    expect(payloadOf(theirs).slots.find((entry) => entry.slot === "grimoire1")?.spell).toBeNull();
+    expect(JSON.stringify(theirs?.payload)).not.toContain("g-lava");
+  });
+
+  it("sends the new cooldowns after each resolved turn, the improvisation in its slot", async () => {
+    const { duel, sent } = choosing();
+    await duel.incant("p2", "commit", "Ploaie de cioburi de gheață");
+    const before = sent.length;
+    duel.choose("p1", { kind: "cast", slot: "ability1" });
+    duel.choose("p2", { kind: "cast", slot: "improvisation" });
+    const after = sent.slice(before).map((m) => `${m.type}:${m.to}`);
+    expect(after.indexOf("loadout:p1")).toBeGreaterThan(after.indexOf("turn.resolved:all"));
+    const [mine, theirs] = loadouts(sent.slice(before)).map(payloadOf);
+    expect(mine?.turn).toBe(2);
+    const cooldown = resolveStats(abilitySpells("ashMage")[0]).cooldownTurns;
+    expect(mine?.slots.find((entry) => entry.slot === "ability1")?.cooldown).toBe(cooldown);
+    expect(mine?.slots.find((entry) => entry.slot === "ability2")?.cooldown).toBe(0);
+    const improvisation = theirs?.slots.find((entry) => entry.slot === "improvisation");
+    expect(improvisation?.spell?.effects).toContain("volley");
+    expect(improvisation?.cooldown).toBeGreaterThan(0);
+  });
+
+  it("sends the slots again to a player back from a dropped connection", () => {
+    const { duel, sent } = choosing();
+    duel.disconnected("p1");
+    const before = sent.length;
+    duel.reconnected("p1");
+    expect(loadouts(sent.slice(before))).toMatchObject([{ to: "p1", payload: { turn: 1 } }]);
+
+    const preparing = seated();
+    preparing.duel.disconnected("p1");
+    preparing.duel.reconnected("p1");
+    expect(loadouts(preparing.sent)).toEqual([]);
+  });
+
+  it("shows a pending Puls and its damage on its caster", () => {
+    const { duel, clock } = choosing();
+    const pulse = abilitySpells("ashMage")[2];
+    expect(pulse.form).toBe("pulse");
+    duel.choose("p1", { kind: "cast", slot: "ability3" });
+    duel.choose("p2", { kind: "pass" });
+    expect(duel.publicState().fighters.p1).toMatchObject({
+      pulse: true,
+      pulseDamage: resolveStats(pulse).directDamage,
+    });
+    expect(duel.publicState().fighters.p2).toMatchObject({ pulse: false, pulseDamage: 0 });
+    clock.advance(ROOM_TIMES.presentationMs);
+    duel.choose("p1", { kind: "pass" });
+    duel.choose("p2", { kind: "pass" });
+    expect(duel.publicState().fighters.p1).toMatchObject({ pulse: false, pulseDamage: 0 });
   });
 });
 

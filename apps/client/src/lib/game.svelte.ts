@@ -1,5 +1,6 @@
 import type { ClassId, EffectId, ElementId, FormId } from "@arena/runes";
 import { Client, type Room } from "@colyseus/sdk";
+import type { SlotId } from "./battle";
 import { SERVER_URL } from "./server";
 
 /**
@@ -24,6 +25,8 @@ export interface FighterView {
   readonly pool: number;
   readonly slowed: boolean;
   readonly pulse: boolean;
+  /** The pending Puls's direct damage, 0 without one. */
+  readonly pulseDamage: number;
   readonly status: string;
   readonly prepared: boolean;
   readonly deadline: number;
@@ -51,6 +54,28 @@ export interface MatchSpellView {
   readonly element: ElementId;
   readonly effects: readonly EffectId[];
 }
+
+/** `loadout` (@arena/protocol): your own slots, their spells and the turns before each is ready. */
+export interface Loadout {
+  /** The turn about to be chosen. */
+  readonly turn: number;
+  readonly slots: readonly {
+    readonly slot: SlotId;
+    readonly spell: MatchSpellView | null;
+    readonly cooldown: number;
+  }[];
+}
+
+/** `choice.refused` (@arena/protocol): why the server did not take your choice. */
+export type ChoiceRefusal =
+  | "matchFinished"
+  | "emptySlot"
+  | "onCooldown"
+  | "notEnoughMana"
+  | "improvisationNotAllowed"
+  | "duplicateSpellId"
+  | "notChoosing"
+  | "alreadyChosen";
 
 /** `match.finished` (@arena/protocol): each player receives only their own improvisations. */
 export interface MatchFinished {
@@ -92,6 +117,8 @@ class Game {
   seat = $state<Seat | null>(null);
   /** The end of the match, kept after the room closes so the result stays on screen. */
   finished = $state<MatchFinished | null>(null);
+  /** Your slots and cooldowns, from the server's `loadout`; sent before the battle screen opens. */
+  loadout = $state<Loadout | null>(null);
   /** The room closed without you leaving it (the server went away, the connection dropped). */
   lost = $state(false);
   private connection: Room | null = null;
@@ -147,6 +174,7 @@ class Game {
     this.lastRoom = null;
     this.seat = null;
     this.finished = null;
+    this.loadout = null;
     this.lost = false;
     await connection?.leave();
   }
@@ -154,6 +182,7 @@ class Game {
   private attach(room: Room): string {
     this.connection = room;
     this.finished = null;
+    this.loadout = null;
     this.lost = false;
     const code = room.roomId;
     sessionStorage.setItem(RECONNECT_KEY, room.reconnectionToken);
@@ -172,6 +201,7 @@ class Game {
         }
         this.finished = payload as MatchFinished;
       }
+      if (type === "loadout") this.loadout = payload as Loadout;
       for (const handler of this.handlers.get(String(type)) ?? []) handler(payload);
     });
     room.onStateChange((state: ArenaStateShape) => {
