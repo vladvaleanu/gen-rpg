@@ -22,8 +22,8 @@ Deciziile noi de design se trec în document; cele de arhitectură, în `docs/de
 
 ```
 pnpm install      # dependențe
-pnpm dev          # pornește ce are script de dev (acum: serverul, pe portul 2567;
-                  #   terenul de joc la http://localhost:2567/teren)
+pnpm dev          # serverul pe 2567 (terenul de joc la /teren) și clientul pe Vite, la
+                  #   http://localhost:5173; pnpm --filter @arena/client build îl pune și la :2567/
 pnpm test         # Vitest, toate pachetele, inclusiv verificarea docs/DESIGN.md
 pnpm test:coverage  # la fel, cu pragurile de acoperire pentru runes și engine (în CI)
 pnpm test -u        # actualizează testele golden după o schimbare voită de reguli sau de catalog
@@ -80,7 +80,8 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
   verificarea că `tools/balance-sim/report.md` e la zi (după o schimbare în catalog, rulează
   `pnpm sim` și fă commit la raport).
 - Producție: Railway, proiectul `gen-rpg`, serviciul `server`, deploy automat din `main`, la
-  https://arena-de-cenusa.up.railway.app (până la etapa 6, acolo e galeria de design din arhivă).
+  https://arena-de-cenusa.up.railway.app: clientul la `/`, galeria de design la `/design`, terenul de joc
+  la `/teren`. Railway construiește clientul (`buildCommand`), iar serverul îl servește (decizia 0012).
   Configurația e cod, în `.railway/railway.ts` (Railpack, Node din `.nvmrc`, health check pe
   `/health`, „Wait for CI”); se aplică cu `railway config plan`, apoi `railway config apply`.
   Schimbările doar în documente nu declanșează deploy. Vezi deciziile 0003 și 0004.

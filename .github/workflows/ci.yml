@@ -33,6 +33,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Build the client
+        run: pnpm --filter @arena/client build
+
       - name: Typecheck
         run: pnpm typecheck
 

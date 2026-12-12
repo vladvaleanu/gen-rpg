@@ -22,6 +22,7 @@ un ecran de la idee la cod. Fiecare informație stă într-un singur loc; celela
 | Decizii de arhitectură | [`decisions/`](decisions/) | — |
 | Animații și ținta Discord | [decizia 0006](decisions/0006-animatii-discord.md) | — |
 | Datele: jucători, Grimoar, cache, jurnale de meci, telemetrie; API-ul `/api` | [`DESIGN.md`](DESIGN.md), „Arhitectură și stack”; [decizia 0011](decisions/0011-persistenta.md); `apps/server/src/db/` | teste pe server |
+| Clientul: Vite + Svelte 5, tema din tokenuri, fonturile, rutarea | [decizia 0012](decisions/0012-client.md); `apps/client/` | `svelte-check`, teste |
 | Camera de joc: stările, timpii, mesajele, starea publică | [`DESIGN.md`](DESIGN.md), „Multiplayer”; [decizia 0010](decisions/0010-colyseus.md); `apps/server/src/room/` | teste cu clienți reali |
 | Terenul de joc: modul local fără grafică, la `/teren` | [`DESIGN.md`](DESIGN.md), „Modul local”; [`screens/11-mod-local.md`](screens/11-mod-local.md); [decizia 0009](decisions/0009-teren-de-joc.md); `apps/server/src/playground/` | teste pe server |
 | Interpretorul de vrăji: interfața, mock-ul, pipeline-ul | [`DESIGN.md`](DESIGN.md), „Pipeline” și „Lexiconul runelor”; [decizia 0008](decisions/0008-interpretor.md); `packages/interpreter` | `doc-check` (exemplele prin mock) |

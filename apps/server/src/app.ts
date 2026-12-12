@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { MockInterpreter } from "@arena/interpreter";
 import type { ApiResponse } from "./api";
 import { contentType, resolveArchiveFile, scanArchive } from "./archive";
+import { clientCacheControl, resolveClientFile } from "./client-files";
 import { renderGallery } from "./gallery";
 import { type Env, handleRequest, healthReport } from "./http";
 import { createPlayground, type Playground } from "./playground/match";
@@ -33,12 +34,17 @@ export async function createApp(options: {
   playground?: Playground;
   /** The players' API under `/api` (needs the database). */
   api?: ApiHandler;
+  /** The built client (apps/client/dist); without it, `/` shows the design gallery. */
+  clientRoot?: string;
 }): Promise<
   (method: string, url: string, body?: string, authorization?: string) => Promise<AppResponse>
 > {
   const zones = await scanArchive(options.archiveRoot);
   const gallery = renderGallery(zones, { commit: healthReport(options.env).commit });
   const script = await readFile(new URL("./playground/client.js", import.meta.url), "utf8");
+  const clientIndex = options.clientRoot
+    ? await readFile(`${options.clientRoot}/index.html`, "utf8").catch(() => null)
+    : null;
   const playground = createPlaygroundRoutes(
     options.playground ?? createPlayground({ interpreter: new MockInterpreter() }),
     script,
@@ -53,6 +59,15 @@ export async function createApp(options: {
 
     const fromPlayground = await playground(method, path, requestBody);
     if (fromPlayground) return fromPlayground;
+
+    if (path === "/" && clientIndex) {
+      if (!readOnly) return json(405, { error: "method_not_allowed" });
+      return {
+        status: 200,
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
+        body: clientIndex,
+      };
+    }
 
     if (path === "/" || path === "/design" || path === "/design/") {
       if (!readOnly) return json(405, { error: "method_not_allowed" });
@@ -80,6 +95,22 @@ export async function createApp(options: {
         };
       } catch {
         return json(404, { error: "not_found" });
+      }
+    }
+
+    if (options.clientRoot && clientIndex && readOnly && path !== "/health") {
+      const file = resolveClientFile(options.clientRoot, path);
+      const body = file ? await readFile(file).catch(() => null) : null;
+      if (file && body) {
+        return {
+          status: 200,
+          headers: {
+            "content-type": contentType(file),
+            "cache-control": clientCacheControl(path),
+            "x-content-type-options": "nosniff",
+          },
+          body,
+        };
       }
     }
 
