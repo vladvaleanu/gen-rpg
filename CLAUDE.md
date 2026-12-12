@@ -33,6 +33,7 @@ pnpm typecheck    # tsc în fiecare pachet
 pnpm sim          # analiza pe vrajă și duelurile simulate -> tools/balance-sim/report.md
 pnpm sim -- --metric damagePerMana --above 1.25 --below 0.75 --out alt.md
 pnpm eval         # cele 50 de descrieri de test prin interpretor (implicit MockInterpreter)
+pnpm --filter @arena/server db:generate   # migrațiile SQL din apps/server/src/db/schema.ts
 ```
 
 ## Structură
@@ -61,7 +62,9 @@ tools/spell-eval    cele 50 de descrieri de test prin interpretor
 - Clientul nu calculează niciodată rezultatul unei ture. Primește evenimente și le animă.
 - Cheia API a modelului de limbaj există doar pe server, în variabilele de mediu (`.env` local,
   fără commit; variabilele Railway în producție). Niciodată în client.
-- Serverul rulează într-o singură instanță: camerele stau în memorie, SQLite pe un volum.
+- Serverul rulează într-o singură instanță: camerele stau în memorie, SQLite pe volumul `arena-data`
+  (`/data` pe Railway, `./data` local; decizia 0011). O schimbare de schemă = migrație generată cu
+  `db:generate`, în același PR.
 - Interpretorul de vrăji e o interfață (`MockInterpreter`, `AnthropicInterpreter`).
 - Cache-ul și Grimoarul păstrează alegeri (rune, priorități, fragmente, nume, seed), nu cifre.
 - Determinism: aceeași intrare dă același rezultat. Fără `Math.random` sau `Date.now` în

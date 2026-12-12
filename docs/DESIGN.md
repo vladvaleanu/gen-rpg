@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 21 (12 dec 2026):** persistența (etapa 5, PR 5.2): SQLite prin `node:sqlite` și Drizzle, jucători anonimi cu token, vrăjile de start, API-ul pentru Grimoar, cache-ul de interpretări, jurnalele meciurilor, telemetria, volumul Railway.
 - **Revizia 20 (12 dec 2026):** camera Colyseus (etapa 5, PR 5.1): mașina de stări, timpii camerei, mesajul `choice.refused`, starea publică; Colyseus pe același port cu restul serverului.
 - **Revizia 19 (12 dec 2026):** setul de 50 de descrieri de test (etapa 4, PR 4.2, `pnpm eval`); cuvinte noi în lexicon (lexicon v3).
 - **Revizia 18 (12 dec 2026):** terenul de joc (etapa 3, PR 3.8): modul local la `/teren`, pe server, cu `MockInterpreter` și Golemul ca adversar de test.
@@ -412,7 +413,7 @@ Fiecare ecran are o specificație în `docs/screens/` (componente, stări, date,
 1. **Intrare.** Doar un nume (3–16 caractere). Serverul creează un jucător anonim, iar clientul păstrează un token în `localStorage`.
 2. **Alegerea clasei.** Două carduri mari cu portretul, HP-ul, elementul și o frază. Alegerea se poate schimba înainte de fiecare meci.
 3. **Lobby.** „Creează cameră” dă un link și un cod de 5 litere; „Intră în cameră” primește codul. Ecran de așteptare cu portretul tău și un loc gol pentru adversar.
-4. **Pregătire (30 s).** Alegi 3 vrăji din Grimoar. Prima dată, Grimoarul are 3 vrăji de start pe clasă. Ambii confirmă, apoi începe meciul.
+4. **Pregătire (30 s).** Alegi 3 vrăji din Grimoar. Prima dată, Grimoarul are 3 vrăji de start pe clasă: Magul are Sferă de lavă (Proiectil + Foc + Explozie), Lance de jar (Proiectil + Foc + Arsură) și Val de jar (Val + Foc + Bazin); Cavalerul are Spin de gheață (Proiectil + Ger + Rafală), Val de brumă (Val + Ger + Încetinire) și Colț de brumă (Proiectil + Ger + Străpungere). Ambii confirmă, apoi începe meciul.
 5. **Luptă.** Ecranul din mockup (referința de stil), cu ajustările de mai jos.
 6. **Rezultat.** Victorie, înfrângere sau egal; damage total, vraja cea mai puternică; improvizațiile meciului cu opțiunea „Păstrează în Grimoar” (una); butoane Revanșă și Înapoi în lobby.
 
@@ -563,7 +564,7 @@ arena/
 | Personaje animate | piese vectoriale în containere PixiJS, animate din cod cu GSAP | animația cut-out fără editor plătit, păstrată în repo; Spine sau Rive doar dacă vine un animator |
 | Particule și filtre | `ParticleContainer` din PixiJS v8 și `pixi-filters` | lumina din C în momentele de magie, în bugetul de 300 de particule |
 | Sunet | bibliotecă de sunet web, aleasă la etapa 9 | `@pixi/sound` sau Howler, după formatul sunetelor |
-| Date | SQLite + Drizzle ORM | zero administrare acum; pe Railway stă pe un volum persistent; trece pe Postgres fără rescriere |
+| Date | SQLite (`node:sqlite`, fără modul nativ) + Drizzle ORM (driverul proxy) | zero administrare acum; pe Railway stă pe volumul `arena-data`, la `/data`; trece pe Postgres fără rescriere |
 | Model de limbaj | API Anthropic, model rapid, configurabil din variabilele de mediu | ieșire structurată fiabilă; în spatele interfeței `SpellInterpreter`, deci înlocuibil |
 | Model de imagini | de ales după un test (vezi „Întrebări deschise”) | doar pentru obiectele noi din recuzită; în spatele interfeței `PropGenerator`, deci înlocuibil |
 | Validare | zod | aceeași schemă pentru model, server și client |
@@ -580,6 +581,22 @@ arena/
 - **Aducerea obiectelor noi e o interfață:** `PropGenerator`, cu o implementare de test (o imagine fixă) și una pentru modelul de imagini ales. Cheia stă doar pe server. Imaginile se păstrează pe volumul Railway, lângă SQLite.
 - **Interpretorul de vrăji e o interfață** (`SpellInterpreter`, în `packages/interpreter`): `MockInterpreter` (reguli pe cuvintele lexiconului, pentru teste, dezvoltare fără cheie API și terenul de joc) și `AnthropicInterpreter` (pe server, cu cheia API). Interpretorul doar alege; `buildSpell` validează, repară, bugetează și numește. Serverul face hash-ul, limita de 10 s, moderarea și cache-ul. Vezi `docs/decisions/0008-interpretor.md`.
 - **Cheia API există doar pe server,** în variabilele de mediu (`.env` local, fără commit; variabilele Railway în producție), niciodată în client.
+- **Datele** (`apps/server/src/db/`, decizia 0011):
+  - jucătorii anonimi au doar hash-ul tokenului, nu tokenul;
+  - Grimoarul păstrează alegerile (rune, nume, seed, cuvintele jucătorului);
+  - cache-ul păstrează răspunsul brut al interpretorului, pe hash-ul incantației;
+  - jurnalele meciurilor sunt pornirea și intrările fiecărei ture, reluabile;
+  - telemetria ține timpul incantațiilor și finalul meciurilor.
+
+  Migrațiile SQL se generează cu `drizzle-kit` din schemă.
+- **API-ul jucătorilor**, sub `/api`, cu `Authorization: Bearer <token>`:
+  - `POST /api/jucatori` creează jucătorul și întoarce tokenul;
+  - `GET /api/jucatori/eu` întoarce jucătorul tokenului;
+  - `GET /api/grimoar?clasa=…` listează Grimoarul clasei;
+  - `POST /api/grimoar` descifrează o incantație și o păstrează;
+  - `DELETE /api/grimoar/:id` șterge o vrajă, dacă rămân cel puțin 3.
+
+  Camera primește tokenul la intrare, iar `prepare` trimite id-urile vrăjilor din Grimoar.
 - **O singură instanță de server.** Camerele Colyseus stau în memorie, iar SQLite e un fișier pe volum: serviciul de pe Railway rulează cu o singură replică.
 - **Fiecare decizie de arhitectură nouă** se scrie în `docs/decisions/` (un fișier scurt pe decizie).
 

@@ -100,7 +100,7 @@ describe("message names", () => {
 
 describe("room and incantation messages", () => {
   it("validate what the client sends", () => {
-    expect(prepareMessageSchema.safeParse({ grimoire: [fireball] }).success).toBe(true);
+    expect(prepareMessageSchema.safeParse({ spellIds: ["a", "b"] }).success).toBe(true);
     expect(
       prepareMessageSchema.safeParse({ grimoire: [fireball, fireball, fireball, fireball] })
         .success,

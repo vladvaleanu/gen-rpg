@@ -9,7 +9,8 @@
   "scripts": {
     "start": "tsx src/main.ts",
     "dev": "tsx watch src/main.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@arena/client": "workspace:*",
@@ -20,10 +21,12 @@
     "@colyseus/core": "0.18.30",
     "@colyseus/schema": "5.0.53",
     "@colyseus/ws-transport": "0.18.5",
+    "drizzle-orm": "0.45.4",
     "tsx": "^4.23.15",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@colyseus/sdk": "0.18.10"
+    "@colyseus/sdk": "0.18.10",
+    "drizzle-kit": "0.31.11"
   }
 }

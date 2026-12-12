@@ -1,44 +1,75 @@
-import { type PlayerId, playerIdSchema } from "@arena/engine";
+import { type MatchSpell, type PlayerId, playerIdSchema } from "@arena/engine";
 import type { SpellInterpreter } from "@arena/interpreter";
 import { chooseMessageSchema, incantMessageSchema, prepareMessageSchema } from "@arena/protocol";
-import { classIdSchema } from "@arena/runes";
+import { type ClassId, classIdSchema } from "@arena/runes";
 import { type Client, Room } from "@colyseus/core";
 import { z } from "zod";
+import type { Player, Store } from "../db/store";
 import { Duel, ROOM_TIMES, type RoomTimes } from "./duel";
 import { ArenaState, syncState } from "./state";
 
 /**
- * The Colyseus room of one duel: it seats the two players, checks every message with zod and
- * hands it to the duel, and copies the duel's public state into the schema. The rules live in the
- * engine; the state machine and the clocks live in `Duel`.
+ * The Colyseus room of one duel: it checks the player's token, seats the two players, checks every
+ * message with zod and hands it to the duel, copies the duel's public state into the schema, and
+ * keeps the finished match. The rules live in the engine; the state machine and the clocks in
+ * `Duel`.
  */
 
 export const ARENA_ROOM = "arena";
 
-/** Join options: the name and class a player enters with. Accounts come with PR 5.2. */
+/** Join options: the player's token (from the entry screen) and the class for this match. */
 export const joinOptionsSchema = z.object({
-  name: z.string().trim().min(3).max(16),
+  token: z.string().min(16).max(128),
   classId: classIdSchema,
 });
 
 export interface ArenaRoomSettings {
   readonly interpreter: SpellInterpreter;
+  readonly store: Store;
   readonly times?: RoomTimes;
 }
 
-type ArenaClient = Client<{ userData: { player: PlayerId } }>;
+interface Seated {
+  readonly player: PlayerId;
+  readonly account: Player;
+  readonly classId: ClassId;
+}
+
+interface Auth {
+  readonly account: Player;
+  readonly classId: ClassId;
+}
+
+type ArenaClient = Client<{ userData: Seated; auth: Auth }>;
+
+function asMatchSpell(spell: MatchSpell): MatchSpell {
+  const { id, name, form, element, effects, visual, seed } = spell;
+  return { id, name, form, element, effects, visual, seed };
+}
 
 export function createArenaRoom(settings: ArenaRoomSettings) {
+  const { store } = settings;
+  const track = (kind: string, data: Record<string, unknown>) => {
+    store.track(kind, data).catch((error: unknown) => console.error("telemetry", error));
+  };
+
   return class ArenaRoom extends Room<{ state: ArenaState; client: ArenaClient }> {
     override maxClients = 2;
     override state = new ArenaState();
     duel!: Duel;
+    private readonly accounts: Partial<Record<PlayerId, string>> = {};
 
     override onCreate(): void {
       this.duel = new Duel({
         seed: this.roomId,
         interpreter: settings.interpreter,
         times: settings.times ?? ROOM_TIMES,
+        cache: {
+          get: (key) => store.cachedChoice(key),
+          put: (key, classId, interpreter, choice) =>
+            store.cacheChoice(key, classId, interpreter, choice),
+        },
+        track,
         clock: {
           setTimeout: (callback, ms) => this.clock.setTimeout(callback, ms),
           now: () => Date.now(),
@@ -47,13 +78,25 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
           send: (player, type, payload) => this.clientOf(player)?.send(type, payload),
           broadcast: (type, payload) => this.broadcast(type, payload),
           changed: () => syncState(this.state, this.duel.publicState()),
+          finished: (record, result) => {
+            store
+              .saveMatch({
+                id: this.roomId,
+                players: { p1: this.accounts.p1 ?? null, p2: this.accounts.p2 ?? null },
+                record,
+                result,
+              })
+              .catch((error: unknown) => console.error("save match", error));
+            track("match", { turns: result.turn, reason: result.reason, winner: result.winner });
+          },
         },
       });
 
       this.onMessage("prepare", (client, message) => {
         const parsed = prepareMessageSchema.safeParse(message);
-        const player = this.playerOf(client);
-        if (parsed.success && player) this.duel.prepare(player, parsed.data.grimoire);
+        const seated = client.userData;
+        if (!parsed.success || !seated) return;
+        void this.prepare(seated, parsed.data.spellIds);
       });
       for (const kind of ["preview", "commit"] as const) {
         this.onMessage(`incant.${kind}`, (client, message) => {
@@ -69,12 +112,20 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
       });
     }
 
-    override onJoin(client: ArenaClient, options: unknown): void {
+    /** Only a known player enters: the token comes from the entry screen. */
+    override async onAuth(_client: ArenaClient, options: unknown): Promise<Auth> {
       const parsed = joinOptionsSchema.safeParse(options);
       if (!parsed.success) throw new Error("invalid_join_options");
-      const player = this.duel.join(parsed.data);
+      const account = await store.playerByToken(parsed.data.token);
+      if (!account) throw new Error("unknown_player");
+      return { account, classId: parsed.data.classId };
+    }
+
+    override onJoin(client: ArenaClient, _options: unknown, auth: Auth): void {
+      const player = this.duel.join({ name: auth.account.name, classId: auth.classId });
       if (!player) throw new Error("room_full");
-      client.userData = { player };
+      this.accounts[player] = auth.account.id;
+      client.userData = { player, account: auth.account, classId: auth.classId };
       if (this.duel.phase !== "waiting") void this.lock();
     }
 
@@ -90,6 +141,15 @@ export function createArenaRoom(settings: ArenaRoomSettings) {
     /** A thrown error in a message or a timer must not take the server down. */
     override onUncaughtException(error: Error, method: string): void {
       console.error(`arena room ${this.roomId}: ${method}`, error);
+    }
+
+    /** The chosen spells, from the player's own Grimoire for the class; unknown ids are refused. */
+    private async prepare(seated: Seated, spellIds: readonly string[]): Promise<void> {
+      if (new Set(spellIds).size !== spellIds.length) return;
+      const grimoire = await store.grimoire(seated.account.id, seated.classId);
+      const spells = spellIds.map((id) => grimoire.find((spell) => spell.id === id));
+      if (spells.some((spell) => !spell)) return;
+      this.duel.prepare(seated.player, (spells as MatchSpell[]).map(asMatchSpell));
     }
 
     private playerOf(client: ArenaClient): PlayerId | null {

@@ -36,3 +36,44 @@ describe("incant", () => {
     expect(result).toEqual({ status: "dissipated" });
   });
 });
+
+describe("the interpretation cache", () => {
+  it("answers a known incantation from the cache, without asking the interpreter again", async () => {
+    const saved = new Map<string, unknown>();
+    const cache = {
+      get: async (key: string) => saved.get(key),
+      put: async (key: string, _classId: string, _interpreter: string, choice: unknown) => {
+        saved.set(key, choice);
+      },
+    };
+    let calls = 0;
+    const counting: SpellInterpreter = {
+      id: "counting",
+      interpret: (request) => {
+        calls += 1;
+        return new MockInterpreter().interpret(request);
+      },
+    };
+    const first = await incant(counting, "ashMage", "Lance de foc", 1_000, cache);
+    const second = await incant(counting, "ashMage", "lance de FOC", 1_000, cache);
+    expect(calls).toBe(1);
+    expect(first.cached).toBe(false);
+    expect(second.cached).toBe(true);
+    expect(second.result).toEqual(first.result);
+    expect(second.ms).toBeGreaterThanOrEqual(0);
+  });
+
+  it("does not keep an incantation that dissipated", async () => {
+    const saved = new Map<string, unknown>();
+    const cache = {
+      get: async (key: string) => saved.get(key),
+      put: async (key: string) => void saved.set(key, 1),
+    };
+    const failing: SpellInterpreter = {
+      id: "down",
+      interpret: () => Promise.reject(new Error("down")),
+    };
+    await incant(failing, "ashMage", "lance", 50, cache);
+    expect(saved.size).toBe(0);
+  });
+});

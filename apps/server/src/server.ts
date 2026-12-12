@@ -1,5 +1,6 @@
 import { createServer, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
+import { createApiRoutes } from "./api";
 import { createApp } from "./app";
 import { attachGameServer } from "./game-server";
 import type { Env } from "./http";
@@ -44,7 +45,11 @@ export interface RunningServer {
 }
 
 export async function startServer(options: StartOptions): Promise<RunningServer> {
-  const app = await createApp({ archiveRoot: options.archiveRoot, env: options.env });
+  const app = await createApp({
+    archiveRoot: options.archiveRoot,
+    env: options.env,
+    api: createApiRoutes(options.store, options.interpreter),
+  });
 
   const server = createServer((request, response) => {
     const method = request.method ?? "GET";
@@ -58,7 +63,7 @@ export async function startServer(options: StartOptions): Promise<RunningServer>
               body: JSON.stringify({ error: "too_large" }),
             };
           }
-          return app(method, request.url ?? "/", body);
+          return app(method, request.url ?? "/", body, request.headers.authorization);
         })
         .then(
           ({ status, headers, body }) => {
@@ -75,6 +80,7 @@ export async function startServer(options: StartOptions): Promise<RunningServer>
   });
   const game = await attachGameServer(server, {
     interpreter: options.interpreter,
+    store: options.store,
     ...(options.times ? { times: options.times } : {}),
   });
 
