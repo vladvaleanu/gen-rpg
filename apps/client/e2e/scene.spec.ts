@@ -7,6 +7,10 @@ import { ro } from "../src/copy/ro";
  * error. No pixel captures of the canvas: the drawing is judged by eye in the lab, not by diff.
  */
 
+// In CI there is no GPU: WebGL runs in software, the arena takes ~20 s to start and every click waits
+// for a slow frame.
+test.describe.configure({ timeout: 120_000 });
+
 const frames = (page: Page) =>
   page.locator("[data-readout]").evaluate((node) => Number(node.getAttribute("data-frames")));
 
