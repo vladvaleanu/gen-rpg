@@ -99,6 +99,10 @@ describe("ro copy", () => {
     ]);
   });
 
+  it("writes the damage number with a real minus, as in the battle mockup", () => {
+    expect(ro.battle.damageNumber(26)).toBe("−26");
+  });
+
   it("writes the insufficient mana message as in docs/DESIGN.md", () => {
     expect(ro.failures.needMana(4, 3)).toBe("Ai nevoie de 4 mană, ai 3.");
   });

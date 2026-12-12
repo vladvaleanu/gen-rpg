@@ -32,6 +32,7 @@ const menu = $derived([
   ...(known ? [{ label: ro.home.play, href: hashOf(next.route, next.param) }] : []),
   { label: ro.home.grimoire, href: hashOf("grimoar") },
   { label: ro.home.uiLab, href: hashOf("ui-lab") },
+  { label: ro.home.sceneLab, href: hashOf("scena-lab") },
   { label: ro.home.playground, href: `${SERVER_URL}/teren` },
   { label: ro.home.gallery, href: `${SERVER_URL}/design` },
 ]);

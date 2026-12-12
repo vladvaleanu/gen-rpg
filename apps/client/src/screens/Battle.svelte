@@ -1,8 +1,9 @@
 <script lang="ts">
 /**
- * 05 · Luptă, the frame only (docs/screens/05-lupta.md, PR 6.3): the two plates and the turn's
- * clock, all read from the room's public state. The scene (7.1), the log (8.3), the slots, the
- * incantation field and the spell card (8.1, 8.2) come later: their regions stay empty here.
+ * 05 · Luptă (docs/screens/05-lupta.md): the two plates and the turn's clock (PR 6.3), all read
+ * from the room's public state, over the arena with the two fighters (PR 7.1): yours on the left.
+ * The log (8.3), the slots, the incantation field and the spell card (8.1, 8.2) come later: their
+ * regions stay empty here.
  * The client never computes a turn: it shows what the server sends.
  */
 import { CLASSES, type ClassId, catalog } from "@arena/runes";
@@ -12,10 +13,14 @@ import TurnTimer from "../components/TurnTimer.svelte";
 import { ro } from "../copy/ro";
 import { focusOnMount } from "../lib/focus";
 import { type FighterView, game } from "../lib/game.svelte";
+import Arena from "../scene/Arena.svelte";
+import { fightersOnStage } from "../scene/fighters";
 
 const room = $derived(game.room);
 const me = $derived(game.me);
 const opponent = $derived(game.opponent);
+/** Class and side only: the scene keeps a fighter whose class and side do not change. */
+const fighters = $derived(fightersOnStage(me, opponent));
 
 let now = $state(Date.now());
 /** The seconds left when your clock stopped (while you channel, the server holds the time). */
@@ -85,7 +90,9 @@ const activity = (status: string) =>
   <h1 class="sr" tabindex="-1" use:focusOnMount>{ro.battle.turn(turn)}</h1>
 
   <!-- The scene, behind the HUD: the arena and the two characters (PR 7.1, #26). -->
-  <div class="scene" data-region="scene" aria-hidden="true"></div>
+  <div class="scene" data-region="scene" aria-hidden="true">
+    <Arena {fighters} />
+  </div>
 
   <div class="hud">
     <div class="top">
