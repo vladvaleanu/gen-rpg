@@ -33,6 +33,7 @@ pnpm typecheck    # tsc în fiecare pachet
 pnpm sim          # analiza pe vrajă și duelurile simulate -> tools/balance-sim/report.md
 pnpm sim -- --metric damagePerMana --above 1.25 --below 0.75 --out alt.md
 pnpm eval         # cele 50 de descrieri de test prin interpretor (implicit MockInterpreter)
+pnpm headless -- --url https://arena-de-cenusa.up.railway.app   # un meci întreg, doi clienți fără interfață
 pnpm --filter @arena/server db:generate   # migrațiile SQL din apps/server/src/db/schema.ts
 ```
 
