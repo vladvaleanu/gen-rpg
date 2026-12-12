@@ -154,7 +154,7 @@ Motorul întoarce, pentru fiecare tură, starea nouă și lista ordonată a even
 | `statusEnded` | apărare, final | Arsura sau Bazinul se termină: stinsă de un scut de gheață sau expirată |
 | `manaRegen` | final | mana câștigată, după Încetinire și maxim; mana rămasă |
 | `favor` | final | jucătorul, schimbarea, motivul (`improvisation`, `newSpell`, `interaction`, `repeat`) și favoarea după limitele 0–5 |
-| `matchEnded` | final | învingătorul sau egal, și motivul (`knockout`, `turnLimit`) |
+| `matchEnded` | final | învingătorul sau egal, și motivul (`knockout`, `turnLimit`; `forfeit` vine doar din cameră, fără eveniment) |
 
 - **Faza „dezvăluire”** e începutul rezolvării: alegerile ascunse devin publice, iar mana se plătește. Urmează cele trei faze din „Tura”.
 - **Starea meciului** stă completă în motor:

@@ -326,3 +326,70 @@ describe("the end of the match", () => {
     expect(abilitySpells("ashMage")).toHaveLength(3);
   });
 });
+
+describe("dropped connections", () => {
+  it("keeps the seat, shows the deadline and sends the turn's incantation again on return", async () => {
+    const { duel, clock, sent } = choosing();
+    await duel.incant("p1", "commit", "Lance de foc care explodează");
+    duel.disconnected("p1");
+    expect(duel.publicState().fighters.p1).toMatchObject({
+      connected: false,
+      reconnectDeadline: clock.now() + ROOM_TIMES.reconnectMs,
+    });
+    const before = sent.length;
+    duel.reconnected("p1");
+    expect(sent.slice(before).find((m) => m.type === "incant.result")).toMatchObject({
+      to: "p1",
+      payload: { kind: "commit", status: "ok" },
+    });
+    expect(duel.publicState().fighters.p1).toMatchObject({ connected: true, reconnectDeadline: 0 });
+  });
+
+  it("passes for a dropped player, and two missed turns in a row lose the match", () => {
+    const { duel, clock, sent } = choosing();
+    duel.disconnected("p2");
+    duel.choose("p1", { kind: "pass" });
+    clock.advance(ROOM_TIMES.chooseMs);
+    expect(lastEvents(sent)[1]).toMatchObject({ type: "pass", player: "p2", timedOut: true });
+    clock.advance(ROOM_TIMES.presentationMs);
+    duel.choose("p1", { kind: "pass" });
+    clock.advance(ROOM_TIMES.chooseMs);
+    expect(duel.phase).toBe("finished");
+    const finished = last(sent, "match.finished")?.payload as ServerMessages["match.finished"];
+    expect(finished.result).toEqual({ winner: "p1", reason: "forfeit", turn: 2 });
+  });
+
+  it("forgets missed turns once the player is back", () => {
+    const { duel, clock } = choosing();
+    duel.disconnected("p2");
+    duel.choose("p1", { kind: "pass" });
+    clock.advance(ROOM_TIMES.chooseMs);
+    clock.advance(ROOM_TIMES.presentationMs);
+    duel.reconnected("p2");
+    duel.disconnected("p2");
+    duel.choose("p1", { kind: "pass" });
+    clock.advance(ROOM_TIMES.chooseMs);
+    expect(duel.phase).not.toBe("finished");
+  });
+
+  it("frees the seat of a player gone before the match, and forfeits one gone during it", () => {
+    const waiting = setup();
+    waiting.duel.join({ name: "Mara", classId: "ashMage" });
+    waiting.duel.abandon("p1");
+    expect(waiting.duel.join({ name: "Ana", classId: "frostKnight" })).toBe("p1");
+
+    const finished: unknown[] = [];
+    const preparing = seated();
+    preparing.duel.prepare("p1", [lavaLance]);
+    preparing.duel.abandon("p2");
+    expect(preparing.duel.phase).toBe("finished");
+    expect(last(preparing.sent, "match.finished")?.payload).toMatchObject({
+      result: { winner: "p1", reason: "forfeit", turn: 1 },
+    });
+    expect(preparing.duel.record()?.setup.players.p1.grimoire).toHaveLength(1);
+    preparing.duel.abandon("p1");
+    expect(finished).toEqual([]);
+    preparing.duel.disconnected("p1");
+    expect(preparing.duel.publicState().fighters.p1?.connected).toBe(true);
+  });
+});

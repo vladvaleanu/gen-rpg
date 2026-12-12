@@ -38,6 +38,8 @@ export interface Incantation {
   readonly cached: boolean;
   /** Time spent, in ms. */
   readonly ms: number;
+  /** Over the player's hourly limit: the interpreter was not asked. */
+  readonly limited: boolean;
 }
 
 /** Raw interpretations by incantation hash (the `interpretations` table). */
@@ -57,10 +59,15 @@ export async function incant(
   text: string,
   timeoutMs = INCANTATION_TIMEOUT_MS,
   cache?: IncantationCache,
+  /** Called before asking the interpreter (not for cached answers); false stops it. */
+  allow?: () => boolean,
 ): Promise<Incantation> {
   const started = Date.now();
   const hash = incantationHash(classId, text);
   const saved = cache ? await cache.get(hash) : undefined;
+  if (saved === undefined && allow && !allow()) {
+    return { hash, result: { status: "dissipated" }, cached: false, ms: 0, limited: true };
+  }
   let raw: unknown;
   const source: SpellInterpreter =
     saved !== undefined
@@ -81,5 +88,5 @@ export async function incant(
   if (cache && saved === undefined && result.status !== "dissipated") {
     await cache.put(hash, classId, interpreter.id, raw);
   }
-  return { hash, result, cached: saved !== undefined, ms: Date.now() - started };
+  return { hash, result, cached: saved !== undefined, ms: Date.now() - started, limited: false };
 }

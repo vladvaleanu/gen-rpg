@@ -1,10 +1,11 @@
-import type { MatchRecord, MatchResult } from "@arena/engine";
 import {
   checkInput,
   FAVOR_REASONS,
   isSpellAllowed,
   type Match,
+  type MatchResult,
   type MatchSpell,
+  opponentOf,
   PLAYER_IDS,
   type PlayerId,
   playTurn,
@@ -41,6 +42,8 @@ export interface RoomTimes {
   /** How long the clients animate a resolved turn before the next choice. */
   readonly presentationMs: number;
   readonly incantationMs: number;
+  /** How long a dropped player's seat waits (docs/DESIGN.md, "Multiplayer" → "Reconectare"). */
+  readonly reconnectMs: number;
 }
 
 export const ROOM_TIMES: RoomTimes = {
@@ -48,7 +51,11 @@ export const ROOM_TIMES: RoomTimes = {
   chooseMs: 30_000,
   presentationMs: 3_000,
   incantationMs: INCANTATION_TIMEOUT_MS,
+  reconnectMs: 60_000,
 };
+
+/** Two turns passed in a row without a connection lose the match (docs/screens/10-reconectare.md). */
+export const MAX_MISSED_TURNS = 2;
 
 /** At most 3 early readings a turn (docs/DESIGN.md, "Incantația"). */
 export const PREVIEWS_PER_TURN = 3;
@@ -76,7 +83,7 @@ export interface DuelOutput {
   /** The public state changed: the room copies it into the schema. */
   changed(): void;
   /** The match ended: its log and result, to keep. */
-  finished?(record: MatchRecord, result: MatchResult): void;
+  finished?(record: Match["record"], result: MatchResult): void;
 }
 
 export interface Seat {
@@ -109,6 +116,8 @@ export interface PublicFighter {
   /** When the player's choice time ends (server time, ms); 0 when it is not running. */
   readonly deadline: number;
   readonly connected: boolean;
+  /** When a dropped player's seat is given up (server time, ms); 0 while connected. */
+  readonly reconnectDeadline: number;
 }
 
 export interface PublicDuel {
@@ -124,6 +133,8 @@ export interface DuelOptions {
   readonly output: DuelOutput;
   readonly times?: RoomTimes;
   readonly cache?: IncantationCache;
+  /** The hourly interpretation limit of a player; false refuses the incantation. */
+  readonly allowInterpretation?: (player: PlayerId) => boolean;
   /** Telemetry: incantation times, cache hits. */
   readonly track?: (kind: string, data: Record<string, unknown>) => void;
 }
@@ -143,6 +154,10 @@ export class Duel {
   private previews: Record<PlayerId, number> = { p1: 0, p2: 0 };
   private channeling: Record<PlayerId, boolean> = { p1: false, p2: false };
   private readonly improvisations: Record<PlayerId, MatchSpell[]> = { p1: [], p2: [] };
+  private readonly reconnectBy: Record<PlayerId, number> = { p1: 0, p2: 0 };
+  private readonly missed: Record<PlayerId, number> = { p1: 0, p2: 0 };
+  /** The committed incantation of the turn, sent again after a reconnection. */
+  private lastCommit: Partial<Record<PlayerId, IncantResultMessage>> = {};
 
   constructor(private readonly options: DuelOptions) {
     this.times = options.times ?? ROOM_TIMES;
@@ -159,11 +174,36 @@ export class Duel {
     return player;
   }
 
-  /** A player left. Before the match starts the seat frees up; later, their clock runs out. */
+  /** A player left before the match: the seat frees up. */
   leave(player: PlayerId): void {
     this.connected[player] = false;
     if (this.phase === "waiting") delete this.seats[player];
     this.options.output.changed();
+  }
+
+  /** The connection dropped: the seat waits; the player's clock keeps running and passes for them. */
+  disconnected(player: PlayerId): void {
+    if (this.phase === "finished") return;
+    this.connected[player] = false;
+    this.reconnectBy[player] = this.options.clock.now() + this.times.reconnectMs;
+    this.options.output.changed();
+  }
+
+  /** Back in time: the public state syncs by itself; the private part of the turn is sent again. */
+  reconnected(player: PlayerId): void {
+    this.connected[player] = true;
+    this.reconnectBy[player] = 0;
+    this.missed[player] = 0;
+    const commit = this.lastCommit[player];
+    if (commit && this.phase === "choosing")
+      this.options.output.send(player, "incant.result", commit);
+    this.options.output.changed();
+  }
+
+  /** Gone for good (not back in time, or left on purpose): during the match, a forfeit. */
+  abandon(player: PlayerId): void {
+    if (this.phase === "waiting") this.leave(player);
+    else if (this.phase !== "finished") this.forfeit(player);
   }
 
   prepare(player: PlayerId, grimoire: readonly MatchSpell[]): boolean {
@@ -182,8 +222,9 @@ export class Duel {
 
   async incant(player: PlayerId, kind: "preview" | "commit", text: string): Promise<void> {
     const { output } = this.options;
-    const refuse = (reason: "notChoosing" | "previewLimit" | "alreadyCommitted" | "busy") =>
-      output.send(player, "incant.result", { kind, status: "refused", reason });
+    const refuse = (
+      reason: "notChoosing" | "previewLimit" | "alreadyCommitted" | "busy" | "rateLimited",
+    ) => output.send(player, "incant.result", { kind, status: "refused", reason });
     const seat = this.seats[player];
     if (this.phase !== "choosing" || !seat || this.choices[player]) return refuse("notChoosing");
     if (this.channeling[player]) return refuse("busy");
@@ -202,12 +243,14 @@ export class Duel {
       this.setStatus(player, "channeling");
     }
 
-    const { hash, result, cached, ms } = await incant(
+    const allow = this.options.allowInterpretation;
+    const { hash, result, cached, ms, limited } = await incant(
       this.options.interpreter,
       seat.classId,
       text,
       this.times.incantationMs,
       this.options.cache,
+      allow ? () => allow(player) : undefined,
     );
     this.options.track?.("incantation", {
       kind,
@@ -218,6 +261,16 @@ export class Duel {
     });
     if (this.phase !== "choosing" || this.turn() !== turn) return;
 
+    if (limited) {
+      if (kind === "commit") {
+        this.channeling[player] = false;
+        this.commitUsed[player] = false;
+        this.resumeClock(player);
+        this.setStatus(player, "idle");
+      }
+      refuse("rateLimited");
+      return;
+    }
     if (kind === "commit") {
       this.channeling[player] = false;
       // A dissipated incantation does not spend the improvisation (docs/DESIGN.md, "Eșecuri").
@@ -238,9 +291,11 @@ export class Duel {
       this.resumeClock(player);
       this.setStatus(player, "idle");
     }
-    if (result.status === "ok")
-      output.send(player, "incant.result", { kind, status: "ok", spell: result.spell });
-    else if (result.status === "rejected") {
+    if (result.status === "ok") {
+      const message: IncantResultMessage = { kind, status: "ok", spell: result.spell };
+      if (kind === "commit") this.lastCommit[player] = message;
+      output.send(player, "incant.result", message);
+    } else if (result.status === "rejected") {
       output.send(player, "incant.result", {
         kind,
         status: "rejected",
@@ -298,6 +353,7 @@ export class Duel {
         prepared: this.prepared[player] !== undefined,
         deadline: clock && clock.remaining === null && clock.timer ? clock.endsAt : 0,
         connected: this.connected[player],
+        reconnectDeadline: this.reconnectBy[player],
       };
     }
     return { phase: this.phase, turn: this.turn(), fighters };
@@ -349,6 +405,7 @@ export class Duel {
     this.commitUsed = { p1: false, p2: false };
     this.previews = { p1: 0, p2: 0 };
     this.channeling = { p1: false, p2: false };
+    this.lastCommit = {};
     for (const player of PLAYER_IDS) this.startClock(player, this.times.chooseMs);
     this.options.output.changed();
   }
@@ -380,6 +437,15 @@ export class Duel {
   /** The 30 s ran out: an automatic pass, keeping a committed improvisation in its slot. */
   private expire(player: PlayerId): void {
     if (this.phase !== "choosing" || this.choices[player] || this.channeling[player]) return;
+    if (this.connected[player]) {
+      this.missed[player] = 0;
+    } else {
+      this.missed[player] += 1;
+      if (this.missed[player] >= MAX_MISSED_TURNS) {
+        this.forfeit(player);
+        return;
+      }
+    }
     const improvisation = this.committed[player];
     this.lockChoice(player, {
       ...(improvisation ? { improvisation } : {}),
@@ -406,14 +472,24 @@ export class Duel {
     output.broadcast("turn.resolved", { turn, events: [...events] });
     output.changed();
     if (this.match.state.result) {
-      this.finish();
+      this.finish(this.match.state.result);
       return;
     }
     this.phaseTimer = clock.setTimeout(() => this.startChoosing(), this.times.presentationMs);
   }
 
-  private finish(): void {
-    if (!this.match?.state.result) return;
+  /** The player lost by leaving: the opponent wins, whatever the HP (reason `forfeit`). */
+  private forfeit(loser: PlayerId): void {
+    // Before the match, the engine match starts first, so the log has a setup to keep.
+    if (!this.match) this.startMatch();
+    this.phaseTimer?.clear();
+    for (const player of PLAYER_IDS) this.clocks[player]?.timer?.clear();
+    if (!this.match) return;
+    this.finish({ winner: opponentOf(loser), reason: "forfeit", turn: this.match.state.turn });
+  }
+
+  private finish(result: MatchResult): void {
+    if (!this.match) return;
     this.phase = "finished";
     const { state } = this.match;
     const favor = Object.fromEntries(
@@ -432,16 +508,13 @@ export class Duel {
     ) as MatchFinishedMessage["favor"];
     for (const player of PLAYER_IDS) {
       this.options.output.send(player, "match.finished", {
-        result: state.result as NonNullable<typeof state.result>,
+        result,
         favor,
         // Each player sees only their own improvisations.
         improvisations: this.improvisations[player],
       });
     }
-    this.options.output.finished?.(
-      this.match.record,
-      state.result as NonNullable<typeof state.result>,
-    );
+    this.options.output.finished?.(this.match.record, result);
     this.options.output.changed();
   }
 

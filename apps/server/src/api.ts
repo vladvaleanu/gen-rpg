@@ -3,6 +3,7 @@ import { classIdSchema } from "@arena/runes";
 import { z } from "zod";
 import type { Player, Store } from "./db/store";
 import { incant } from "./incantation";
+import type { RateLimiter } from "./limits";
 
 /**
  * The players' JSON API under `/api` (docs/DESIGN.md, "Flow de ecrane": entry and Grimoire):
@@ -50,7 +51,11 @@ function parseBody<T>(schema: z.ZodType<T>, body: string): T | null {
   }
 }
 
-export function createApiRoutes(store: Store, interpreter: SpellInterpreter) {
+export function createApiRoutes(
+  store: Store,
+  interpreter: SpellInterpreter,
+  interpretations?: RateLimiter,
+) {
   async function authenticate(authorization: string | undefined): Promise<Player | null> {
     const token = authorization?.match(/^Bearer (\S+)$/)?.[1];
     return token ? store.playerByToken(token) : null;
@@ -86,10 +91,18 @@ export function createApiRoutes(store: Store, interpreter: SpellInterpreter) {
     if (path === "/api/grimoar" && method === "POST") {
       const request = parseBody(saveSpellSchema, body);
       if (!request) return json(400, { error: "invalid_request" });
-      const { hash, result } = await incant(interpreter, request.classId, request.text, undefined, {
-        get: (key) => store.cachedChoice(key),
-        put: (key, classId, id, choice) => store.cacheChoice(key, classId, id, choice),
-      });
+      const { hash, result, limited } = await incant(
+        interpreter,
+        request.classId,
+        request.text,
+        undefined,
+        {
+          get: (key) => store.cachedChoice(key),
+          put: (key, classId, id, choice) => store.cacheChoice(key, classId, id, choice),
+        },
+        interpretations ? () => interpretations.take(player.id) : undefined,
+      );
+      if (limited) return json(429, { status: "rateLimited" });
       if (result.status === "dissipated") return json(503, { status: "dissipated" });
       if (result.status === "rejected") return json(422, result);
       const { spell } = result;
