@@ -11,6 +11,9 @@ import { ro } from "../src/copy/ro";
 // for a slow frame.
 test.describe.configure({ timeout: 120_000 });
 
+/** Software WebGL in CI draws a few frames a second at first: wait for frames, not for a rate. */
+const slow = { timeout: 60_000 };
+
 const frames = (page: Page) =>
   page.locator("[data-readout]").evaluate((node) => Number(node.getAttribute("data-frames")));
 
@@ -20,16 +23,16 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("the arena starts and its frames advance", async ({ page }) => {
-  await expect(page.locator('[data-arena="ready"] canvas')).toBeVisible({ timeout: 20_000 });
-  await expect.poll(() => frames(page)).toBeGreaterThan(0);
+  await expect(page.locator('[data-arena="ready"] canvas')).toBeVisible(slow);
+  await expect.poll(() => frames(page), slow).toBeGreaterThan(0);
   const before = await frames(page);
-  await expect.poll(() => frames(page)).toBeGreaterThan(before + 10);
+  await expect.poll(() => frames(page), slow).toBeGreaterThan(before + 10);
 });
 
 test("every part of the scene plays without an error", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await expect(page.locator('[data-arena="ready"]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('[data-arena="ready"]')).toBeVisible(slow);
   const lab = ro.sceneLab;
   for (const label of [
     lab.castFire,
@@ -48,12 +51,12 @@ test("every part of the scene plays without an error", async ({ page }) => {
     await page.waitForTimeout(150);
   }
   const before = await frames(page);
-  await expect.poll(() => frames(page)).toBeGreaterThan(before);
+  await expect.poll(() => frames(page), slow).toBeGreaterThan(before);
   expect(errors).toEqual([]);
 });
 
 test("the lab has no accessibility violations", async ({ page }) => {
-  await expect(page.locator('[data-arena="ready"]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('[data-arena="ready"]')).toBeVisible(slow);
   const results = await new AxeBuilder({ page }).analyze();
   const violations = results.violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`);
   expect(violations).toEqual([]);
