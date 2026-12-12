@@ -132,6 +132,7 @@ export const ro = {
     play: "Joacă",
     grimoire: "Grimoar",
     uiLab: "Componente",
+    sceneLab: "Scena",
     playground: "Terenul de joc",
     gallery: "Galeria de design",
   },
@@ -259,6 +260,8 @@ export const ro = {
       readyLive: "Adversarul a ales.",
     },
     reveal: (name: string, spell: string) => `${name} aruncă ${spell}`,
+    /** The damage number over the target, in the scene: „−26”, with a real minus. */
+    damageNumber: (n: number) => `−${n}`,
     log: {
       title: "Jurnal",
       show: "Arată jurnalul",
@@ -552,6 +555,40 @@ export const ro = {
     newMatch: "Meci nou",
     sameMatch: "Revanșă cu aceleași clase",
     gone: "Meciul nu mai există. Pornește unul nou.",
+  },
+
+  /**
+   * The scene lab (PR 7.1): the arena and the two fighters, to judge the drawing and to measure the
+   * frame time. Development only.
+   */
+  sceneLab: {
+    title: "Scena",
+    intro:
+      "Arena și personajele, din piese, cu ambele clase pe scenă. Aici se judecă desenul și se măsoară timpul de cadru.",
+    controls: "Comenzi",
+    rest: "Repaus",
+    castFire: "Aruncare · foc",
+    castFrost: "Aruncare · ger",
+    hitFire: "Lovit · foc",
+    hitFrost: "Lovit · ger",
+    travelFire: "Vraja zboară · foc",
+    travelFrost: "Vraja zboară · ger",
+    testList: "Lista de test",
+    swap: "Schimbă părțile",
+    reducedMotion: "Mișcare redusă",
+    measure: "Măsurătoare",
+    window: (seconds: number) => `ultimele ${count(seconds, "secundă", "secunde")}`,
+    fps: "Cadre pe secundă",
+    frameAvg: "Timp între cadre, mediu",
+    frameWorst: "Timp între cadre, cel mai lung",
+    workAvg: "Lucrul scenei pe cadru, mediu",
+    workWorst: "Lucrul scenei pe cadru, cel mai lung",
+    shapes: "Forme desenate în cadru",
+    shapesValue: (drawn: number, dropped: number) =>
+      dropped > 0 ? `${drawn}, încă ${dropped} peste buget` : `${drawn}`,
+    ms: (value: string) => `${value} ms`,
+    remeasure: "Măsoară din nou",
+    sides: (left: string, right: string) => `Stânga: ${left}. Dreapta: ${right}.`,
   },
 
   /** Tooltips: statuses on characters and runes on spell cards (DESIGN.md, "Principii UX") */

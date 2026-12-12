@@ -43,7 +43,7 @@ const NEEDS_CLASS: readonly Route[] = ["lobby", "grimoar"];
 /** The redirect the flow asks for, or null when the player may stay. */
 export function redirectFor(state: FlowState): Redirect | null {
   const { at, hasPlayer, hasClass, phase, finished } = state;
-  if (at.route === "ui-lab") return null;
+  if (at.route === "ui-lab" || at.route === "scena-lab") return null;
 
   if (finished || phase !== null) {
     const screen = finished ? "rezultat" : screenOfPhase(phase ?? "");

@@ -43,6 +43,11 @@ $effect(() => {
 
 {#if router.current === "ui-lab"}
   <UiLab />
+{:else if router.current === "scena-lab"}
+  <!-- The lab loads with the scene, only when it is opened. -->
+  {#await import("./screens/SceneLab.svelte") then lab}
+    <lab.default />
+  {/await}
 {:else if !session.ready || redirect}
   <!-- The saved token is being checked, or the flow is moving on: nothing to show yet. -->
   <main class="blank"></main>

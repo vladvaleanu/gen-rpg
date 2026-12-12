@@ -12,6 +12,7 @@ export const ROUTES = [
   "rezultat",
   "grimoar",
   "ui-lab",
+  "scena-lab",
 ] as const;
 export type Route = (typeof ROUTES)[number];
 

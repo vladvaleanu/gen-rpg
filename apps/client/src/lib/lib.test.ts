@@ -27,6 +27,7 @@ describe("routeFrom", () => {
     expect(routeFrom("")).toEqual({ route: "intrare" });
     expect(routeFrom("#/altceva")).toEqual({ route: "intrare" });
     expect(ROUTES).toContain("ui-lab");
+    expect(routeFrom("#/scena-lab")).toEqual({ route: "scena-lab" });
   });
 
   it("keeps the argument after the screen's name, such as an invitation's code", () => {
@@ -101,6 +102,8 @@ describe("the flow between screens", () => {
       to: { route: "lobby" },
     });
     expect(redirectFor(state({ at: { route: "ui-lab" }, phase: "choosing" }))).toBeNull();
+    expect(redirectFor(state({ at: { route: "scena-lab" }, phase: "choosing" }))).toBeNull();
+    expect(redirectFor(state({ at: { route: "scena-lab" }, hasPlayer: false }))).toBeNull();
   });
 
   it("names the screen of each phase and the step after the entry or the class", () => {
