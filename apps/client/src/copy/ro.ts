@@ -4,6 +4,7 @@ import {
   REJECTION_MESSAGES,
   type RejectionCategory,
   type RuneId,
+  type RuneKind,
 } from "@arena/runes";
 
 /**
@@ -30,6 +31,17 @@ export function count(n: number, one: string, many: string): string {
 
 const turns = (n: number) => count(n, "tură", "ture");
 const spells = (n: number) => count(n, "vrajă", "vrăji");
+
+/** Status names, shared by the chips, their tooltips and their accessible names. */
+const statusNames = {
+  burn: "Arsură",
+  pool: "Bazin",
+  slow: "Încetinire",
+  shield: "Scut",
+  iceShield: "Scut de gheață",
+  dodge: "Eschivă",
+  pulse: "Puls în așteptare",
+};
 
 /** Seconds as the HUD shows them: 0:18, 1:00. */
 export function clock(seconds: number): string {
@@ -76,6 +88,13 @@ export const ro = {
     spells,
     you: "Tu",
     versus: "contra",
+    /** Separates a label from its suffix: „Aruncă · 3 mană”, „52 / 70 · scut 25”. */
+    separator: "·",
+    /** Between the parts of a list read in one line: „26 damage, Arsură 2 ture”. */
+    comma: ",",
+    /** The player's own words, quoted the Romanian way. */
+    quote: (text: string) => `„${text}”`,
+    counter: (n: number, max: number) => `${n} / ${max}`,
     back: "Înapoi",
     cancel: "Renunță",
     confirm: "Confirmă",
@@ -139,6 +158,8 @@ export const ro = {
     codeCopied: "Cod copiat",
     subtitle: "Creează o cameră sau intră cu un cod.",
     codeHint: "5 litere. Poți lipi și linkul.",
+    codeInputLabel: "Codul camerei, 5 litere",
+    codeSpoken: (letters: string) => `Codul camerei: ${letters}`,
     openGrimoire: "Deschide Grimoarul",
     grimoireCount: (n: number) => `Ai ${spells(n)}.`,
     emptySlot: "Locul adversarului",
@@ -178,6 +199,13 @@ export const ro = {
     turnOfLimit: (n: number, limit: number) => `Tura ${n} din ${limit}`,
     resolving: "Rezolvare",
     timerPaused: "Timpul stă cât canalizezi.",
+    timerWarning: (seconds: number) => `Mai ai ${count(seconds, "secundă", "secunde")}.`,
+    hpShield: (n: number) => `scut ${n}`,
+    manaPips: {
+      value: (n: number, max: number) => `${n} / ${max}`,
+      need: (n: number) => `ai nevoie de ${n}`,
+      nextTurn: (n: number) => `+${n} la tura următoare`,
+    },
     timerLine: {
       choose: "Alege o acțiune",
       chosen: "Aștepți adversarul",
@@ -193,10 +221,21 @@ export const ro = {
       cooldown: (n: number) => `Reîncărcare: ${turns(n)}`,
       onCooldown: (n: number) => `Revine în ${turns(n)}.`,
       slotLabel: (name: string, mana: number, key: number) => `${name}, ${mana} mană, tasta ${key}`,
+      cooldownLabel: (name: string, n: number, key: number) =>
+        `${name}, în reîncărcare încă ${turns(n)}, tasta ${key}`,
+      needManaLabel: (name: string, mana: number, key: number) =>
+        `${name}, ai nevoie de ${mana} mană, tasta ${key}`,
+      emptyLabel: (group: string, key: number) => `${group}, slot gol, tasta ${key}`,
+      tooltipKind: (runes: string, mana: number) => `${runes} · ${mana} mană`,
+      tooltipBody: (effects: string, cooldown: number) =>
+        `${effects}. Reîncărcare ${turns(cooldown)}.`,
+      shieldOnYou: (n: number) => `scut ${n} pe tine`,
     },
     pass: "Pas",
     passHint: "Nu faci nimic și păstrezi mana.",
     cast: (mana: number) => `Aruncă · ${mana} mană`,
+    /** The cast button's full name: its visible label first, then the spell. */
+    castLabel: (spell: string, mana: number) => `Aruncă · ${mana} mană, ${spell}`,
     chosen: "Ai ales. Aștepți adversarul.",
     autoPass: "Timpul s-a scurs. Ai trecut tura.",
     pulsePending: "lovește tura următoare",
@@ -204,6 +243,9 @@ export const ro = {
       channeling: "canalizează",
       ready: "a ales",
       reconnecting: (time: string) => `se reconectează · ${time}`,
+      plate: "Adversarul",
+      channelingLive: "Adversarul canalizează.",
+      readyLive: "Adversarul a ales.",
     },
     reveal: (name: string, spell: string) => `${name} aruncă ${spell}`,
     log: {
@@ -211,6 +253,10 @@ export const ro = {
       show: "Arată jurnalul",
       hide: "Ascunde jurnalul",
       turnHeading: (n: number) => `Tura ${n}`,
+      turnShort: (n: number) => `T${n}`,
+      statusFor: (status: string, n: number) => `${status} ${turns(n)}`,
+      ignoresShield: "ignoră scutul",
+      hitYou: (n: number) => `${n} damage pe tine`,
       cast: (who: string, spell: string) => `${who}: ${spell}`,
       passed: (who: string) => `${who} trece tura`,
       hit: (n: number) => `${n} damage`,
@@ -235,6 +281,7 @@ export const ro = {
     placeholder: "Descrie vraja: ce arunci și cum lovește.",
     submit: "Incantează",
     length: (n: number, max: number) => `${n} / ${max}`,
+    atLimit: (max: number) => `Ai ajuns la ${count(max, "caracter", "caractere")}.`,
     onePerTurn: "O incantație pe tură.",
     usedThisTurn: "Ai folosit incantația turei.",
     examplesLabel: "Încearcă",
@@ -261,6 +308,19 @@ export const ro = {
       cooldownValue: (n: number) => turns(n),
       overTime: (n: number, duration: number) => `apoi ${n} pe tură, ${turns(duration)}`,
       shield: (n: number) => `scut ${n}`,
+      pierce: "ignoră scutul",
+      slow: "încetinire",
+      dodge: "eschivă",
+      points: (n: number) => `${n}p`,
+      cutHidden: "scoasă: nu încape în buget",
+      announce: (name: string, mana: number) => `${name}, ${mana} mană`,
+      cooldownLine: (n: number) => `Reîncărcare ${turns(n)}`,
+      runeKinds: {
+        form: "formă",
+        element: "element",
+        effect: "efect",
+      } satisfies Readonly<Record<RuneKind, string>>,
+      runeTooltipKind: (kind: string, points: number) => `${kind} · ${points}p`,
     },
   },
 
@@ -369,10 +429,11 @@ export const ro = {
   /** The crowd's favor (DESIGN.md, "Publicul arenei"): FavorMeter, CrowdReaction, the result breakdown */
   favor: {
     label: "Favoare",
+    meterLabel: "Favoarea publicului",
     value: (n: number, max: number) => `${n} / ${max}`,
     tooltip:
       "Publicul răsplătește improvizațiile, vrăjile noi și interacțiunile. Nu schimbă lupta.",
-    delta: (n: number) => (n < 0 ? `−${Math.abs(n)}` : `+${n}`),
+    delta: (n: number) => (n < 0 ? `−${Math.abs(n)}` : n === 0 ? "0" : `+${n}`),
     sources: {
       improvisation: "Improvizații aruncate",
       newSpell: "Vrăji noi în meci",
@@ -388,6 +449,8 @@ export const ro = {
     },
     crowdRises: (spell: string) => `Publicul se ridică pentru ${spell}`,
     crowdBored: (spell: string) => `Publicul se plictisește de ${spell}`,
+    crowdInteraction: "Focul a spart gheața. Tribunele urlă",
+    crowdCheers: (name: string) => `Publicul ține cu ${name}`,
     logLine: (delta: string, reason: string) => `Publicul: ${delta} favoare · ${reason}`,
   },
 
@@ -481,14 +544,28 @@ export const ro = {
   },
 
   /** Tooltips: statuses on characters and runes on spell cards (DESIGN.md, "Principii UX") */
-  statuses: {
-    burn: "Arsură",
-    pool: "Bazin",
-    slow: "Încetinire",
-    shield: "Scut",
-    iceShield: "Scut de gheață",
-    dodge: "Eschivă",
-    pulse: "Puls în așteptare",
+  statuses: statusNames,
+  /** The short name on a status chip: the ice shield reads „Scut 25”, the pending pulse „Puls 24”. */
+  statusShort: {
+    burn: statusNames.burn,
+    pool: statusNames.pool,
+    slow: statusNames.slow,
+    shield: statusNames.shield,
+    iceShield: statusNames.shield,
+    dodge: statusNames.dodge,
+    pulse: "Puls",
+  },
+  /** The full accessible name of a status chip: „Arsură, 6 damage pe tură, încă 2 ture”. */
+  statusAria: {
+    burn: (damage: number, turnsLeft: number) =>
+      `${statusNames.burn}, ${damage} damage pe tură, încă ${turns(turnsLeft)}`,
+    pool: (damage: number, turnsLeft: number) =>
+      `${statusNames.pool}, ${damage} damage pe tură, încă ${turns(turnsLeft)}`,
+    slow: (turnsLeft: number) => `${statusNames.slow}, încă ${turns(turnsLeft)}`,
+    shield: (absorb: number) => `${statusNames.shield}, oprește ${absorb} damage`,
+    iceShield: (absorb: number) => `${statusNames.iceShield}, oprește ${absorb} damage`,
+    dodge: `${statusNames.dodge}, tura asta`,
+    pulse: (damage: number) => `${statusNames.pulse}, ${damage} damage tura următoare`,
   },
   statusTooltips: {
     burn: (damage: number, turnsLeft: number) =>

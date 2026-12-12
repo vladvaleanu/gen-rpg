@@ -14,3 +14,9 @@ data/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+# Playwright (apps/client)
+test-results/
+playwright-report/
+# Reference captures are the Linux ones from CI
+apps/client/e2e/__screenshots__/**/*-win32.png
+apps/client/e2e/__screenshots__/**/*-darwin.png
