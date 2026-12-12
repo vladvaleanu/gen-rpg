@@ -27,6 +27,7 @@ export const FighterState = schema(
     prepared: t.boolean().default(false),
     deadline: t.number().default(0),
     connected: t.boolean().default(true),
+    reconnectDeadline: t.number().default(0),
   },
   "FighterState",
 );
@@ -71,6 +72,7 @@ export function syncState(state: ArenaState, view: PublicDuel): void {
     target.prepared = fighter.prepared;
     target.deadline = fighter.deadline;
     target.connected = fighter.connected;
+    target.reconnectDeadline = fighter.reconnectDeadline;
   }
   for (const player of [...state.fighters.keys()]) {
     if (!(player in view.fighters)) state.fighters.delete(player);

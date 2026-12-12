@@ -34,7 +34,8 @@ export const FAVOR_REASONS = ["improvisation", "newSpell", "interaction", "repea
 export type FavorReason = (typeof FAVOR_REASONS)[number];
 export const favorReasonSchema = z.enum(FAVOR_REASONS);
 
-export const MATCH_END_REASONS = ["knockout", "turnLimit"] as const;
+/** knockout and turnLimit come from the engine; forfeit only from the room (a player gone for good). */
+export const MATCH_END_REASONS = ["knockout", "turnLimit", "forfeit"] as const;
 export type MatchEndReason = (typeof MATCH_END_REASONS)[number];
 
 export interface ShieldState {

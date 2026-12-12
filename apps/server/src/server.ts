@@ -4,6 +4,7 @@ import { createApiRoutes } from "./api";
 import { createApp } from "./app";
 import { attachGameServer } from "./game-server";
 import type { Env } from "./http";
+import { createRateLimiter, HOUR_MS, INTERPRETATIONS_PER_HOUR } from "./limits";
 import type { ArenaRoomSettings } from "./room/arena-room";
 
 /**
@@ -45,10 +46,13 @@ export interface RunningServer {
 }
 
 export async function startServer(options: StartOptions): Promise<RunningServer> {
+  // One hourly limit per player, for the rooms and the Grimoire alike.
+  const interpretations =
+    options.interpretations ?? createRateLimiter(INTERPRETATIONS_PER_HOUR, HOUR_MS);
   const app = await createApp({
     archiveRoot: options.archiveRoot,
     env: options.env,
-    api: createApiRoutes(options.store, options.interpreter),
+    api: createApiRoutes(options.store, options.interpreter, interpretations),
   });
 
   const server = createServer((request, response) => {
@@ -81,6 +85,7 @@ export async function startServer(options: StartOptions): Promise<RunningServer>
   const game = await attachGameServer(server, {
     interpreter: options.interpreter,
     store: options.store,
+    interpretations,
     ...(options.times ? { times: options.times } : {}),
   });
 

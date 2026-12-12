@@ -117,17 +117,21 @@ export function createStore(db: Database, options: StoreOptions = {}) {
       let rows = await db.select().from(grimoireSpells).where(where).orderBy(sql`rowid`);
       if (rows.length === 0) {
         const time = now();
-        await db.insert(grimoireSpells).values(
-          starterSpells(classId).map((spell) => ({
-            ...spell,
-            id: `${playerId}:${spell.id}`,
-            playerId,
-            classId,
-            incantation: null,
-            starter: true,
-            createdAt: time,
-          })),
-        );
+        await db
+          .insert(grimoireSpells)
+          .values(
+            starterSpells(classId).map((spell) => ({
+              ...spell,
+              id: `${playerId}:${spell.id}`,
+              playerId,
+              classId,
+              incantation: null,
+              starter: true,
+              createdAt: time,
+            })),
+          )
+          // Two requests may arrive together for a new player: the starter spells go in once.
+          .onConflictDoNothing();
         rows = await db.select().from(grimoireSpells).where(where).orderBy(sql`rowid`);
       }
       return rows.map(toSpell);

@@ -46,7 +46,13 @@ export type ChooseMessage = z.infer<typeof chooseMessageSchema>;
 const incantKind = z.enum(["preview", "commit"]);
 
 /** Why the room did not read an incantation. */
-export const INCANT_REFUSALS = ["notChoosing", "previewLimit", "alreadyCommitted", "busy"] as const;
+export const INCANT_REFUSALS = [
+  "notChoosing",
+  "previewLimit",
+  "alreadyCommitted",
+  "busy",
+  "rateLimited",
+] as const;
 
 /**
  * server → author only: the spell, or why there is none. A committed spell goes into the

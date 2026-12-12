@@ -12,6 +12,7 @@ Acesta e documentul-sursă pentru prototipul **Arena de Cenușă**: un joc PvP 1
 - **Mockup-urile vizuale** sunt pe canvasul [Mockup joc atacuri AI](https://claude.ai/artifact/4PWudoyCLPTXNULmu2j2Ss): ecranul de luptă (referința de stil), Grimoarul și Bazarul. Unde mockup-ul și documentul diferă, documentul e mai nou. Sunt depășite în mockup: textele „Analizează”, „AI-ul analizează”, „Rafinează” și „Re-roll vizual”, creditele, runele cu niveluri („Erupție mare”) și descrierile de atmosferă scrise liber.
 - **Limba:** interfața jocului e în română. Codul, comentariile și numele de fișiere sunt în engleză.
 - **Harta documentației** e în `docs/README.md`: ce se află unde, care e sursa de adevăr pe fiecare subiect și ierarhia DESIGN.md → design system → specificațiile ecranelor → mockup-uri → cod.
+- **Revizia 22 (12 dec 2026):** reconectarea, abandonul, codurile de cameră și limitele pe mesaje (etapa 5, PR 5.3); motivul de final `forfeit`.
 - **Revizia 21 (12 dec 2026):** persistența (etapa 5, PR 5.2): SQLite prin `node:sqlite` și Drizzle, jucători anonimi cu token, vrăjile de start, API-ul pentru Grimoar, cache-ul de interpretări, jurnalele meciurilor, telemetria, volumul Railway.
 - **Revizia 20 (12 dec 2026):** camera Colyseus (etapa 5, PR 5.1): mașina de stări, timpii camerei, mesajul `choice.refused`, starea publică; Colyseus pe același port cu restul serverului.
 - **Revizia 19 (12 dec 2026):** setul de 50 de descrieri de test (etapa 4, PR 4.2, `pnpm eval`); cuvinte noi în lexicon (lexicon v3).
@@ -154,7 +155,7 @@ Motorul întoarce, pentru fiecare tură, starea nouă și lista ordonată a even
 | `statusEnded` | apărare, final | Arsura sau Bazinul se termină: stinsă de un scut de gheață sau expirată |
 | `manaRegen` | final | mana câștigată, după Încetinire și maxim; mana rămasă |
 | `favor` | final | jucătorul, schimbarea, motivul (`improvisation`, `newSpell`, `interaction`, `repeat`) și favoarea după limitele 0–5 |
-| `matchEnded` | final | învingătorul sau egal, și motivul (`knockout`, `turnLimit`) |
+| `matchEnded` | final | învingătorul sau egal, și motivul (`knockout`, `turnLimit`; `forfeit` vine doar din cameră, fără eveniment) |
 
 - **Faza „dezvăluire”** e începutul rezolvării: alegerile ascunse devin publice, iar mana se plătește. Urmează cele trei faze din „Tura”.
 - **Starea meciului** stă completă în motor:
@@ -633,9 +634,10 @@ O cameră Colyseus = un meci. Serverul rulează o mașină de stări simplă și
 
 - **Starea publică** (faza, tura și, pentru fiecare luptător, HP, mană, favoare, scut, stări, starea `idle` / `channeling` / `ready`, sfârșitul timpului de alegere) e sincronizată prin schema Colyseus. **Starea privată** (vraja aleasă, textul, improvizația) nu intră niciodată în schema publică.
 - **Timpul e al serverului.** Clientul afișează doar ce primește.
-- **Reconectare:** `allowReconnection(60 s)`. După reconectare clientul primește starea completă și reia animația de la tura curentă.
-- **Limite anti-abuz:** maximum 3 `incant.preview` pe tură și 1 `incant.commit`; maximum 30 de interpretări pe jucător pe oră.
-- **Camere private:** cod de 5 litere fără caractere ambigue (fără O/0, I/1).
+- **Reconectare:** `allowReconnection(60 s)`. Cât lipsește, jucătorul apare deconectat în starea publică, cu termenul până la care își păstrează locul, iar turele lui trec cu Pas. După reconectare primește starea completă; serverul îi retrimite incantația confirmată în tura curentă, iar clientul reia animația de la tura curentă.
+- **Abandon:** cine nu revine în 60 s, iese din meci sau pierde două ture la rând fără legătură, pierde meciul, oricare ar fi HP-ul. Motivul de final e `forfeit`. Înainte de meci, cine pleacă doar își eliberează locul.
+- **Limite anti-abuz:** maximum 3 `incant.preview` pe tură și 1 `incant.commit`; maximum 30 de interpretări pe jucător pe oră, comune pentru cameră și Grimoar (răspunsurile din cache nu se numără; peste limită, `incant.result` vine refuzat cu `rateLimited`, iar API-ul răspunde 429); cel mult 20 de mesaje la 5 s de la un client, restul se ignoră. Limitele stau în `apps/server/src/limits.ts`.
+- **Camere private:** cod de 5 litere fără caractere ambigue (fără O/0, I/1). Codul e chiar id-ul camerei Colyseus: „Intră în cameră” face `joinById(cod)`. Camerele nu apar în nicio listă.
 
 ## Plan de dezvoltare
 
